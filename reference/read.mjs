@@ -60,8 +60,9 @@ export function read(html, origin) {
     h1: inside(main, 'h1').map(strip),
     h2: inside(main, 'h2').map(strip),
     types: types(html),
-    images: unique(tags(main, 'img').map((t) => attribute(t, 'alt')).filter(Boolean)),
+    images: tags(main, 'img').map((t) => attribute(t, 'alt')).filter(Boolean),
     links: unique(tags(main, 'a').map((t) => attribute(t, 'href') ?? '').filter((h) => /^\/|^https:\/\/saudi-fireworks\.com/.test(h)).map(local)).sort(),
     text: sentences(main),
+    labels: ['aria-label', 'placeholder'].flatMap((name) => (main.match(/<[a-z][^>]*>/gi) ?? []).map((t) => attribute(t, name))).filter(Boolean),
   };
 }

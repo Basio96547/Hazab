@@ -29,7 +29,7 @@ box?.addEventListener('click', ({ target }) => {
   if (!(target instanceof HTMLElement)) return;
   const move = target.dataset['move'];
   if (move) show(current + Number(move));
-  else if (target !== image && target !== caption && target !== count) box.close();
+  else if (target !== image && target !== caption && !count?.parentElement?.contains(target as Node)) box.close();
 });
 /** أين وقع الإصبع. السحب يميناً يأتي بالتالية، فهي عن يسار الصفحة العربية. */
 let from: Touch | undefined;

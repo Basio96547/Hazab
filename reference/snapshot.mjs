@@ -43,11 +43,24 @@ async function take() {
   console.log(`${site.pages.length} صفحة و${site.oldLinks.length} رابطاً قديماً`);
 }
 
-/** الجمل التي لا توجد في الصفحة الأخرى، بلا نظر إلى المسافات ولا إلى مكان انقسام السطور. */
+/** ما زاد في الأولى عن الثانية، بعدد المرات: جملة كانت مرتين وصارت مرة فرق. */
 const tight = (text) => text.replace(/\s/g, '');
 function missing(from, there) {
-  const all = there.map(tight).join('');
-  return [...new Set(from.filter((sentence) => !all.includes(tight(sentence))))];
+  const left = new Map();
+  for (const x of there) left.set(tight(x), (left.get(tight(x)) ?? 0) + 1);
+  const extra = from.filter((x) => {
+    const count = left.get(tight(x)) ?? 0;
+    left.set(tight(x), count - 1);
+    return count < 1;
+  });
+  // جملة انقسمت سطرين أو اجتمعت من سطرين ليست فرقاً، إن وُجدت كاملة عند حدود الجمل
+  const edges = new Set([0]);
+  let all = '';
+  for (const x of there) edges.add((all += tight(x)).length);
+  return extra.filter((x) => {
+    const at = all.indexOf(tight(x));
+    return from.filter((y) => tight(y) === tight(x)).length > 1 || !edges.has(at) || !edges.has(at + tight(x).length);
+  });
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -56,9 +69,10 @@ function differences(was, now) {
   if (was.status !== now.status) return [['الحالة', [was.status], [now.status]]];
   const found = [];
   for (const key of ['title', 'description', 'canonical', 'robots']) if (was[key] !== now[key]) found.push([key, [was[key]], [now[key]]]);
-  for (const key of ['languages', 'h1', 'h2', 'types', 'links', 'images', 'text']) {
-    const lost = key === 'text' ? missing(was.text, now.text) : was[key].filter((x) => !now[key].includes(x));
-    const added = key === 'text' ? missing(now.text, was.text) : now[key].filter((x) => !was[key].includes(x));
+  for (const key of ['languages', 'h1', 'h2', 'types', 'links', 'images', 'labels', 'text']) {
+    if (!was[key]) continue; // حقل أحدث من آخر نسخة محفوظة
+    const lost = missing(was[key], now[key]);
+    const added = missing(now[key], was[key]);
     if (lost.length || added.length) found.push([key, lost, added]);
     else if (key === 'h2' && !same(was.h2, now.h2)) found.push(['ترتيب h2', was.h2, now.h2]);
   }

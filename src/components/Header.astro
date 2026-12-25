@@ -25,7 +25,7 @@ let order = 0;
         <button type="button" data-story-dismiss aria-label={text.dismiss}>×</button>
       </p>
     </div>
-    <a class="name" href="/" translate="no" aria-label={company.name}><span class="full">{company.name}</span><span class="short">هضاب</span></a>
+    <a class="name" href="/" translate="no" aria-label={Astro.props.lang ? company.english.name : company.name}><span class="full">{company.name}</span><span class="short">هضاب</span></a>
     <nav id="menu" popover aria-label={text.nav}>
       <a class="home" href="/" style={`--i:${order++}`}>{text.home}</a>
       {text.main.map(({ text: name, href }) => <a href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
