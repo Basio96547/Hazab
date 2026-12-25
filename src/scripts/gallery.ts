@@ -29,11 +29,11 @@ box?.addEventListener('click', ({ target }) => {
   if (!(target instanceof HTMLElement)) return;
   const move = target.dataset['move'];
   if (move) show(current + Number(move));
-  else if (target !== image && target !== caption && !count?.parentElement?.contains(target as Node)) box.close();
+  else if (target !== image && target !== caption && !count?.parentElement?.contains(target)) box.close();
 });
-/** أين وقع الإصبع. السحب يميناً يأتي بالتالية، فهي عن يسار الصفحة العربية. */
+/** أين وقع الإصبع، وإصبعان تكبير لا سحب. السحب يميناً يأتي بالتالية، فهي عن يسار الصفحة العربية. */
 let from: Touch | undefined;
-box?.addEventListener('touchstart', ({ changedTouches }) => (from = changedTouches[0]), { passive: true });
+box?.addEventListener('touchstart', ({ touches }) => (from = touches.length === 1 ? touches[0] : undefined), { passive: true });
 box?.addEventListener('touchend', ({ changedTouches: [to] }) => {
   if (!from || !to) return;
   const across = to.clientX - from.clientX;
