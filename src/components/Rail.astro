@@ -66,6 +66,13 @@ const { label, previous, next, size } = Astro.props;
   circle { fill: none; stroke: var(--ember); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
   scroll-rail:global([data-counting]) circle { animation: count var(--wait) linear; }
   @keyframes count { to { stroke-dashoffset: 0; } }
+
+  /* على الورق البطاقات كلها، صفوفاً */
+  @media print {
+    .track { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); margin-inline: 0; padding: 0; overflow: visible; }
+    .track > :global(*) { opacity: 1 !important; scale: 1 !important; break-inside: avoid; }
+    .controls { display: none; }
+  }
 </style>
 
 <script>

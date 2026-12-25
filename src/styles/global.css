@@ -3,6 +3,9 @@
 @font-face { font-family: MiSans; src: url('/assets/fonts/misans-heavy.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 @font-face { font-family: Hazab; src: url('/assets/fonts/hazab-wordmark.woff2') format('woff2'); font-display: swap; unicode-range: U+627, U+628, U+636, U+647; }
 
+/* علامات لا رسم لها في خط الموقع العربي، من MiSans Latin */
+@font-face { font-family: MiSans; src: url('/assets/fonts/misans-signs.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+24-26, U+2B, U+3C-3E, U+40, U+5E, U+60, U+7C, U+7E, U+D7; }
+
 :root {
   --paper: #eceef1;
   --sheet: #f7f8fa;
@@ -31,6 +34,8 @@
 
 html {
   scroll-padding-top: calc(var(--header) + .5rem);
+  /* الحقل الذي يصل إليه الزائر بمفتاح «التالي» يقف فوق الزرين العائمين */
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: #10112a14;
 }
@@ -54,11 +59,13 @@ h4 { font-size: 1rem; }
 ul { list-style: none; padding: 0; }
 button, input, textarea { font: inherit; color: inherit; }
 bdi { white-space: nowrap; }
+em { font-style: normal; font-weight: 700; }
 button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 a { color: inherit; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 [hidden] { display: none !important; }
+[data-wrong] { color: var(--ember); }
 
 :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
 
@@ -152,3 +159,21 @@ body { top: 0 !important; }
 }
 :lang(en) > body .ghost::after { content: 'Draw with powder'; }
 .touched .ghost::after { content: none; }
+
+/* التباين العالي يحذف ما رُسم بالتدرّجات: علامات الفتح والإغلاق ترسم نفسها بلون نصه */
+@media (forced-colors: active) {
+  summary::after, header .toggle i, figure button::after, dialog .close::before { --ink: CanvasText; --ember: CanvasText; color: CanvasText; forced-color-adjust: none; }
+}
+
+@media print {
+  @page { margin: 1.5cm; }
+  body { background: none; }
+  body > :not(main), .art, .hole, main video { display: none !important; }
+  main :is(.waits, .shows, .text) { opacity: 1 !important; translate: none; animation: none; }
+  main section { min-height: 0 !important; padding-top: 0 !important; }
+  main .button.button { background: none; color: inherit; border: 1.5px solid; }
+  main header, h1, h2, h3 { break-after: avoid; }
+  main header, li, tr, figure { break-inside: avoid; }
+  /* الورقة لا تُنقر، فالعنوان يُطبع بجانب الرابط */
+  main :is(p, li, td, dd) > a[href^='http']:not(.button, [href*='wa.me'])::after { content: ' (' attr(href) ')'; font-size: .75em; font-weight: 400; word-break: break-all; }
+}

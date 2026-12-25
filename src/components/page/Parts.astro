@@ -38,7 +38,7 @@ interface Props { items: Part[] }
       );
     case 'title': {
       const Heading = `h${part.level}` as const;
-      return <Heading id={part.id} class:list={{ unseen: part.hidden }} set:html={part.text} />;
+      return <Heading id={part.id} class:list={{ unseen: part.hidden, group: part.small }} set:html={part.text} />;
     }
     case 'text': return <p class:list={['text', { small: part.small }]} set:html={part.text} />;
     case 'list': {
@@ -47,7 +47,7 @@ interface Props { items: Part[] }
     }
     case 'photo':
       return (
-        <figure>
+        <figure class:list={{ tall: part.image.height > part.image.width }}>
           <Photo picture={part.image} sizes="(min-width: 45rem) 680px, 92vw" />
           {part.caption && <figcaption set:html={part.caption} />}
         </figure>
@@ -89,6 +89,9 @@ interface Props { items: Part[] }
   header h2 { margin-block: .35rem 0; font-size: clamp(1.65rem, 3.3vw, 3rem); line-height: 1.42; }
   .intro { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.075rem; line-height: 1.75; }
   h3 { margin-block: 1.5rem .75rem; font-size: 1.1rem; line-height: 1.5; }
+  /* عنوان مجموعة صغير بعده خط */
+  .group { display: flex; align-items: center; gap: .6rem; margin-block: 2.5rem 0; font-size: 1.05rem; }
+  .group::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to left, var(--faint), transparent); }
   .text, .list { max-width: 46rem; margin-bottom: 1rem; color: var(--soft); line-height: 1.85; }
   .small { margin-top: .6rem; }
   .list { padding-inline-start: 1.5rem; }
@@ -100,6 +103,7 @@ interface Props { items: Part[] }
   h2 + figure, .text + figure { margin-top: 1.5rem; }
   figure { max-width: 680px; margin: 1.5rem auto; }
   figure :global(img) { width: 100%; aspect-ratio: 4 / 3; border: 7px solid #fff; border-radius: 2px; object-fit: cover; box-shadow: var(--print); }
+  @media (max-width: 47.99rem) { .tall :global(img) { aspect-ratio: 6 / 7; } }
   figcaption { margin-top: .5rem; color: var(--soft); font-size: .85rem; text-align: center; }
   .badges, .chips, .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block: 1.25rem; }
   .badges { justify-content: center; }

@@ -11,8 +11,12 @@ interface Props { items: { id: string; text: string }[] }
   nav { max-width: 46rem; margin: 0 auto 2rem; border-inline-start: 4px solid var(--orange); padding: 1rem 1.25rem; background: var(--sheet); }
   p { margin-bottom: .5rem; font-weight: 800; }
   ol { display: grid; column-gap: 1.5rem; padding: 0; list-style: none; counter-reset: line; }
-  a { display: flex; gap: .6rem; align-items: baseline; padding: .6rem .25rem; color: var(--soft); font-size: .95rem; line-height: 1.6; text-decoration: none; }
-  a:hover { color: var(--ember); }
-  a::before { counter-increment: line; content: counter(line, decimal-leading-zero) / ''; flex: none; color: var(--ember); font-size: .8rem; font-weight: 700; }
+  a { display: flex; gap: .6rem; align-items: baseline; padding: .6rem .25rem; color: var(--ink); font-size: .95rem; font-weight: 700; line-height: 1.6; text-decoration: underline var(--orange) 2px; text-underline-offset: .35em; }
+  a:is(:hover, [aria-current]) { background: #10112a0b; color: var(--ember); }
+  a::before { counter-increment: line; content: counter(line, decimal-leading-zero) / ''; flex: none; color: var(--soft); font-size: .8rem; font-weight: 700; }
   @media (min-width: 56.2rem) { ol { grid-template-columns: 1fr 1fr; } }
 </style>
+
+<script>
+  import '../../scripts/contents';
+</script>

@@ -267,7 +267,11 @@
                   "to": "/contact/"
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "parts": [
             {
               "type": "title",
               "level": 2,

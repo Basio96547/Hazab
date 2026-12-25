@@ -26,11 +26,11 @@ const art = Astro.slots.has('art');
   .quiet { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
   .text { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.075rem; line-height: 1.75; }
 
-  /* رسمة أو صورة بجانب العنوان، تمتد إلى حافة الصفحة */
+  /* رسمة أو صورة بجانب العنوان، تمتد إلى حافة الصفحة ما لم تحدد `--beyond` */
   .art { display: flex; flex-direction: column-reverse; gap: 1.25rem; margin-bottom: 2rem; }
   .art > :global(:last-child) { aspect-ratio: var(--shape, 1.06); margin-inline: calc(-1 * var(--edge)); }
   @media (min-width: 57rem) {
     .art { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: 2rem; }
-    .art > :global(:last-child) { margin-inline: 0 min(-1 * var(--edge), 620px - 50vw); }
+    .art > :global(:last-child) { margin-inline: 0 var(--beyond, min(-1 * var(--edge), 620px - 50vw)); }
   }
 </style>

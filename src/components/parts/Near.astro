@@ -11,6 +11,7 @@ const { title, text, places } = Astro.props;
   <p role="status"></p>
   <label class="unseen" for="near">ابحث عن مدينة أو حي</label>
   <input id="near" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: النرجس، جدة، القصيم…" />
+  <p class="unseen" role="status" data-count></p>
   <template><p>ما لقينا منطقة بهذا الاسم — جرّب اسم المدينة، أو <a href="/contact/">كلّمنا مباشرة</a> ونرتّبها لك.</p></template>
   <ul>
     {places.map(({ name, city, href, at }) => (
@@ -26,8 +27,8 @@ const { title, text, places } = Astro.props;
   input { display: block; width: 100%; min-height: 3.3rem; margin-block: 1rem; padding: .75rem 1rem; border: 1.5px solid #10112a8c; border-radius: 3px; background: #fff; }
   /* على الجوال عمودان، فلا تطول الصفحة بأربع وخمسين سطراً */
   ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 13.5rem), 1fr)); gap: .6rem; margin-top: 1rem; }
-  a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 3.2rem; padding: .7rem .95rem; border: 1px solid var(--faint); border-radius: 3px; text-decoration: none; }
-  a:hover { border-color: var(--ink); background: #fff; }
+  li a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 3.2rem; padding: .7rem .95rem; border: 1px solid var(--faint); border-radius: 3px; text-decoration: none; }
+  li a:hover { border-color: var(--ink); background: #fff; }
   strong { font-size: .95rem; line-height: 1.5; }
   [data-live]::before { content: attr(data-live); color: var(--soft); font-size: .8rem; font-weight: 400; }
 </style>

@@ -23,7 +23,7 @@ const card = z.strictObject({
 /** `question` في العنوان: سؤال يُعلن لجوجل، وجوابه ما تحته */
 const part = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('head'), title: z.string(), id: z.string().optional(), label: z.string().optional(), text: z.string().optional() }),
-  z.strictObject({ type: z.literal('title'), level: z.union([z.literal(2), z.literal(3)]), text: z.string(), id: z.string().optional(), hidden: z.literal(true).optional(), question: z.literal(true).optional() }),
+  z.strictObject({ type: z.literal('title'), level: z.union([z.literal(2), z.literal(3)]), text: z.string(), small: z.literal(true).optional(), id: z.string().optional(), hidden: z.literal(true).optional(), question: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('text'), text: z.string(), small: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('list'), items: z.array(z.string()), ordered: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('photo'), image: picture, caption: z.string().optional() }),

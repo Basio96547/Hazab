@@ -39,4 +39,7 @@ const Heading = `h${level}` as const;
   .plain .body { padding: 0 .2rem 1.25rem; }
   .body > :global(* + *) { margin-top: .9rem; }
   @media (min-width: 48rem) { .line { margin-block: 2.5rem; } }
+
+  /* الأسئلة تُطبع بأجوبتها */
+  @media print { .plain::details-content { content-visibility: visible; block-size: auto; } }
 </style>

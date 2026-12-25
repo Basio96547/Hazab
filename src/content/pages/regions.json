@@ -54,7 +54,8 @@
             {
               "type": "title",
               "level": 2,
-              "text": "صفحات مدن مخصصة"
+              "text": "صفحات مدن مخصصة",
+              "small": true
             },
             {
               "type": "areas",

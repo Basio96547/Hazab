@@ -9,7 +9,8 @@ if (!shape) throw new Error(`لا أيقونة باسم ${name}`);
 <svg viewBox="0 0 24 24" aria-hidden="true" set:html={shape} />
 
 <style>
-  svg {
+  /* `:where`: مقاس المكان الذي توضع فيه يغلب هذا */
+  :where(svg) {
     flex: none;
     width: 1.5rem;
     height: 1.5rem;

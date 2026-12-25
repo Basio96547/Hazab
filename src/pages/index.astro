@@ -45,16 +45,16 @@ const alternates = [
   <Gallery id="gallery" content={gallery} />
   <Gallery id="prep-docs" content={preparation} />
   <Section id="ops" label={operations.label} title={operations.title} text={operations.text} quiet>
-    <Cards items={operations.items} columns={4} />
+    <Cards items={operations.items} columns={4} beside />
   </Section>
   <Section id="events" label={occasions.label} title={occasions.title} text={occasions.text}>
     <Powder slot="art" name="smoke" />
-    <Cards items={occasions.items} />
+    <Cards items={occasions.items} beside />
   </Section>
   <Countdown />
   <Process />
   <Section id="pricing" label={pricing.label} title={pricing.title} text={pricing.text}>
-    <Cards items={pricing.items} />
+    <Cards items={pricing.items} beside />
     <p class="note" set:html={pricing.note} />
   </Section>
   <Guide />

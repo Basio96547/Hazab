@@ -14,10 +14,11 @@ interface Item {
   /** سطر تحت النص، كرقم السجل */
   number?: string | undefined;
 }
-interface Props { items: Item[]; columns?: 3 | 4 }
-const { items, columns = 3 } = Astro.props;
+/** `beside`: الأيقونة بجانب العنوان على الجوال */
+interface Props { items: Item[]; columns?: 3 | 4; beside?: boolean }
+const { items, columns = 3, beside = false } = Astro.props;
 ---
-<div class:list={['grid', { four: columns === 4 }]}>
+<div class:list={['grid', { four: columns === 4, beside }]}>
   {items.map(({ icon, title, text, tags, level, href, more, number }) => {
     const Heading = level === 2 ? 'h2' : 'h3';
     return (
@@ -41,35 +42,38 @@ const { items, columns = 3 } = Astro.props;
 
 <style>
   .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.4rem; }
-  article { flex: 0 0 100%; display: grid; grid-template-columns: 2.5rem 1fr; align-content: start; align-items: center; column-gap: .85rem; border-top: 2px solid var(--ink); padding: 1.35rem 0 1.5rem; }
-  h2, h3 { font-size: 1.22rem; line-height: 1.45; }
-  article > :first-child:is(h2, h3), p, ul { grid-column: 1 / -1; }
+  article { flex: 0 0 100%; border-top: 2px solid var(--ink); padding: 1.35rem 0 1.5rem; }
+  h2, h3 { font-size: 1.22rem; }
+  /* خط العنوان الأول لا يلمس حروف سطره الثاني */
+  :is(h2, h3):has(a) { line-height: 1.75; }
   :is(h2, h3) a { text-decoration: underline var(--orange) 2px; text-underline-offset: .35em; }
   .number { border-top: 1px solid var(--faint); padding-top: .6rem; }
-  .button { grid-column: 1 / -1; justify-self: start; margin-top: 1rem; }
+  .button { margin-top: 1rem; }
   p { margin-top: .7rem; color: var(--soft); font-size: .92rem; }
   ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
   li { padding: .2rem .65rem; border: 1px solid var(--line); border-radius: 3px; font-size: .74rem; font-weight: 700; }
 
   /* لطخة بارود خلف الأيقونة، يتغيّر صبغها واتجاهها من بطاقة إلى أخرى */
-  .mark { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; isolation: isolate; }
-  .mark:not(.emblem)::before { content: ''; position: absolute; inset: -.2rem; z-index: -1; background: var(--tint, var(--pink)); mask: url('/assets/powder/splat.webp') center / contain no-repeat; opacity: .62; rotate: var(--turn, 0deg); }
-  .mark :global(svg) { stroke-width: 2.2; }
+  .mark { position: relative; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; margin-bottom: 1rem; isolation: isolate; }
+  .mark:not(.emblem)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tint, var(--pink)); mask: url('/assets/powder/splat.webp') center / contain no-repeat; opacity: .62; rotate: var(--turn, 0deg); }
+  .mark :global(svg) { width: 1.7rem; height: 1.7rem; stroke-width: 2.2; }
   article:nth-child(6n + 2) { --tint: var(--blue); --turn: 40deg; }
   article:nth-child(6n + 3) { --tint: var(--yellow); --turn: 80deg; }
   article:nth-child(6n + 4) { --tint: var(--violet); --turn: 130deg; }
   article:nth-child(6n + 5) { --tint: var(--orange); --turn: 200deg; }
   article:nth-child(6n) { --tint: var(--green); --turn: 260deg; }
-  .emblem { border-radius: 12px; background: #fff; }
+  .emblem { width: 3rem; height: 3rem; border-radius: 12px; background: #fff; }
 
-  @media (min-width: 40rem) {
-    article { display: block; flex-basis: calc((100% - 2.4rem) / 2); }
-    .mark { width: 4.6rem; height: 4.6rem; margin-bottom: 1rem; }
-    .mark::before { inset: 0; }
-    .mark:not(.emblem) :global(svg) { width: 1.7rem; height: 1.7rem; }
-    .emblem { width: 3rem; height: 3rem; }
-    h2, h3 { line-height: 1.55; }
+  @media (max-width: 39.99rem) {
+    .beside article { display: grid; grid-template-columns: 2.5rem 1fr; align-items: center; column-gap: .85rem; }
+    .beside article > :not(.mark, .mark + *) { grid-column: 1 / -1; }
+    .beside .button { justify-self: start; }
+    .beside .mark { width: 2.5rem; height: 2.5rem; margin: 0; }
+    .beside .mark::before { inset: -.2rem; }
+    .beside .mark :global(svg) { width: 1.5rem; height: 1.5rem; }
+    .beside :is(h2, h3) { line-height: 1.45; }
   }
+  @media (min-width: 40rem) { article { flex-basis: calc((100% - 2.4rem) / 2); } }
   @media (min-width: 64rem) {
     article { flex-basis: calc((100% - 4.81rem) / 3); }
     .four article { flex-basis: calc((100% - 7.21rem) / 4); }

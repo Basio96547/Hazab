@@ -1,7 +1,8 @@
 ---
 /**
  * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء، والنسخ الثلاث مخفية عن قارئ
- * الشاشة وكلماتها يرسمها CSS فلا تتكرر في نص الصفحة، وتبدأ الدورة من جديد بلا قفزة. `always`: يتحرك حتى مع تقليل الحركة، ومعه زر إيقاف.
+ * الشاشة وكلماتها يرسمها CSS فلا تتكرر في نص الصفحة، وتبدأ الدورة من جديد بلا قفزة. `always`: يتحرك حتى مع تقليل الحركة، ومعه زر
+ * إيقاف. وغيره يقف بلمسة ويكمل بلمسة.
  */
 interface Props { label: string; seconds: number; always?: boolean }
 const { label, seconds, always = false } = Astro.props;
@@ -10,7 +11,7 @@ const copy = list
   .replace(/ alt="[^"]*"/g, ' alt=""')
   .replace(/>([^<]*[^<\s][^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
-<div class:list={['marquee', { always }]} role="group" aria-label={label} data-moving style={`--time:${seconds}s`}>
+<div class:list={['marquee', { always }]} role="group" aria-label={label} tabindex={always ? undefined : 0} data-moving style={`--time:${seconds}s`}>
   <div class="view">
     <div class="track">
       <ul set:html={list} />
@@ -26,7 +27,7 @@ const copy = list
   ul { display: flex; flex: none; }
   ul :global([data-text]) { font-style: normal; }
   ul :global([data-text])::before { content: attr(data-text); }
-  .marquee:is([data-moving='off'], :has(:checked, :focus-visible)) .track { animation-play-state: paused; }
+  .marquee:is([data-moving='off'], :global([data-held]), :focus-visible, :has(:checked, :focus-visible)) .track { animation-play-state: paused; }
   @media (hover: hover) { .view:hover .track { animation-play-state: paused; } }
   @keyframes slide { to { translate: var(--shift, 25%); } }
   :global([dir='ltr']) .track { --shift: -25%; }
@@ -48,6 +49,13 @@ const copy = list
     .marquee:not(.always) .view { overflow-x: auto; }
     .marquee:not(.always) .track { animation: none; }
     .marquee:not(.always) ul + ul { display: none; }
+  }
+  /* على الورق وبلا سكربت: القائمة كلها ظاهرة في مكانها، بلا زر لا يعمل */
+  @media print, (scripting: none) {
+    .view { mask: none; }
+    .track { width: auto; animation: none; }
+    ul { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: .6rem; }
+    ul + ul, .pause { display: none; }
   }
 </style>
 

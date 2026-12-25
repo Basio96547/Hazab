@@ -75,8 +75,14 @@ if (box) {
     from = { x, y, at };
     hold('finger', true);
   });
+  addEventListener('pointermove', ({ clientY }) => {
+    const pull = from ? clientY - from.y : 0;
+    if (pull > 8) box.style.setProperty('--pull', String(pull));
+    box.toggleAttribute('data-pulled', pull > 8);
+  });
   const release = (event: PointerEvent): void => {
     if (!from) return;
+    box.removeAttribute('data-pulled');
     const { x, y, at } = from;
     from = undefined;
     hold('finger', false);

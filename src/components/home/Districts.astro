@@ -12,7 +12,8 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
     <label class="unseen" for="district">{districts.search}</label>
     <input id="district" type="search" autocomplete="off" enterkeyhint="search" placeholder={districts.placeholder} />
   </p>
-  <nav aria-label="القفز إلى جهة في الرياض">
+  <p role="status" data-count></p>
+  <nav aria-label="القفز إلى جهة في الرياض" data-jump>
     {districts.areas.map(({ id, title }) => <a href={`#${id}`}>{title.split(' — ')[0]}</a>)}
   </nav>
   <template><p set:html={districts.empty} /></template>
@@ -40,6 +41,8 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
 
 <style>
   [data-finder] > :global(* + *) { margin-top: .9rem; }
+  [data-count] { font-size: .9rem; }
+  [data-count]:empty { margin-top: 0; }
   input { width: 100%; min-height: 3.3rem; padding: .75rem 1rem; border: 1px solid #10112a8c; border-radius: 3px; background: #fff; }
   nav { display: flex; flex-wrap: wrap; gap: .6rem; }
   nav a { padding: .6rem 1.35rem; border: 1.5px solid var(--line); border-radius: 3px; color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }

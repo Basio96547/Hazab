@@ -19,7 +19,7 @@ import why from '../../content/home/why.json';
 
 <style>
   /* الصورة داخل ثقب محروق في الورق */
-  figure { --shape: 1.3; position: relative; }
+  figure { --shape: 1.3; --beyond: 0px; position: relative; }
   figure > :global(img) { width: 100%; height: 100%; object-fit: cover; mask: url('/assets/powder/hole-mask.webp') center / 100% 100% no-repeat; }
   figure::after { content: ''; position: absolute; inset: 0; background: url('/assets/powder/hole-ring.webp') center / 100% 100% no-repeat; }
   .count { margin-top: 3rem; }

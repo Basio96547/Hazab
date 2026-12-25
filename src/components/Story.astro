@@ -38,12 +38,14 @@ const slides = story.slides.map(({ image, en }) => ({ ...image, alt: lang ? en :
     overflow: hidden;
     opacity: 0;
     transform: var(--from);
-    transition: opacity .25s, transform .34s cubic-bezier(.2, .9, .25, 1), overlay .34s allow-discrete, display .34s allow-discrete;
+    transition: opacity .25s, translate .25s, transform .34s cubic-bezier(.2, .9, .25, 1), overlay .34s allow-discrete, display .34s allow-discrete;
   }
   dialog[open] { opacity: 1; transform: none; }
+  /* تتبع الإصبع وهو يسحبها إلى أسفل */
+  dialog:global([data-pulled]) { opacity: calc(1 - var(--pull) / 500); translate: 0 calc(var(--pull) * .9px); transition: none; }
   @starting-style { dialog[open] { opacity: 0; transform: var(--from); } }
   dialog::backdrop { background: #08090ed1; }
-  .frame { position: relative; aspect-ratio: 3 / 4; max-height: calc(88vh - 5.5rem); overflow: hidden; touch-action: none; user-select: none; }
+  .frame { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: calc(88vh - 5.5rem); overflow: hidden; touch-action: none; user-select: none; }
   figure { position: absolute; inset: 0; display: none; }
   figure:global([data-now]) { display: block; }
   img { position: relative; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }

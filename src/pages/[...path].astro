@@ -44,7 +44,7 @@ const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', 
     : (
       <section id={section.id} class:list={['section', { article }]}>
         <div class="wide">
-          {section.blocks.map(({ id, rule, parts }) => <div id={id} class:list={['block', { rule }]}><Parts items={parts} /></div>)}
+          {section.blocks.map(({ id, rule, parts }) => <div id={id} class:list={['block', { rule: rule && !article }]}><Parts items={parts} /></div>)}
         </div>
       </section>
     )
@@ -57,6 +57,6 @@ const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', 
   .rule { border-top: 2px solid var(--ink); padding-block: 1.6rem .5rem; }
   .opening :global(img) { width: 100%; max-width: 732px; max-height: 20rem; margin: 1rem auto 2rem; border: 7px solid #fff; border-radius: 2px; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: var(--print); }
   .article { padding-top: .5rem; }
-  .article .block { max-width: 46rem; margin-inline: auto; }
+  .article .block { margin-top: 2.5rem; max-width: 46rem; margin-inline: auto; }
   @media (min-width: 48rem) { .block + .block { margin-top: 2.5rem; } }
 </style>

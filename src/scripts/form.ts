@@ -12,8 +12,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-save]')
   const { save = '', chat, done = '' } = form.dataset;
   let busy = false;
 
-  const say = (message: string, link?: string): void => {
+  const say = (message: string, link?: string, wrong = false): void => {
     if (!status) return;
+    status.toggleAttribute('data-wrong', wrong);
     status.textContent = message;
     if (!link) return;
     // متصفح سناب أو انستقرام قد يمنع الفتح التلقائي، فالرابط يبقى تحت الرسالة
@@ -40,7 +41,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-save]')
     if (busy) return;
     const number = form.querySelector<HTMLInputElement>('[type="tel"]');
     if (number && !phone(number.value)) {
-      say('رقم الجوال غير صالح');
+      say('رقم الجوال غير صالح', undefined, true);
       number.focus();
       return;
     }
@@ -56,7 +57,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-save]')
     button?.setAttribute('aria-disabled', 'true');
     say('جاري الإرسال...', link);
     const problem = await post();
-    say(problem ? `${problem.replace(/[.،\s]+$/, '')}. ${chat ? 'أرسل طلبك من واتساب ويوصلنا.' : 'حاول مرة أخرى.'}` : done, link);
+    say(problem ? `${problem.replace(/[.،\s]+$/, '')}. ${chat ? 'أرسل طلبك من واتساب ويوصلنا.' : 'حاول مرة أخرى.'}` : done, link, Boolean(problem));
     if (!problem) form.reset();
     busy = false;
     button?.removeAttribute('aria-disabled');

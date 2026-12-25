@@ -20,6 +20,11 @@ function open(): boolean {
   return closed;
 }
 addEventListener('hashchange', () => open() && land());
+// رابط القسم نفسه مرة ثانية لا يغيّر العنوان، والزائر قد يكون أغلق الطيّ
+addEventListener('click', ({ target: clicked }) => {
+  const link = clicked instanceof Element && clicked.closest('a');
+  if (link && link.hash && link.href === location.href && open()) land();
+});
 
 open();
 if (location.hash) land();

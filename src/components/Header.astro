@@ -6,10 +6,11 @@ import story from '../content/story.json';
 
 interface Props { lang?: 'en' | undefined }
 const text = words(Astro.props.lang);
+const path = Astro.url.pathname;
 /** يُعلَّم رابط الصفحة المفتوحة، واسم المجموعة التي هو فيها */
-const here = (href: string) => (href === Astro.url.pathname ? 'page' : undefined);
+const here = (href: string) => (href === path ? 'page' : href === '/projects/' && path.startsWith('/projects/video/') ? 'true' : undefined);
 /** الرئيسية وحدها مكتوبة باللغتين، وغيرها تُترجم في مكانها */
-const written = ['/', '/en/'].includes(Astro.url.pathname);
+const written = ['/', '/en/'].includes(path);
 let order = 0;
 ---
 <script is:inline define:vars={{ key: `story-seen:${story.id}` }}>
@@ -27,8 +28,8 @@ let order = 0;
     </div>
     <a class="name" href="/" translate="no" aria-label={Astro.props.lang ? company.english.name : company.name}><span class="full">{company.name}</span><span class="short">هضاب</span></a>
     <nav id="menu" popover aria-label={text.nav}>
-      <a class="home" href="/" style={`--i:${order++}`}>{text.home}</a>
-      {text.main.map(({ text: name, href }) => <a href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
+      {path !== '/' && <a href="/" style={`--i:${order++}`}>{text.home}</a>}
+      {text.main.map(({ text: name, href }) => <a class:list={{ spare: path !== '/' && href === '/weddings/' }} href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
       {text.groups.map(({ title, links }, index) => (
         <>
           <button type="button" class="more" popovertarget={`more-${index}`}>{title}</button>
@@ -57,11 +58,12 @@ let order = 0;
   /* ‎.995 لا 1: خلف شريط معتم تماماً يحذف Chrome جزءاً من لوحات البارود ويخطئ مكانه */
   header:global([data-moved]) { background-color: #f0f2f5fe; }
   header:global([data-moved])::after { scale: 1; }
-  .bar { display: flex; align-items: center; gap: .6rem; width: min(100% - 2.5rem, 1240px); height: var(--header); margin-inline: auto; }
+  /* الحدّ الثاني لمن كبّر خط متصفحه: تبقى الأزرار كلها داخل الشاشة */
+  .bar { display: flex; align-items: center; gap: min(.6rem, 2.7vw); width: min(100% - 2 * min(1.25rem, 5.6vw), 1240px); height: var(--header); margin-inline: auto; }
   .logo { position: relative; display: flex; }
   .name { color: var(--ink); text-decoration: none; white-space: nowrap; }
   .full { font-size: 1.1rem; font-weight: 700; }
-  .short { display: block; font: 400 1.75rem/1.5 Hazab, serif; }
+  .short { display: block; font: 400 min(1.75rem, 8.5vw)/1.5 Hazab, serif; }
 
   .nudge { position: absolute; inset-block-start: calc(100% + .9rem); inset-inline-start: 0; display: flex; align-items: center; gap: .35rem; padding-block: .35rem; padding-inline: .85rem .35rem; border-radius: 3px; background: var(--ink); color: #fff; white-space: nowrap; animation: drop .4s ease-out; }
   .nudge::before { content: ''; position: absolute; inset-block-start: -5px; inset-inline-start: 22px; width: 10px; height: 10px; rotate: 45deg; background: inherit; }
@@ -69,13 +71,13 @@ let order = 0;
   .nudge button + button { width: 22px; height: 22px; border-radius: 50%; background: #ffffff29; font-size: 1rem; line-height: 1; }
   @keyframes drop { from { opacity: 0; translate: 0 -6px; } }
 
-  .language { position: relative; display: flex; align-items: center; gap: .32rem; padding: .28rem .62rem; border: 2px solid var(--ink); border-radius: 3px; font-size: .74rem; font-weight: 700; text-decoration: none; }
-  .language :global(svg) { width: .85rem; height: .85rem; }
+  .language { position: relative; display: flex; align-items: center; gap: .32rem; padding: .28rem min(.62rem, 2.9vw); border: 2px solid var(--ink); border-radius: 3px; font-size: min(.74rem, 4.2vw); font-weight: 700; text-decoration: none; }
+  .language :global(svg) { width: min(.85rem, 4vw); height: min(.85rem, 4vw); }
   /* مساحة لمس أوسع من الإطار */
   .language::after { content: ''; position: absolute; inset: -7px; }
   .language:hover { background: var(--ink); color: #fff; }
 
-  .toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+  .toggle { display: grid; place-items: center; width: min(2.75rem, 14vw); height: min(2.75rem, 14vw); }
   .toggle i { width: 24px; height: 16px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; transition: background-size .2s; }
   .toggle i::before, .toggle i::after { content: ''; display: block; height: 2px; background: var(--ink); transition: translate .26s, rotate .26s; }
   .toggle i::after { margin-top: 12px; }
@@ -85,10 +87,13 @@ let order = 0;
 
   .more::after { content: ''; width: .38rem; height: .38rem; margin-top: -.2rem; border: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 
-  @media (max-width: 79.99rem) {
+  @media (max-width: 69.99rem) {
     .bar { flex-direction: row-reverse; }
+    /* الشعار في آخر الشريط، فالتنبيه يمتد منه إلى داخل الشاشة */
+    .nudge { inset-inline: auto 0; }
+    .nudge::before { inset-inline: auto 22px; }
     .name { flex: 1; text-align: center; }
-    .full, .more { display: none; }
+    .more { display: none; }
     nav {
       position: fixed;
       inset: calc(var(--header) + env(safe-area-inset-top) - 6px) 1rem auto;
@@ -113,7 +118,7 @@ let order = 0;
     nav::backdrop { inset: calc(var(--header) + env(safe-area-inset-top)) 0 0; background: #eceef180; opacity: 0; transition: opacity .4s, overlay .5s allow-discrete, display .5s allow-discrete; }
     nav:popover-open::backdrop { opacity: 1; }
     @starting-style { nav:popover-open::backdrop { opacity: 0; } }
-    nav > div:not(.quick) { display: contents; }
+    nav > div:not(.quick) { display: contents; color: inherit; }
     nav a:not(.button) { flex: none; display: flex; align-items: center; min-height: 3.6rem; padding-inline: 1rem; border-radius: 3px; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
     nav a:not(.button):active { background: #10112a0f; }
     nav [aria-current] { box-shadow: inset 4px 0 var(--orange); color: var(--ink); }
@@ -127,8 +132,12 @@ let order = 0;
   /* على الجوال تكفي حلقة الشعار */
   @media (max-width: 37.5rem) { .nudge { display: none; } }
 
-  @media (min-width: 80rem) {
-    .toggle, .quick, nav a:is(.other, .home), .short { display: none; }
+  /* الاسم الكامل حين يتسع له الشريط مع الروابط */
+  @media (max-width: 79.99rem) { .full { display: none; } }
+  @media (min-width: 80rem) { .short { display: none; } }
+
+  @media (min-width: 70rem) {
+    .toggle, .quick, nav a.other { display: none; }
     .logo { margin-inline-end: .15rem; }
     nav { position: static; display: flex; align-items: center; justify-content: center; flex: 1; gap: .1rem; width: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
     nav a, .more { display: flex; align-items: center; gap: .35rem; padding: .5rem .55rem; color: var(--soft); font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -136,6 +145,8 @@ let order = 0;
     [data-more] { position: fixed; inset: auto; min-width: 11.5rem; padding: .4rem; border: 2px solid var(--ink); border-radius: 3px; background: #fff; box-shadow: 0 18px 40px #10112a29; }
     [data-more]:popover-open { display: block; }
   }
+  /* رابط الرئيسية يأخذ مكانه في الصفحات الداخلية، ويبقى في قائمة الجوال */
+  @media (min-width: 70rem) and (max-width: 89.99rem) { nav .spare { display: none; } }
 </style>
 
 <script>
