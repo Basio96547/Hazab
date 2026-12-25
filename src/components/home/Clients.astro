@@ -1,25 +1,6 @@
 ---
-import Marquee from '../Marquee.astro';
-import Photo from '../Photo.astro';
+import ClientStrip from '../ClientStrip.astro';
 import Section from '../Section.astro';
 import clients from '../../content/home/clients.json';
 ---
-<Section id="clients" label={clients.label} title={clients.title} text={clients.text}>
-  <Marquee label={clients.label} seconds={17} always>
-    {clients.items.map(({ kind, name, image }) => (
-      <li class:list={{ logo: image.width === image.height }}>
-        <Photo picture={image} sizes="6rem" />
-        <p><span>{kind}</span> {name}</p>
-      </li>
-    ))}
-  </Marquee>
-</Section>
-
-<style>
-  li { width: 5.25rem; margin: .25rem 0 .5rem .6rem; border-radius: 2px; background: #fff; box-shadow: 0 1px 3px #10112a38; overflow: hidden; font-size: .75rem; font-weight: 700; line-height: 1.4; text-align: center; }
-  li :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .logo :global(img) { padding: .35rem; object-fit: contain; }
-  li p { padding: .35rem .3rem .5rem; }
-  li span { display: block; color: var(--soft); font-size: .7rem; font-weight: 400; }
-  @media (min-width: 48rem) { li { width: 6rem; } }
-</style>
+<Section id="clients" label={clients.label} title={clients.title} text={clients.text}><ClientStrip /></Section>

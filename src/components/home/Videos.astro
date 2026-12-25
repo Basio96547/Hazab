@@ -1,42 +1,11 @@
 ---
-import Photo from '../Photo.astro';
 import Rail from '../Rail.astro';
 import Section from '../Section.astro';
+import VideoCard from '../VideoCard.astro';
 import videos from '../../content/home/videos.json';
 ---
 <Section id="videos" label={videos.label} title={videos.title} text={videos.text}>
   <Rail label="مقاطع الفيديو" previous="المقطع السابق" next="المقطع التالي" size="photo">
-    {videos.items.map(({ slug, title, place, date, month, length, image }) => (
-      <a href={`/projects/video/${slug}/`} id={`video-${slug}`}>
-        <span class="frame">
-          <Photo picture={image} sizes="(min-width: 56.2rem) 18rem, (min-width: 40rem) 30vw, 60vw" />
-          <span class="length">{length}</span>
-        </span>
-        <strong>{title}</strong>
-        <span class="when">{place && `${place} · `}نُشر <time datetime={date}>{month}</time></span>
-      </a>
-    ))}
+    {videos.items.map((slug) => <VideoCard slug={slug} sizes="(min-width: 56.2rem) 18rem, (min-width: 40rem) 30vw, 60vw" />)}
   </Rail>
 </Section>
-
-<style>
-  a { display: block; font-weight: 400; text-decoration: none; }
-  .frame { position: relative; display: block; margin-bottom: .6rem; border: 7px solid #fff; border-radius: 2px; background: #000; box-shadow: var(--print); }
-  .frame :global(img) { width: 100%; }
-  .frame::after {
-    content: '';
-    position: absolute;
-    inset: 50% auto auto 50%;
-    translate: -50% -50%;
-    border: solid transparent;
-    border-width: 1.15rem 0 1.15rem 1.9rem;
-    border-left-color: #fff;
-    filter: drop-shadow(0 1px 6px #000a);
-    transition: scale .2s;
-  }
-  a:hover .frame::after { scale: 1.15; }
-  .length { position: absolute; inset-block-end: .5rem; inset-inline-end: .5rem; padding: .1rem .45rem; border-radius: 6px; background: #000000b8; color: #fff; font-size: .75rem; }
-  strong { display: block; color: var(--soft); font-size: .9rem; line-height: 1.5; }
-  .when { color: var(--soft); font-size: .8rem; }
-  a:hover strong { color: var(--ink); }
-</style>

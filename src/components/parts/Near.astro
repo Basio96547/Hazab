@@ -1,0 +1,38 @@
+---
+import type { PartOf } from '../../lib/pages';
+
+/** «وين مناسبتك؟»: بحث في كل الأماكن التي لها صفحة أو بطاقة. */
+type Props = Pick<PartOf<'near'>, 'title' | 'text' | 'places'>;
+const { title, text, places } = Astro.props;
+---
+<div class="near" id="near-you" data-finder data-near="/api/near">
+  <h2>{title}</h2>
+  <p set:html={text} />
+  <p role="status"></p>
+  <label class="unseen" for="near">ابحث عن مدينة أو حي</label>
+  <input id="near" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: النرجس، جدة، القصيم…" />
+  <p data-none hidden>ما لقينا منطقة بهذا الاسم — جرّب اسم المدينة، أو <a href="/contact/">كلّمنا مباشرة</a> ونرتّبها لك.</p>
+  <ul>
+    {places.map(({ name, city, href, at }) => (
+      <li data-words={`${name} ${city}`} data-at={JSON.stringify(at)}><a href={href}><strong>{name}</strong><span data-live=""></span></a></li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.7vw, 2.35rem); line-height: 1.45; }
+  p { max-width: 46rem; color: var(--soft); line-height: 1.85; }
+  [role='status'] { color: var(--ink); font-weight: 700; }
+  input { display: block; width: 100%; min-height: 3.3rem; margin-block: 1rem; padding: .75rem 1rem; border: 1.5px solid #10112a8c; border-radius: 3px; background: #fff; }
+  /* على الجوال عمودان، فلا تطول الصفحة بأربع وخمسين سطراً */
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 13.5rem), 1fr)); gap: .6rem; margin-top: 1rem; }
+  a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 3.2rem; padding: .7rem .95rem; border: 1px solid var(--faint); border-radius: 3px; text-decoration: none; }
+  a:hover { border-color: var(--ink); background: #fff; }
+  strong { font-size: .95rem; line-height: 1.5; }
+  [data-live]::before { content: attr(data-live); color: var(--soft); font-size: .8rem; font-weight: 400; }
+</style>
+
+<script>
+  import '../../scripts/search';
+  import '../../scripts/near';
+</script>

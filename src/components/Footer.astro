@@ -1,57 +1,57 @@
 ---
-import { address, company, whatsapp } from '../lib/company';
-import navigation from '../content/navigation.json';
+import { company, whatsapp, words } from '../lib/company';
 import Mark from './Mark.astro';
 
-const { footer } = navigation;
+interface Props { lang?: 'en' | undefined }
+const { story, whatsapp: chat, other, footer } = words(Astro.props.lang);
 const year = new Date().getFullYear();
 ---
 <footer>
   <div class="wide">
     <div class="columns">
       <div class="about">
-        <Mark lazy />
+        <Mark label={story} lazy />
         <p>{footer.about}</p>
-        <nav class="social" aria-label="قنوات التواصل">
-          <a href="/">الموقع الإلكتروني</a>
-          {company.social.map(({ name, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}
-          <a href={whatsapp()} rel="noopener nofollow">واتساب</a>
+        <nav class="social" aria-label={footer.channels}>
+          <a href="/">{footer.site}</a>
+          {company.social.map((href, index) => <a href={href} target="_blank" rel="noopener noreferrer">{footer.social[index]}</a>)}
+          <a href={whatsapp()} rel="noopener nofollow">{chat}</a>
         </nav>
       </div>
-      <nav class="links" aria-label="روابط سريعة">
-        <p class="title">روابط سريعة</p>
+      <nav class="links" aria-label={footer.linksTitle}>
+        <p class="title">{footer.linksTitle}</p>
         {footer.groups.map(({ title, links }) => (
           <div>
             <p class="group">{title}</p>
-            {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+            {links.map(({ text, href }) => <a href={href} lang={text === other.text ? other.lang : undefined}>{text}</a>)}
           </div>
         ))}
       </nav>
       <div>
-        <p class="title">تواصل</p>
-        <a href={whatsapp()} rel="noopener nofollow">واتساب</a>
-        <a href={`tel:${company.phone}`}><bdi>{company.phoneLocal}</bdi></a>
-        <a href={`mailto:${company.email}`}><bdi>{company.email}</bdi></a>
-        <p class="place"><strong>المقر:</strong> {address}</p>
-        <a href={company.location.map} target="_blank" rel="noopener noreferrer">موقعنا على خرائط قوقل</a>
+        <p class="title">{footer.contact}</p>
+        <a href={whatsapp()} rel="noopener nofollow">{chat}</a>
+        <a href={`tel:${company.phone}`}><bdi dir="ltr">{company.phoneLocal}</bdi></a>
+        <a href={`mailto:${company.email}`}><bdi dir="ltr">{company.email}</bdi></a>
+        <p class="place"><strong>{footer.office}</strong> {footer.address}</p>
+        <a href={company.location.map} target="_blank" rel="noopener noreferrer">{footer.map}</a>
       </div>
       <div>
-        <p class="title">مصادر رسمية</p>
+        <p class="title">{footer.officialTitle}</p>
         {footer.official.map(({ text, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{text}</a>)}
       </div>
     </div>
     <div class="legal">
-      <p>© {year} {company.name}. جميع الحقوق محفوظة.</p>
+      <p>© {year} {footer.rights}</p>
       <p>{footer.licence}</p>
-      <p>س.ت <bdi>{company.registration}</bdi></p>
-      <p><a href="/privacy/">سياسة الخصوصية</a> · <a href="/terms/">الشروط والأحكام</a></p>
+      <p>{footer.registration} <bdi>{company.registration}</bdi></p>
+      <p>{footer.legal.map(({ text, href }, index) => <>{index > 0 && ' · '}<a href={href}>{text}</a></>)}</p>
     </div>
   </div>
 </footer>
 
 <style>
   /* ليلٌ يظهر من تحت الورق المحترق */
-  footer { position: relative; margin-top: clamp(5rem, 10vw, 9rem); padding-block: 1.5rem calc(6rem + env(safe-area-inset-bottom)); background: var(--night); color: #b9bacb; font-size: .9rem; }
+  footer { position: relative; z-index: 2; margin-top: clamp(5rem, 10vw, 9rem); padding-block: 1.5rem calc(6rem + env(safe-area-inset-bottom)); background: var(--night); color: #b9bacb; font-size: .9rem; }
   footer::before { content: ''; position: absolute; inset: auto 0 calc(100% - 3px); height: clamp(70px, 7.5vw, 150px); background: url('/assets/powder/burn-edge.webp') 50% 100% / auto 100%; pointer-events: none; }
   .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
   .about, .links { grid-column: 1 / -1; }

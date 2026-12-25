@@ -34,7 +34,8 @@ import hero from '../../content/home/hero.json';
   h1 { display: contents; }
   h1 span { display: block; }
   /* بعرض الكلمة وحدها: المحرك يقيس مكان حروفها من صندوقها */
-  .brand { order: -1; width: max-content; margin: 1.2rem auto 2.2rem; color: #0d0b11; font: 400 var(--name)/1.02 Hazab, MiSans, sans-serif; text-align: center; translate: 0 -4%; transition: color .5s; }
+  /* البديل serif يحدّد ارتفاع الحروف في السطر: غيره ينزل نقطة الباء على ما تحتها */
+  .brand { order: -1; width: max-content; margin: 1.2rem auto 2.2rem; color: #0d0b11; font: 400 var(--name)/1.02 Hazab, serif; text-align: center; translate: 0 -4%; transition: color .5s; }
   /* الأثر المحترق مرسوم في مكان الاسم نفسه */
   .brand:global(.burnt) { color: transparent; }
   .kicker { font-size: clamp(1.8rem, 3.5vw, 3.35rem); font-weight: 800; line-height: 1.42; }

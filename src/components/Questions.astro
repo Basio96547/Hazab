@@ -1,0 +1,12 @@
+---
+import Fold from './Fold.astro';
+
+interface Props { items: { question: string; answer: string }[] }
+---
+<div>
+  {Astro.props.items.map(({ question, answer }) => <Fold title={question} level={3} name="question" plain><p set:html={answer} /></Fold>)}
+</div>
+
+<style>
+  div { max-width: 50rem; margin-inline: auto; }
+</style>

@@ -1,0 +1,37 @@
+---
+import quiz from '../../content/quiz.json';
+import { whatsapp } from '../../lib/company';
+import Icon from '../Icon.astro';
+
+/** ثلاثة أسئلة تنتهي بتوصية. القاعة المغلقة لا تحتاج السؤال الثالث. */
+---
+<div class="quiz" data-quiz={JSON.stringify(quiz.effects)}>
+  {quiz.steps.map(({ question, options }, index) => (
+    <div role="group" aria-label={question} hidden={index > 0}>
+      <p>{question}</p>
+      <div class="row">{options.map(({ value, text, said }) => <button type="button" class="button" value={value} data-said={said}>{text}</button>)}</div>
+    </div>
+  ))}
+  <div data-result tabindex="-1" hidden>
+    <p>{quiz.result}</p>
+    <ul></ul>
+    <div class="row">
+      <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{quiz.ask}</a>
+      <button type="button" class="button" data-again>{quiz.again}</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .quiz { padding-block: .5rem 1.5rem; }
+  p { margin-bottom: 1rem; font-weight: 700; }
+  .row, ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .row button { padding: .7rem 1.2rem; font-size: .92rem; }
+  ul { margin-bottom: 1.5rem; }
+  ul :global(li) { padding: .35rem .9rem; border: 1.5px solid var(--line); border-radius: 3px; background: var(--sheet); font-size: .88rem; font-weight: 700; }
+  [data-result]:focus { outline: 0; }
+</style>
+
+<script>
+  import '../../scripts/quiz';
+</script>

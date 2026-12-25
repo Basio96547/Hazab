@@ -1,0 +1,21 @@
+---
+import type { PartOf } from '../../lib/pages';
+import Photo from '../Photo.astro';
+
+/** صور جنباً إلى جنب، كل واحدة بنسبتها. */
+type Props = Pick<PartOf<'gallery'>, 'items'>;
+---
+<div class="prints">
+  {Astro.props.items.map(({ image, caption }) => (
+    <figure>
+      <Photo picture={image} sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 45vw" />
+      <figcaption set:html={caption} />
+    </figure>
+  ))}
+</div>
+
+<style>
+  .prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 14rem), 1fr)); align-items: start; gap: 1rem; margin-block: 1.5rem; }
+  figure :global(img) { width: 100%; border: 7px solid #fff; border-radius: 2px; box-shadow: var(--print); }
+  figcaption { margin-top: .5rem; color: var(--soft); font-size: .85rem; line-height: 1.6; text-align: center; }
+</style>

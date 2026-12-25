@@ -1,0 +1,60 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Countdown from '../components/Countdown.astro';
+import Photo from '../components/Photo.astro';
+import Contents from '../components/page/Contents.astro';
+import Fuse from '../components/page/Fuse.astro';
+import PageHeader from '../components/page/PageHeader.astro';
+import Parts from '../components/page/Parts.astro';
+import { contents, pathOf, type Page } from '../lib/pages';
+import { pageSchema } from '../lib/schema/page';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('pages')).map(({ id, data }) => ({ params: { path: id }, props: { path: pathOf(id), page: data } }))) satisfies GetStaticPaths;
+
+interface Props { path: string; page: Page }
+const { path, page } = Astro.props;
+const { title, description, cover, lang, article, published, updated, photo, sections } = page;
+// الإنجليزية نسخة من الرئيسية وحدها
+const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', path }, { lang: 'x-default', path: '/' }] : [];
+---
+<Base
+  title={title}
+  description={description}
+  image={cover}
+  lang={lang}
+  alternates={alternates}
+  schema={await pageSchema(path, page)}
+  article={article && published ? { published, updated } : undefined}
+>
+  <Fuse />
+  <PageHeader page={page} />
+  {article && (
+    <div class="wide opening">
+      {photo && <Photo picture={photo} sizes="(min-width: 48rem) 732px, 92vw" />}
+      <Contents items={contents(page)} />
+    </div>
+  )}
+  {sections.map((section) => ('countdown' in section
+    ? <Countdown focus={section.countdown} label={section.label} title={section.title} text={section.text} />
+    : (
+      <section id={section.id} class:list={['section', { article }]}>
+        <div class="wide">
+          {section.blocks.map(({ id, rule, parts }) => <div id={id} class:list={['block', { rule }]}><Parts items={parts} /></div>)}
+        </div>
+      </section>
+    )
+  ))}
+</Base>
+
+<style>
+  .section + .section { padding-top: 0; }
+  .block + .block { margin-top: 1.75rem; }
+  .rule { border-top: 2px solid var(--ink); padding-block: 1.6rem .5rem; }
+  .opening :global(img) { width: 100%; max-width: 732px; max-height: 20rem; margin: 1rem auto 2rem; border: 7px solid #fff; border-radius: 2px; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: var(--print); }
+  .article { padding-top: .5rem; }
+  .article .block { max-width: 46rem; margin-inline: auto; }
+  @media (min-width: 48rem) { .block + .block { margin-top: 2.5rem; } }
+</style>

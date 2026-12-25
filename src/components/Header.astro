@@ -1,10 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import Mark from './Mark.astro';
-import { company, whatsapp } from '../lib/company';
-import navigation from '../content/navigation.json';
+import { company, whatsapp, words } from '../lib/company';
 import story from '../content/story.json';
 
+interface Props { lang?: 'en' | undefined }
+const text = words(Astro.props.lang);
+/** يُعلَّم رابط الصفحة المفتوحة، واسم المجموعة التي هو فيها */
+const here = (href: string) => (href === Astro.url.pathname ? 'page' : undefined);
 let order = 0;
 ---
 <script is:inline define:vars={{ key: `story-seen:${story.id}` }}>
@@ -14,31 +17,32 @@ let order = 0;
 <header>
   <div class="bar">
     <div class="logo">
-      <Mark />
+      <Mark label={text.story} />
       <p class="nudge" data-story-nudge hidden>
-        <button type="button" data-story-open aria-haspopup="dialog">{story.nudge}</button>
-        <button type="button" data-story-dismiss aria-label="إخفاء التنبيه">×</button>
+        <button type="button" data-story-open aria-haspopup="dialog">{text.nudge}</button>
+        <button type="button" data-story-dismiss aria-label={text.dismiss}>×</button>
       </p>
     </div>
     <a class="name" href="/" translate="no" aria-label={company.name}><span class="full">{company.name}</span><span class="short">هضاب</span></a>
-    <nav id="menu" popover aria-label="التنقل الرئيسي">
-      {navigation.main.map(({ text, href }) => <a href={href} style={`--i:${order++}`}>{text}</a>)}
-      {navigation.groups.map(({ title, links }, index) => (
+    <nav id="menu" popover aria-label={text.nav}>
+      <a class="home" href="/" style={`--i:${order++}`}>{text.home}</a>
+      {text.main.map(({ text: name, href }) => <a href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
+      {text.groups.map(({ title, links }, index) => (
         <>
           <button type="button" class="more" popovertarget={`more-${index}`}>{title}</button>
           <div id={`more-${index}`} popover data-more>
-            {links.map(({ text, href }) => <a href={href} style={`--i:${order++}`}>{text}</a>)}
+            {links.map(({ text: name, href }) => <a href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
           </div>
         </>
       ))}
-      <a class="english" href="/en/" lang="en" style={`--i:${order++}`}>English</a>
+      <a class="other" href={text.other.href} lang={text.other.lang} hreflang={text.other.lang} style={`--i:${order++}`}>{text.other.text}</a>
       <div class="quick">
-        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />واتساب</a>
-        <a class="button" href={`tel:${company.phone}`}>اتصال</a>
+        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{text.whatsapp}</a>
+        <a class="button" href={`tel:${company.phone}`}>{text.call}</a>
       </div>
     </nav>
-    <a class="language" href="/en/" lang="en" aria-label="English">EN<Icon name="globe" /></a>
-    <button class="toggle" type="button" popovertarget="menu" aria-label="القائمة"><i></i></button>
+    <a class="language" href={text.other.href} lang={text.other.lang} hreflang={text.other.lang} aria-label={text.other.text}>{text.other.short}<Icon name="globe" /></a>
+    <button class="toggle" type="button" popovertarget="menu" aria-label={text.menu}><i></i></button>
   </div>
 </header>
 
@@ -53,10 +57,10 @@ let order = 0;
   .logo { position: relative; display: flex; }
   .name { color: var(--ink); text-decoration: none; white-space: nowrap; }
   .full { font-size: 1.1rem; font-weight: 700; }
-  .short { display: block; font: 400 1.75rem/1.5 Hazab, MiSans, sans-serif; }
+  .short { display: block; font: 400 1.75rem/1.5 Hazab, serif; }
 
-  .nudge { position: absolute; inset: calc(100% + .9rem) 0 auto auto; display: flex; align-items: center; gap: .35rem; padding: .35rem .85rem .35rem .35rem; border-radius: 3px; background: var(--ink); color: #fff; white-space: nowrap; animation: drop .4s ease-out; }
-  .nudge::before { content: ''; position: absolute; inset: -5px 22px auto auto; width: 10px; height: 10px; rotate: 45deg; background: inherit; }
+  .nudge { position: absolute; inset-block-start: calc(100% + .9rem); inset-inline-start: 0; display: flex; align-items: center; gap: .35rem; padding-block: .35rem; padding-inline: .85rem .35rem; border-radius: 3px; background: var(--ink); color: #fff; white-space: nowrap; animation: drop .4s ease-out; }
+  .nudge::before { content: ''; position: absolute; inset-block-start: -5px; inset-inline-start: 22px; width: 10px; height: 10px; rotate: 45deg; background: inherit; }
   .nudge button { font-size: .82rem; font-weight: 800; }
   .nudge button + button { width: 22px; height: 22px; border-radius: 50%; background: #ffffff29; font-size: 1rem; line-height: 1; }
   @keyframes drop { from { opacity: 0; translate: 0 -6px; } }
@@ -108,6 +112,7 @@ let order = 0;
     nav > div:not(.quick) { display: contents; }
     nav a:not(.button) { flex: none; display: flex; align-items: center; min-height: 3.6rem; padding-inline: 1rem; border-radius: 3px; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
     nav a:not(.button):active { background: #10112a0f; }
+    nav [aria-current] { box-shadow: inset 4px 0 var(--orange); color: var(--ink); }
     @media (prefers-reduced-motion: no-preference) {
       nav:popover-open a:not(.button) { animation: drop .5s var(--out) calc(min(var(--i), 8) * 50ms + 120ms) backwards; }
     }
@@ -119,12 +124,11 @@ let order = 0;
   @media (max-width: 37.5rem) { .nudge { display: none; } }
 
   @media (min-width: 80rem) {
-    .toggle, .quick, nav a.english, .short { display: none; }
+    .toggle, .quick, nav a:is(.other, .home), .short { display: none; }
     .logo { margin-inline-end: .15rem; }
-    .nudge { inset: calc(100% + .9rem) 0 auto auto; }
     nav { position: static; display: flex; align-items: center; justify-content: center; flex: 1; gap: .1rem; width: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
     nav a, .more { display: flex; align-items: center; gap: .35rem; padding: .5rem .55rem; color: var(--soft); font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    nav a:hover, .more:hover, .more:has(+ :popover-open) { background: linear-gradient(var(--orange) 0 0) 50% calc(100% - .2rem) / calc(100% - 1.1rem) 2px no-repeat; color: var(--ink); }
+    nav a:is(:hover, [aria-current]), .more:is(:hover, :has(+ :popover-open), :has(+ div [aria-current])) { background: linear-gradient(var(--orange) 0 0) 50% calc(100% - .2rem) / calc(100% - 1.1rem) 2px no-repeat; color: var(--ink); }
     [data-more] { position: fixed; inset: auto; min-width: 11.5rem; padding: .4rem; border: 2px solid var(--ink); border-radius: 3px; background: #fff; box-shadow: 0 18px 40px #10112a29; }
     [data-more]:popover-open { display: block; }
   }

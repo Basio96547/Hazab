@@ -1,0 +1,13 @@
+---
+import { company, whatsapp } from '../lib/company';
+import Icon from './Icon.astro';
+
+/** زر من ملفات المحتوى: `to` رابط، أو `whatsapp` ومعه رسالته، أو `phone`. */
+interface Props { text: string; to: string; message?: string | undefined; solid?: boolean }
+const { text, to, message, solid = to === 'whatsapp' } = Astro.props;
+const href = { whatsapp: whatsapp(message), phone: `tel:${company.phone}` }[to] ?? to;
+---
+<a class:list={['button', { solid }]} href={href} rel={to === 'whatsapp' ? 'noopener nofollow' : undefined}>
+  {to === 'whatsapp' && <Icon name="whatsapp" />}
+  {to === 'phone' ? <bdi dir="ltr">{text}</bdi> : <span set:html={text} />}
+</a>

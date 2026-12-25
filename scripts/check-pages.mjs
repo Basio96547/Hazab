@@ -26,11 +26,12 @@ for (const file of pages) {
   for (const [, target] of html.matchAll(/\shref="#([^"]+)"/g)) if (!ids.includes(target)) bad(`رابط إلى قسم غير موجود: #${target}`);
 
   const sources = [
-    ...[...html.matchAll(/\s(?:src|data-photo|data-wide|data-tall)="(\/[^"]+)"/g)].map((match) => match[1]),
+    ...[...html.matchAll(/\s(?:src|poster|data-photo|data-wide|data-tall)="(\/[^"]+)"/g)].map((match) => match[1]),
     ...[...html.matchAll(/\ssrcset="([^"]+)"/g)].flatMap((match) => match[1].split(',').map((part) => part.trim().split(' ')[0])),
     ...[...html.matchAll(/<link[^>]+href="(\/[^"]+\.\w+)"/g)].map((match) => match[1]),
   ];
-  for (const source of new Set(sources)) if (!existsSync(join(root, source))) bad(`ملف مفقود: ${source}`);
+  // المقاطع كبيرة على المستودع، ولها مخزنها على الموقع
+  for (const source of new Set(sources)) if (!source.startsWith('/assets/video/') && !existsSync(join(root, source))) bad(`ملف مفقود: ${source}`);
 
   for (const [, code] of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) if (code.includes('/assets/')) bad('مسار ملف داخل سكربت، ضعه في سمة على العنصر');
 

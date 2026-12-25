@@ -1,0 +1,32 @@
+---
+import { whatsapp } from '../../lib/company';
+---
+<form action={whatsapp()} data-save="/api/callback" data-chat="مرحباً، هذا طلبي من موقع هضاب:" data-done="حفظنا طلبك. باقي تضغط إرسال في واتساب.">
+  <label for="cb-name">الاسم</label>
+  <input id="cb-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="60" required data-line="الاسم" />
+  <label for="cb-phone">رقم الجوال</label>
+  <input id="cb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" required data-line="الجوال" />
+  <label for="cb-occasion">نوع المناسبة</label>
+  <input id="cb-occasion" name="occasion" type="text" maxlength="60" placeholder="عرس، يوم وطني، افتتاح..." data-line="المناسبة" />
+  <label for="cb-date">التاريخ المتوقع (اختياري)</label>
+  <input id="cb-date" name="preferredDate" type="text" maxlength="40" data-line="التاريخ" />
+  <label for="cb-message">تفاصيل إضافية (اختياري)</label>
+  <textarea id="cb-message" name="message" rows="3" maxlength="500" data-line="التفاصيل"></textarea>
+  <div class="unseen" aria-hidden="true"><label for="cb-website">اتركه فارغاً</label><input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+  <button class="button solid" type="submit">أرسل الطلب بواتساب</button>
+  <p role="status"></p>
+</form>
+
+<style>
+  form { margin-top: 1.5rem; border-top: 2px solid var(--ink); padding-block: 1.5rem; }
+  label { display: block; margin-bottom: .5rem; font-weight: 700; }
+  input, textarea { display: block; width: 100%; min-height: 3.1rem; margin-bottom: 1.25rem; padding: .75rem 1rem; border: 1.5px solid #10112a8c; border-radius: 3px; background: #fff; font: inherit; color: inherit; }
+  :is(input, textarea):focus { border-color: var(--ink); outline: 3px solid #d9480f59; outline-offset: 0; }
+  [dir='ltr'] { text-align: end; }
+  [role='status'] { min-height: 1.7rem; margin-top: 1rem; }
+  [aria-disabled] { opacity: .6; }
+</style>
+
+<script>
+  import '../../scripts/form';
+</script>

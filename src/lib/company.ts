@@ -1,4 +1,5 @@
 import company from '../content/company.json';
+import navigation from '../content/navigation.json';
 
 export { company };
 
@@ -8,4 +9,5 @@ export function whatsapp(message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export const address = `${company.address.street}، ${company.address.city} ${company.address.postalCode}، ${company.address.country}`;
+/** كلمات القائمة والتذييل بلغة الصفحة. */
+export const words = (lang?: 'en') => navigation[lang ?? 'ar'];

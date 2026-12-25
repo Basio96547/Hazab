@@ -7,12 +7,13 @@ import { Brush, type Box } from './brush';
 import { Kiln } from './kiln';
 import { Living } from './living';
 import { Pace, touch } from './pace';
-import { scenes, type Scene, type SceneName } from './scenes';
+import type { Scene } from './scenes';
 
 const root = document.documentElement;
 
 export function lightHeader(holder: HTMLElement): void {
-  const scene: Scene | undefined = scenes[holder.dataset['art'] as SceneName];
+  // تكتبه PageHeader.astro من scenes.json، فلا تحمل الصفحة إلا مشهدها
+  const scene = JSON.parse(holder.dataset['art'] ?? 'null') as Scene | null;
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
   if (!scene || !gl) return;

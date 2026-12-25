@@ -1,0 +1,16 @@
+---
+import type { PartOf } from '../../lib/pages';
+
+type Props = Pick<PartOf<'links'>, 'items'>;
+---
+<div class="links">
+  {Astro.props.items.map(({ title, text, href }) => <a href={href}><strong>{title}</strong><span set:html={text} /></a>)}
+</div>
+
+<style>
+  .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 1rem 2.4rem; margin-top: 1.4rem; }
+  a { display: flex; flex-direction: column; gap: .3rem; border-top: 2px solid var(--ink); padding: 1.35rem 0 1.5rem; font-weight: 400; text-decoration: none; transition: border-color .25s; }
+  a:hover { border-color: var(--orange); }
+  a:hover strong { color: var(--ember); }
+  span { color: var(--soft); font-size: .85rem; line-height: 1.6; }
+</style>

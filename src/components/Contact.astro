@@ -1,10 +1,13 @@
 ---
-import { company, whatsapp } from '../lib/company';
+import { company, whatsapp, words } from '../lib/company';
 import Icon from './Icon.astro';
+
+interface Props { lang?: 'en' | undefined }
+const text = words(Astro.props.lang);
 ---
-<aside aria-label="تواصل سريع" data-contact>
-  <a href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" /><span class="unseen">تواصل عبر واتساب</span></a>
-  <a href={`tel:${company.phone}`}><Icon name="phone" /><span class="unseen">اتصال فوري</span></a>
+<aside aria-label={text.quick} data-contact>
+  <a href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" /><span class="unseen">{text.chat}</span></a>
+  <a href={`tel:${company.phone}`}><Icon name="phone" /><span class="unseen">{text.callNow}</span></a>
 </aside>
 
 <style>
@@ -13,7 +16,8 @@ import Icon from './Icon.astro';
   aside:global([data-away]) { opacity: 0; translate: 0 16px; visibility: hidden; transition-delay: 0s, 0s, .26s; }
   a {
     position: fixed;
-    inset: auto auto calc(1.5rem + env(safe-area-inset-bottom)) 1.5rem;
+    inset-block-end: calc(1.5rem + env(safe-area-inset-bottom));
+    inset-inline-end: 1.5rem;
     display: grid;
     place-items: center;
     width: 3.625rem;
@@ -24,7 +28,7 @@ import Icon from './Icon.astro';
     box-shadow: 0 0 0 3px var(--paper), 0 8px 22px #10112a4d;
     transition: scale .16s, box-shadow .16s;
   }
-  a + a { left: auto; right: 1.5rem; }
+  a + a { inset-inline: 1.5rem auto; }
   a:hover { box-shadow: 0 0 0 3px var(--paper), 0 8px 22px #10112a80; }
   a:active { scale: .94; }
   a :global(svg) { width: 1.75rem; height: 1.75rem; }

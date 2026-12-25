@@ -1,0 +1,29 @@
+---
+import type { PartOf } from '../../lib/pages';
+import Action from '../Action.astro';
+
+/** بطاقة لكل منطقة: صفحتها، ومكانها على الخريطة، وطلب عرض فيها. */
+type Props = Pick<PartOf<'places'>, 'items'>;
+---
+<div class="places">
+  {Astro.props.items.map(({ id, name, text, map, more, ask }) => (
+    <article id={id}>
+      <h4><a href={more.to}>{name}</a></h4>
+      <p set:html={text} />
+      <p class="map"><a href={`https://www.google.com/maps/search/?api=1&query=${map.replace(/\s/g, '')}`} target="_blank" rel="noopener nofollow"><bdi dir="ltr">{map}</bdi></a></p>
+      <Action {...more} />
+      <Action {...ask} />
+    </article>
+  ))}
+</div>
+
+<style>
+  .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem 2.4rem; margin-block: 1rem 2rem; }
+  article { display: flex; flex-direction: column; gap: .7rem; border-top: 2px solid var(--ink); padding: 1.1rem 0 1.5rem; }
+  h4 a { display: inline-block; margin-block: -.3rem; padding-block: .65rem; text-decoration: underline var(--orange) 2px; text-underline-offset: .35em; }
+  p { color: var(--soft); font-size: .95rem; line-height: 1.8; }
+  .map { margin-top: auto; }
+  .map a { display: inline-block; margin-block: -.25rem; padding-block: .5rem; }
+  article > :global(.button) { padding-block: .65rem; font-size: .88rem; }
+  article:target { outline: 3px solid var(--ember); outline-offset: .75rem; }
+</style>

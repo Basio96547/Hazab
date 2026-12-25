@@ -50,7 +50,8 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.55; text-wrap: balance; }
 h3 { font-size: 1.22rem; }
 h4 { font-size: 1rem; }
 ul { list-style: none; padding: 0; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+bdi { white-space: nowrap; }
 button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 a { color: inherit; }
 summary { cursor: pointer; list-style: none; }
@@ -60,17 +61,18 @@ summary::-webkit-details-marker { display: none; }
 :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
 
 /* رابط داخل جملة */
-p a, li p a, address a {
+p a, .list a, address a {
   color: var(--ink);
   font-weight: 700;
   text-decoration: underline var(--orange) 2px;
   text-underline-offset: .35em;
 }
-:is(p, address) a:hover { text-decoration-color: currentColor; }
+:is(p, .list, address) a:hover { text-decoration-color: currentColor; }
 
 .wide { width: min(100% - 2 * var(--edge), 1240px); margin-inline: auto; }
 .section { padding-block: clamp(2.75rem, 5.6vw, 5rem); }
 .label { color: var(--ember); font-weight: 700; }
+[lang='en'] .label { text-transform: uppercase; }
 
 .button {
   display: inline-flex;

@@ -1,0 +1,33 @@
+---
+import type { PartOf } from '../../lib/pages';
+
+type Props = Pick<PartOf<'table'>, 'caption' | 'head' | 'rows'>;
+const { caption, head, rows } = Astro.props;
+---
+<table>
+  <caption>{caption}</caption>
+  <thead><tr>{head.map((name) => <th scope="col">{name}</th>)}</tr></thead>
+  <tbody>
+    {rows.map(([name, ...cells]) => (
+      <tr><th scope="row">{name}</th>{cells.map((cell, index) => <td data-name={head[index + 1]}>{cell}</td>)}</tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table { width: 100%; margin-block: 1.25rem 1.5rem; border-collapse: collapse; font-size: .95rem; }
+  caption { padding-bottom: .6rem; color: var(--soft); font-size: .85rem; text-align: start; }
+  th, td { padding: .7rem .85rem; border-bottom: 1px solid var(--faint); text-align: start; vertical-align: top; }
+  thead th { border-color: var(--ink); white-space: nowrap; }
+  td { color: var(--soft); }
+  /* على الجوال كل صف بطاقة، واسم العمود قبل قيمته */
+  @media (max-width: 47.99rem) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, caption, tbody, tr, th, td { display: block; }
+    tr { margin-bottom: 1rem; border-top: 2px solid var(--ink); padding-top: .6rem; }
+    th, td { padding: .4rem 0; border: 0; }
+    tbody th { font-size: 1.05rem; }
+    td { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--faint); text-align: end; }
+    td::before { content: attr(data-name); flex: none; color: var(--ink); font-weight: 700; }
+  }
+</style>

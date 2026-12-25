@@ -1,17 +1,21 @@
 ---
-import Section from '../Section.astro';
-import Icon from '../Icon.astro';
-import { whatsapp } from '../../lib/company';
-import countdown from '../../content/home/countdown.json';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { whatsapp } from '../lib/company';
+import countdown from '../content/home/countdown.json';
 
-const next = countdown.dates.filter(({ date }) => Date.parse(date) > Date.now()).slice(0, 4);
-const [first] = next;
+/** أقرب المناسبات، والأولى بعدّاد كبير. `focus`: مناسبة الصفحة تتقدم على الأقرب. */
+interface Props { focus?: string; label?: string; title?: string; text?: string }
+const { focus, label, title, text } = { ...countdown, ...Astro.props };
+const coming = countdown.dates.filter(({ date }) => Date.parse(date) > Date.now());
+const next = coming.slice(0, 4);
+const first = coming.find(({ key }) => key === focus) ?? coming[0];
 const day = (date: string) =>
   new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'long', timeZone: 'Asia/Riyadh' }).format(new Date(date));
 const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيقة'], ['seconds', 'ثانية']];
 ---
 {first && (
-<Section id="countdown" label={countdown.label} title={countdown.title} text={countdown.text}>
+<Section id="countdown" label={label} title={title} text={text}>
   <article data-countdown={first.date} data-lead={first.leadDays}>
     <h3><span aria-hidden="true">{first.emoji}</span> {first.name}</h3>
     <p>{day(first.date)}{first.approximate && ` ${countdown.approximate}`}</p>
@@ -28,7 +32,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
   <ul>
     {next.map(({ emoji, name, date, href }) => (
       <li>
-        <a href={href}>
+        <a href={href} aria-current={date === first.date ? 'true' : undefined}>
           <span class="emoji" aria-hidden="true">{emoji}</span>
           <strong>{name}</strong>
           <span><b data-days-to={date} data-live="—"></b> يوم متبقٍ</span>
@@ -57,7 +61,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
   li { flex: 1 1 100%; }
   li a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .6rem; min-height: 4.4rem; padding: .6rem 1.1rem; border: 1.5px solid var(--line); border-radius: 3px; text-decoration: none; transition: background-color .2s, color .2s; }
   li a:hover { border-color: var(--ink); }
-  li:first-child a { border-color: var(--ink); background: var(--ink); color: #fff; }
+  li [aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; }
   li b { font-weight: 400; }
   .emoji { grid-row: span 2; font-size: 1.35rem; }
   li strong { align-self: end; font-size: .9rem; line-height: 1.5; }
@@ -72,5 +76,5 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
 </style>
 
 <script>
-  import '../../scripts/countdown';
+  import '../scripts/countdown';
 </script>

@@ -1,0 +1,24 @@
+---
+import type { PartOf } from '../../lib/pages';
+import { video } from '../../lib/videos';
+import VideoCard from '../VideoCard.astro';
+
+/** لقطات المقاطع: القائمة متجاورة، والأفقية بعرض أكبر تحتها. */
+type Props = Pick<PartOf<'videos'>, 'items' | 'featured'>;
+const { items, featured } = Astro.props;
+const wide = (slug: string) => { const { image } = video(slug); return image.width > image.height; };
+---
+<div class="videos">
+  {items.map((slug) => (
+    <div class:list={{ featured: slug === featured || items.length === 1, wide: wide(slug) }}>
+      <VideoCard slug={slug} sizes={wide(slug) ? '(min-width: 48rem) 37rem, 92vw' : '(min-width: 64rem) 18rem, 46vw'} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(45%, 14rem), 1fr)); align-items: start; gap: 1.25rem 1rem; margin-top: 1.5rem; }
+  .wide, .featured { grid-column: 1 / -1; }
+  .featured { justify-self: center; width: min(100%, 440px, (100svh - 9rem) * 9 / 16); margin-bottom: .75rem; }
+  @media (min-width: 48rem) { .wide { grid-column: span 2; } }
+</style>

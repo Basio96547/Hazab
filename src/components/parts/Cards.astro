@@ -1,0 +1,33 @@
+---
+import type { PartOf } from '../../lib/pages';
+import CardGrid from '../Cards.astro';
+import Icon from '../Icon.astro';
+
+/** بطاقات بأيقونة، أو صناديق بعمودين حين يكون نصها أطول. */
+interface Props extends Pick<PartOf<'cards'>, 'items'> { columns?: 2 | undefined }
+const { items, columns } = Astro.props;
+---
+{columns === 2 ? (
+  <div class="boxes">
+    {items.map(({ icon, title, text }) => (
+      <div class="box" data-appear>
+        {icon && <Icon name={icon} />}
+        <div>
+          <h3 set:html={title} />
+          <p set:html={text} />
+        </div>
+      </div>
+    ))}
+  </div>
+) : <div class="cards"><CardGrid items={items.map(({ tag, ...item }) => ({ ...item, tags: tag ? [tag] : undefined }))} /></div>}
+
+<style>
+  .cards { margin-block: 1.25rem; }
+  .boxes { display: grid; gap: 1rem; margin-block: 1.25rem; }
+  .box { display: flex; gap: 1rem; padding: 1.25rem; border: 1px solid var(--faint); border-radius: 3px; background: var(--sheet); }
+  .box > :global(svg) { margin-top: .15rem; color: var(--ember); }
+  .box > div { min-width: 0; }
+  h3 { font-size: 1.1rem; line-height: 1.5; }
+  p { margin-top: .6rem; color: var(--soft); line-height: 1.85; }
+  @media (min-width: 48rem) { .boxes { grid-template-columns: 1fr 1fr; } }
+</style>

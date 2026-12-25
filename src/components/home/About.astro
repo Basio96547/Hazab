@@ -4,7 +4,7 @@ import Fold from '../Fold.astro';
 import Panel from '../Panel.astro';
 import Photo from '../Photo.astro';
 import Section from '../Section.astro';
-import { address, company } from '../../lib/company';
+import { company, words } from '../../lib/company';
 import about from '../../content/home/about.json';
 import regions from '../../content/home/regions.json';
 
@@ -25,7 +25,7 @@ const { badge, story, office } = about;
   <Panel id="nap" title={office.title}>
     <address>
       <p><strong>{company.name}</strong></p>
-      <p>{address}</p>
+      <p>{words().footer.address}</p>
       <p>
         هاتف: <a href={`tel:${company.phone}`} dir="ltr">{company.phoneText}</a> —
         بريد: <a href={`mailto:${company.email}`} dir="ltr">{company.email}</a>

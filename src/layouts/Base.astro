@@ -5,19 +5,22 @@ import Footer from '../components/Footer.astro';
 import Head, { type Props } from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import Story from '../components/Story.astro';
+import { words } from '../lib/company';
+
+const { lang } = Astro.props as Props;
 ---
 <!doctype html>
-<html lang="ar-SA" dir="rtl">
+<html lang={lang ?? 'ar-SA'} dir={lang ? 'ltr' : 'rtl'}>
   <head>
     <Head {...Astro.props} />
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
-    <Header />
+    <a class="skip" href="#main">{words(lang).skip}</a>
+    <Header lang={lang} />
     <main id="main"><slot /></main>
-    <Footer />
-    <Contact />
+    <Footer lang={lang} />
+    <Contact lang={lang} />
     <Story />
   </body>
 </html>

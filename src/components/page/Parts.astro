@@ -1,0 +1,114 @@
+---
+import type { Part } from '../../lib/pages';
+import ClientStrip from '../ClientStrip.astro';
+import Action from '../Action.astro';
+import Icon from '../Icon.astro';
+import Photo from '../Photo.astro';
+import Questions from '../Questions.astro';
+import Areas from '../parts/Areas.astro';
+import Booking from '../parts/Booking.astro';
+import Cards from '../parts/Cards.astro';
+import Contacts from '../parts/Contacts.astro';
+import Effects from '../parts/Effects.astro';
+import Links from '../parts/Links.astro';
+import Map from '../parts/Map.astro';
+import Near from '../parts/Near.astro';
+import Places from '../parts/Places.astro';
+import Poster from '../parts/Poster.astro';
+import Prints from '../parts/Prints.astro';
+import Quiz from '../parts/Quiz.astro';
+import Reminder from '../parts/Reminder.astro';
+import Request from '../parts/Request.astro';
+import Table from '../parts/Table.astro';
+import Videos from '../parts/Videos.astro';
+
+/** أجزاء الصفحة بترتيبها في ملف المحتوى. */
+interface Props { items: Part[] }
+---
+{Astro.props.items.map((part) => {
+  switch (part.type) {
+    case 'head':
+      return (
+        <header>
+          {part.label && <p class="label">{part.label}</p>}
+          <h2 id={part.id}>{part.title}</h2>
+          {part.text && <p class="intro" set:html={part.text} />}
+        </header>
+      );
+    case 'title': {
+      const Heading = `h${part.level}` as const;
+      return <Heading id={part.id} class:list={{ unseen: part.hidden }} set:html={part.text} />;
+    }
+    case 'text': return <p class:list={['text', { small: part.small }]} set:html={part.text} />;
+    case 'list': {
+      const List = part.ordered ? 'ol' : 'ul';
+      return <List class="list">{part.items.map((item) => <li set:html={item} />)}</List>;
+    }
+    case 'photo':
+      return (
+        <figure>
+          <Photo picture={part.image} sizes="(min-width: 45rem) 680px, 92vw" />
+          {part.caption && <figcaption set:html={part.caption} />}
+        </figure>
+      );
+    case 'badges': return <ul class="badges">{part.items.map(({ icon, text }) => <li><Icon name={icon} />{text}</li>)}</ul>;
+    case 'notice': return <div class="notice">{part.text.map((text) => <p set:html={text} />)}</div>;
+    case 'chips':
+      return (
+        <ul class="chips">
+          {part.items.map(({ tag, name, place }) => <li><span>{tag}</span><strong>{name}</strong>{place && <span>{place}</span>}</li>)}
+        </ul>
+      );
+    case 'actions': return <p class="actions" data-booking>{part.items.map((action) => <Action {...action} />)}</p>;
+    case 'questions': return <Questions items={part.items} />;
+    case 'clients': return <ClientStrip />;
+    case 'gallery': return <Prints items={part.items} />;
+    case 'links': return <Links items={part.items} />;
+    case 'booking': return <Booking {...part} />;
+    case 'cards': return <Cards items={part.items} columns={part.columns} />;
+    case 'effects': return <Effects items={part.items} />;
+    case 'videos': return <Videos items={part.items} featured={part.featured} />;
+    case 'table': return <Table {...part} />;
+    case 'poster': return <Poster {...part} />;
+    case 'areas': return <Areas items={part.items} />;
+    case 'places': return <Places items={part.items} />;
+    case 'near': return <Near {...part} />;
+    case 'contacts': return <Contacts items={part.items} />;
+    case 'quiz': return <Quiz />;
+    case 'request': return <Request />;
+    case 'reminder': return <Reminder />;
+    case 'map': return <Map title={part.title} />;
+  }
+})}
+
+<style>
+  header { max-width: 52rem; margin-bottom: 1.5rem; }
+  h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.7vw, 2.35rem); line-height: 1.45; }
+  header h2 { margin-block: .35rem 0; font-size: clamp(1.65rem, 3.3vw, 3rem); line-height: 1.42; }
+  .intro { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.075rem; line-height: 1.75; }
+  h3 { margin-block: 1.5rem .75rem; font-size: 1.1rem; line-height: 1.5; }
+  .text, .list { max-width: 46rem; margin-bottom: 1rem; color: var(--soft); line-height: 1.85; }
+  .small { margin-top: .6rem; }
+  .list { padding-inline-start: 1.5rem; }
+  .list li { margin-bottom: .65rem; }
+  .list li::marker { color: var(--ember); }
+  ul.list { list-style: disc; }
+  /* مساحة لمس أعلى من السطر، ولا تغيّر ارتفاعه */
+  .list :global(a) { padding-block: .5rem; }
+  h2 + figure, .text + figure { margin-top: 1.5rem; }
+  figure { max-width: 680px; margin: 1.5rem auto; }
+  figure :global(img) { width: 100%; aspect-ratio: 4 / 3; border: 7px solid #fff; border-radius: 2px; object-fit: cover; box-shadow: var(--print); }
+  figcaption { margin-top: .5rem; color: var(--soft); font-size: .85rem; text-align: center; }
+  .badges, .chips, .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block: 1.25rem; }
+  .badges { justify-content: center; }
+  .badges li { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border: 1.5px solid var(--line); border-radius: 3px; font-size: .88rem; font-weight: 700; }
+  .badges :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--ember); }
+  .notice { margin-block: 1.5rem; border-inline-start: 4px solid var(--orange); padding: 1rem 1.15rem; background: var(--sheet); color: var(--soft); font-size: .92rem; line-height: 1.85; }
+  .notice p + p { margin-top: .75rem; }
+  .notice :global(strong) { color: var(--ink); }
+  .chips li { flex: 1 1 230px; display: grid; gap: .15rem; padding: .7rem 1rem; border: 1.5px solid var(--line); border-radius: 3px; }
+  .chips strong { font-size: .98rem; line-height: 1.5; }
+  .chips span { color: var(--soft); font-size: .82rem; }
+  .chips span:first-child { color: var(--ember); font-size: .75rem; font-weight: 700; }
+  @media (min-width: 48rem) { .text, .list { font-size: 1.0625rem; } }
+</style>

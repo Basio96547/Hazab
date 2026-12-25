@@ -1,0 +1,28 @@
+---
+import type { PartOf } from '../../lib/pages';
+import Photo from '../Photo.astro';
+
+type Props = Pick<PartOf<'poster'>, 'image' | 'caption' | 'facts' | 'text'>;
+const { image, caption, facts, text } = Astro.props;
+---
+<div class="poster">
+  <figure>
+    <Photo picture={image} sizes="(min-width: 56.2rem) 420px, 92vw" />
+    <figcaption set:html={caption} />
+  </figure>
+  <div>
+    <dl>{facts.map(([name, value]) => <div><dt>{name}</dt><dd set:html={value} /></div>)}</dl>
+    {text.map((line) => <p set:html={line} />)}
+  </div>
+</div>
+
+<style>
+  .poster { display: grid; gap: 1.5rem; align-items: start; margin-top: 1.25rem; }
+  figure :global(img) { width: 100%; border: 7px solid #fff; border-radius: 2px; box-shadow: var(--print); }
+  figcaption { margin-top: .5rem; color: var(--soft); font-size: .85rem; text-align: center; }
+  dl > div { padding-block: .7rem; border-bottom: 1px solid var(--faint); }
+  dt { color: var(--soft); font-size: .85rem; }
+  dd { margin: 0; font-weight: 700; }
+  p { margin-top: 1rem; color: var(--soft); line-height: 1.85; }
+  @media (min-width: 56.2rem) { .poster { grid-template-columns: 420px 1fr; gap: 2.4rem; } }
+</style>

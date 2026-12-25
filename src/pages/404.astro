@@ -2,8 +2,24 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="الصفحة غير موجودة | هضاب" description="هذا الرابط لا يقود إلى صفحة في موقع شركة هضاب للألعاب النارية.">
-  <section class="section wide">
+  <section class="wide">
+    <div class="hole" aria-hidden="true"><img src="/assets/img/setup/national-day-flags-finale-800.webp" alt="" width="800" height="600" /><b>404</b></div>
     <h1>الصفحة غير موجودة</h1>
-    <p>ربما تغيّر الرابط أو كُتب ناقصاً. <a href="/">ارجع إلى الرئيسية</a> أو <a href="/contact/">كلّمنا</a>.</p>
+    <p>ربما تغيّر الرابط أو كُتب ناقصاً.</p>
+    <p class="actions">
+      <a class="button solid" href="/">ارجع إلى الرئيسية</a>
+      <a class="button" href="/contact/">كلّمنا</a>
+    </p>
   </section>
 </Base>
+
+<style>
+  section { padding-block: calc(var(--header) + 1rem) 4rem; text-align: center; }
+  .hole { position: relative; display: grid; place-items: center; width: min(100%, 27rem); aspect-ratio: 1.3; margin-inline: auto; }
+  .hole > * { grid-area: 1 / 1; }
+  img { width: 100%; height: 100%; object-fit: cover; mask: url('/assets/powder/hole-mask.webp') 50% / 100% 100% no-repeat; }
+  .hole::after { content: ''; position: absolute; inset: 0; background: url('/assets/powder/hole-ring.webp') 50% / 100% 100% no-repeat; }
+  b { z-index: 1; color: #fff; font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; text-shadow: 0 2px 24px #000a; }
+  h1 { margin-block: 1rem .5rem; font-size: clamp(1.65rem, 5vw, 2.6rem); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+</style>

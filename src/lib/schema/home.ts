@@ -1,5 +1,6 @@
 import { company } from '../company';
 import { plain } from '../text';
+import { video } from '../videos';
 import { companyId, organization, photo, services, url } from './company';
 import about from '../../content/home/about.json';
 import districts from '../../content/home/districts.json';
@@ -24,7 +25,7 @@ const album = (id: string, name: string, description: string, { items }: Album):
 });
 
 const places = districts.areas.flatMap(({ items }) => items.map(({ id, name }) => ({ name, path: `/#${id}` })));
-const pictures = [about.photo, ...serviceCards.items.map(({ image }) => image), ...videos.items.map(({ image }) => image)];
+const pictures = [about.photo, ...serviceCards.items.map(({ image }) => image), ...videos.items.map((slug) => video(slug).image)];
 
 /** البيانات المنظمة للرئيسية، وكلها من النصوص الظاهرة في الصفحة نفسها. */
 export const homeSchema = (): object[] => [

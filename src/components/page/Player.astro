@@ -1,0 +1,23 @@
+---
+import { file, length, video } from '../../lib/videos';
+
+/** مشغّل المقطع. لا يُنزَّل منه شيء قبل ضغط زر التشغيل. */
+interface Props { slug: string }
+const item = video(Astro.props.slug);
+const { image, title, place, date, month } = item;
+---
+<p>{place && `${place} · `}نُشر <time datetime={date}>{month}</time> · المدة <bdi dir="ltr">{length(item)}</bdi></p>
+<figure id={`video-${item.slug}`} style={`--shape: ${image.width} / ${image.height}; --ratio: ${(image.width / image.height).toFixed(3)}; --most: ${image.width < image.height ? 440 : 960}px`}>
+  <video controls playsinline preload="none" poster={image.src} width={image.width} height={image.height} aria-label={title}>
+    <source src={file(item)} type="video/mp4" />
+    متصفحك لا يدعم تشغيل هذا المقطع.
+  </video>
+</figure>
+
+<style>
+  p { font-size: .92rem; }
+  /* لا يتجاوز ارتفاع الشاشة، فيُرى المقطع كله وأزراره */
+  figure { width: min(100%, var(--most), (100svh - 9rem) * var(--ratio)); margin-top: 1.5rem; margin-inline: auto; }
+  video { width: 100%; aspect-ratio: var(--shape); border: 7px solid #fff; border-radius: 2px; background: #000; box-shadow: var(--print); }
+  @media (min-width: 51.3rem) { figure { margin-inline: 0; } }
+</style>

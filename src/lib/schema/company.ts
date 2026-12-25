@@ -30,7 +30,7 @@ export function organization(places: { name: string; path: string }[]): object {
     numberOfEmployees: { '@type': 'QuantitativeValue', value: company.employees },
     taxID: company.registration,
     identifier: { '@type': 'PropertyValue', name: 'السجل التجاري', value: company.registration },
-    sameAs: [...company.social.map(({ href }) => href), company.sister, company.location.map],
+    sameAs: [...company.social, company.sister, company.location.map],
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],

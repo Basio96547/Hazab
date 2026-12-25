@@ -1,0 +1,48 @@
+---
+/** فتيل على حافة الصفحة الداخلية: يحترق مع القراءة، ورأسه حيث وصل القارئ، وينتهي تحت حافة التذييل المحترقة. CSS وحده. */
+---
+<div class="fuse" aria-hidden="true"><i></i></div>
+
+<style>
+  .fuse { display: none; }
+  @property --at { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+  @supports (animation-timeline: scroll()) {
+    .fuse {
+      --width: 8px;
+      display: block;
+      position: fixed;
+      inset: calc(var(--header) + env(safe-area-inset-top)) auto 0 calc(env(safe-area-inset-left) + 1px);
+      z-index: 1;
+      width: var(--width);
+      background:
+        linear-gradient(90deg, #100a088c, #ffffff4d 38%, transparent 60%, #100a0899) 50% / 5px 100% no-repeat,
+        repeating-linear-gradient(28deg, #33261f 0 2.5px, #6f5138 2.5px 5px, #b08a62 5px 8px, #6f5138 8px 9.5px) 50% / 5px 100% no-repeat;
+      pointer-events: none;
+      /* خصائص مفردة: المختصرة مع animation-timeline تُسقط الحركة كلها بعد التصغير */
+      animation-name: burn;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+    /* ما احترق: ورق يغطي الحبل وحده، وأثر السخام أوسع منه وشفاف فلا يخفي نصاً */
+    .fuse::before { content: ''; position: absolute; inset: 0 -14px; padding-inline: 14px; background: url('/assets/powder/scorch.webp') 50% 0 / 30px auto repeat-y, url('/assets/powder/paper.webp') 0 0 / 384px content-box, var(--paper) content-box; clip-path: inset(0 0 calc(100% - var(--at)) 0); }
+    i {
+      position: absolute;
+      inset: var(--at) auto auto 50%;
+      width: 40px;
+      height: 40px;
+      margin: -20px;
+      background:
+        radial-gradient(circle, #fffbe9 0 5%, #ffc53d 9%, #ff6a0080 20%, transparent 46%),
+        repeating-conic-gradient(from 8deg, #ff7a18 0 3deg, transparent 3deg 19deg, #ffb020 19deg 21deg, transparent 21deg 33deg);
+      mask: radial-gradient(circle, #000 18%, transparent 66%);
+    }
+    @media (prefers-reduced-motion: no-preference) { i { animation: spark .5s steps(5) infinite; } }
+    @media (min-width: 73.8rem) {
+      .fuse { --width: 10px; left: calc(env(safe-area-inset-left) + 1.1vw); }
+      i { width: 58px; height: 58px; margin: -29px; }
+    }
+  }
+  @keyframes burn { from { --at: 3%; } to { --at: 98%; } }
+  @keyframes spark { to { rotate: 95deg; scale: .9; } }
+</style>

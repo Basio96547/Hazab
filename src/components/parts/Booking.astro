@@ -1,0 +1,23 @@
+---
+import type { PartOf } from '../../lib/pages';
+import Action from '../Action.astro';
+
+type Props = PartOf<'booking'>;
+const { level = 2, title, id, text, actions } = Astro.props;
+const Heading = `h${level}` as const;
+---
+<div class="booking" data-booking>
+  <Heading id={id}>{title}</Heading>
+  {text.map((line) => <p set:html={line} />)}
+  <p class="actions">{actions.map((action) => <Action {...action} />)}</p>
+</div>
+
+<style>
+  /* فتيل فوق دعوة الحجز */
+  .booking { position: relative; margin-top: 2rem; padding: 2.6rem 0 1rem; }
+  .booking::before { content: ''; position: absolute; inset: 0 0 auto; height: 7px; background: linear-gradient(#ffffff47, transparent 35%, #100a0880), repeating-linear-gradient(118deg, #33261f 0 2.5px, #6f5138 2.5px 5px, #b08a62 5px 8px, #6f5138 8px 9.5px); }
+  h2, h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.45; }
+  p { max-width: 46rem; color: var(--soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; max-width: none; margin-top: 1.5rem; }
+  .actions :global(a) { text-decoration: none; }
+</style>
