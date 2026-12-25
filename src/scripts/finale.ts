@@ -1,9 +1,9 @@
+import { calm } from './calm';
+
 /** فيديو الختام: لا يُحمَّل إلا حين يقترب الزائر منه، ولا لمن قلّل الحركة أو وفّر البيانات. */
 const video = document.querySelector<HTMLVideoElement>('video[data-finale]');
-const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-const saving = connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (video && !saving) {
+if (video && !calm) {
   new IntersectionObserver(
     ([entry]) => {
       if (!entry?.isIntersecting) {
@@ -17,5 +17,3 @@ if (video && !saving) {
     { rootMargin: '40% 0px' },
   ).observe(video);
 }
-
-export {};

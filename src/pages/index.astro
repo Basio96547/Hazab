@@ -43,14 +43,14 @@ const alternates = [
   <Clients />
   <Services />
   <Videos />
-  <div class="fall"><Art name="fall" width={940} height={553} /></div>
+  <div class="fall"><Art name="fall" /></div>
   <Gallery id="gallery" content={gallery} />
   <Gallery id="prep-docs" content={preparation} />
   <Section id="ops" label={operations.label} title={operations.title} text={operations.text}>
     <Cards items={operations.items} />
   </Section>
   <Section id="events" label={occasions.label} title={occasions.title} text={occasions.text}>
-    <Art slot="art" name="smoke" width={940} height={783} />
+    <div slot="art"><Art name="smoke" /></div>
     <Cards items={occasions.items} />
   </Section>
   <Countdown />
@@ -68,6 +68,6 @@ const alternates = [
 
 <style>
   .fall { height: clamp(18rem, 45vw, 40rem); }
-  .fall :global(img) { height: 100%; }
+  .fall :global(:is(powder-art, picture, img)) { height: 100%; }
   .note { margin-top: 2.5rem; text-align: center; }
 </style>

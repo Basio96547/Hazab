@@ -1,11 +1,12 @@
 ---
+import Art from '../Art.astro';
 import Marquee from '../Marquee.astro';
 import Photo from '../Photo.astro';
 import Section from '../Section.astro';
 import clients from '../../content/home/clients.json';
 ---
 <div class="wide count">
-  <img src="/assets/powder/n800.webp" alt="" width="1200" height="448" loading="lazy" decoding="async" />
+  <div><Art name="n800" /></div>
   <p>{clients.counter}</p>
 </div>
 <Section id="clients" label={clients.label} title={clients.title} text={clients.text}>
@@ -21,6 +22,7 @@ import clients from '../../content/home/clients.json';
 
 <style>
   .count { display: grid; justify-items: center; gap: 1.5rem; }
+  .count div { width: 100%; }
   .count p { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 800; line-height: 1.6; text-align: center; text-wrap: balance; }
   li { width: 9rem; margin-inline-end: 1rem; border: 1px solid var(--line); background: #fff; font-size: .92rem; font-weight: 700; line-height: 1.5; text-align: center; }
   li :global(img) { width: 100%; height: 6rem; object-fit: cover; }

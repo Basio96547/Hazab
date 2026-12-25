@@ -1,4 +1,5 @@
 ---
+import Art from '../Art.astro';
 import Icon from '../Icon.astro';
 import { whatsapp } from '../../lib/company';
 import hero from '../../content/home/hero.json';
@@ -7,7 +8,7 @@ import hero from '../../content/home/hero.json';
   <div class="wide grid">
     <h1 id="hero-title">
       <span class="kicker">{hero.kicker}</span>
-      <span class="name"><span>{hero.brand}</span></span>
+      <span class="name"><Art name="home" small="home-m" first /><span>{hero.brand}</span></span>
       <span class="since">{hero.since}</span>
     </h1>
     <div class="side">
@@ -33,9 +34,10 @@ import hero from '../../content/home/hero.json';
     place-items: center;
     aspect-ratio: 1200 / 540;
     margin-inline: calc(-1 * var(--edge));
-    background: url('/assets/powder/home-m.webp') center / 100% auto no-repeat;
   }
-  .name span { font: 400 clamp(8rem, 37vw, 27rem)/1 Hazab, MiSans, sans-serif; }
+  .name > :global(*) { grid-area: 1 / 1; }
+  .name :global(powder-art) { width: 100%; }
+  .name span { z-index: 1; font: 400 clamp(8rem, 37vw, 27rem)/1 Hazab, MiSans, sans-serif; }
   .kicker { font-size: clamp(1.85rem, 5vw, 3.35rem); line-height: 1.35; margin-top: .75rem; }
   .since { color: var(--ember); font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
   .side { margin-top: 1.25rem; }
@@ -48,7 +50,7 @@ import hero from '../../content/home/hero.json';
   .stats span { color: var(--soft); }
 
   @media (min-width: 52rem) {
-    .name { aspect-ratio: 1200 / 500; margin: 0; background-image: url('/assets/powder/home.webp'); }
+    .name { aspect-ratio: 1200 / 500; margin: 0; }
     .name span { font-size: min(33vw, 27rem); }
     /* العنوان على العمودين، والنص الجانبي يجاور سطريه الأخيرين */
     .grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 3rem; }

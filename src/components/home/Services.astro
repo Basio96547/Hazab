@@ -9,7 +9,7 @@ import services from '../../content/home/services.json';
 const { more, help } = services;
 ---
 <Section id="services" label={services.label} title={services.title} text={services.text}>
-  <div slot="art" class="air"><Art name="air" width={940} height={887} /></div>
+  <div slot="art" class="air"><Art name="air" /></div>
   <Rail label="بطاقات الخدمات" previous="الخدمة السابقة" next="الخدمة التالية" size="card">
     {services.items.map(({ title, text, tag, image }) => (
       <article>
