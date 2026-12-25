@@ -21,7 +21,11 @@ for (const file of readdirSync(root, { recursive: true })) {
   if (!/\.(html|css)$/.test(file)) continue;
   const path = join(root, file);
   const up = file === '404.html' ? home : '../'.repeat(file.split(/[\\/]/).length - 1) || './';
-  const move = (target) => (built(target) ? up + target.slice(1) : live + target);
+  const move = (target) => {
+    if (!built(target)) return live + target;
+    // متصفحات فتحت الموقع وقت ربطه بنطاق خاطئ حفظت تحويلاً دائماً لعنوان المجلد وحده
+    return up + (/^\/(?=[?#]|$)/.test(target) ? `index.html${target.slice(1)}` : target.slice(1));
+  };
 
   let text = readFileSync(path, 'utf8');
   if (file.endsWith('.html')) {
