@@ -1,23 +1,28 @@
 /**
  * يجهّز نسخة المتابعة على GitHub Pages من البناء نفسه، ولا يُستعمل في الموقع الحقيقي:
- * الموقع هناك داخل مجلد باسم المستودع، ولا يصح أن تفهرسه جوجل، وبعض صفحاته لم يُبنَ بعد.
+ * لا يصح أن تفهرسها جوجل، وبعض صفحاتها لم يُبنَ بعد. ومسارات الملفات تصير نسبية إلى
+ * الصفحة نفسها، فتعمل على عنوان GitHub (داخل مجلد باسم المستودع) وعلى نطاق خاص معاً.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'dist';
-const folder = `/${process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'Hazab'}`;
 const live = 'https://saudi-fireworks.com';
+const [owner, repository] = (process.env.GITHUB_REPOSITORY ?? 'Basio96547/Hazab').split('/');
+// صفحة 404 تظهر على أي مسار، فلا يصح فيها مسار نسبي
+const home = `https://${owner.toLowerCase()}.github.io/${repository}/`;
 
 const built = (path) => {
   const clean = path.split(/[?#]/)[0];
   return existsSync(join(root, clean, clean.endsWith('/') ? 'index.html' : ''));
 };
-const move = (path) => (built(path) ? folder + path : live + path);
 
 for (const file of readdirSync(root, { recursive: true })) {
   if (!/\.(html|css)$/.test(file)) continue;
   const path = join(root, file);
+  const up = file === '404.html' ? home : '../'.repeat(file.split(/[\\/]/).length - 1) || './';
+  const move = (target) => (built(target) ? up + target.slice(1) : live + target);
+
   let text = readFileSync(path, 'utf8');
   if (file.endsWith('.html')) {
     text = text
@@ -29,4 +34,4 @@ for (const file of readdirSync(root, { recursive: true })) {
   text = text.replace(/(url\(["']?)(\/[^"')]+)/g, (_, start, target) => start + move(target));
   writeFileSync(path, text);
 }
-console.log(`جاهز للنشر تحت ${folder}/`);
+console.log('نسخة المتابعة جاهزة للنشر');
