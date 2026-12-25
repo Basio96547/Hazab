@@ -1,114 +1,35 @@
 {
-  "main": [
-    {
-      "text": "من نحن",
-      "href": "/about/"
-    },
-    {
-      "text": "خدماتنا",
-      "href": "/#services"
-    },
-    {
-      "text": "عروض الألعاب النارية",
-      "href": "/fireworks-shows/"
-    },
-    {
-      "text": "تنظيم العاب نارية",
-      "href": "/organizing/"
-    },
-    {
-      "text": "اعراس",
-      "href": "/weddings/"
-    },
-    {
-      "text": "اتصل بنا",
-      "href": "/contact/"
-    }
-  ],
-  "groups": [
-    {
-      "title": "المناطق",
-      "links": [
-        {
-          "text": "أحياء الرياض",
-          "href": "/#riyadh-districts"
-        },
-        {
-          "text": "جدة",
-          "href": "/jeddah/"
-        },
-        {
-          "text": "الدمام",
-          "href": "/dammam/"
-        },
-        {
-          "text": "كل المناطق",
-          "href": "/regions/"
-        }
-      ]
-    },
-    {
-      "title": "المزيد",
-      "links": [
-        {
-          "text": "أعمالنا",
-          "href": "/projects/"
-        },
-        {
-          "text": "المناسبات",
-          "href": "/#events"
-        },
-        {
-          "text": "المعرض",
-          "href": "/#gallery"
-        },
-        {
-          "text": "السلامة",
-          "href": "/safety/"
-        },
-        {
-          "text": "المدونة",
-          "href": "/blog/"
-        }
-      ]
-    }
-  ],
-  "footer": {
-    "about": "شركة هضاب للألعاب النارية — معتمدة منذ 2006، تختص بتنفيذ عروض الألعاب النارية والمؤثرات للمناسبات الحكومية والخاصة والاحتفالات الوطنية في جميع أنحاء المملكة.",
-    "groups": [
+  "ar": {
+    "skip": "تخطي إلى المحتوى الرئيسي",
+    "menu": "القائمة",
+    "home": "الرئيسية",
+    "main": [
       {
-        "title": "خدماتنا",
-        "links": [
-          {
-            "text": "عروض الألعاب النارية",
-            "href": "/fireworks-shows/"
-          },
-          {
-            "text": "عروض الأعراس",
-            "href": "/weddings/"
-          },
-          {
-            "text": "تنظيم الفعاليات",
-            "href": "/organizing/"
-          },
-          {
-            "text": "اليوم الوطني",
-            "href": "/national-day/"
-          },
-          {
-            "text": "يوم التأسيس",
-            "href": "/taasis-day/"
-          },
-          {
-            "text": "رأس السنة",
-            "href": "/new-year/"
-          },
-          {
-            "text": "السلامة والتصاريح",
-            "href": "/safety/"
-          }
-        ]
+        "text": "من نحن",
+        "href": "/about/"
       },
+      {
+        "text": "خدماتنا",
+        "href": "/#services"
+      },
+      {
+        "text": "عروض الألعاب النارية",
+        "href": "/fireworks-shows/"
+      },
+      {
+        "text": "تنظيم العاب نارية",
+        "href": "/organizing/"
+      },
+      {
+        "text": "اعراس",
+        "href": "/weddings/"
+      },
+      {
+        "text": "اتصل بنا",
+        "href": "/contact/"
+      }
+    ],
+    "groups": [
       {
         "title": "المناطق",
         "links": [
@@ -121,55 +42,387 @@
             "href": "/jeddah/"
           },
           {
-            "text": "الدمام والخبر",
+            "text": "الدمام",
             "href": "/dammam/"
           },
           {
-            "text": "جميع مناطق التغطية",
+            "text": "كل المناطق",
             "href": "/regions/"
           }
         ]
       },
       {
-        "title": "الشركة",
+        "title": "المزيد",
         "links": [
-          {
-            "text": "الرئيسية",
-            "href": "/"
-          },
-          {
-            "text": "من نحن",
-            "href": "/about/"
-          },
           {
             "text": "أعمالنا",
             "href": "/projects/"
           },
           {
+            "text": "المناسبات",
+            "href": "/#events"
+          },
+          {
+            "text": "المعرض",
+            "href": "/#gallery"
+          },
+          {
+            "text": "السلامة",
+            "href": "/safety/"
+          },
+          {
             "text": "المدونة",
             "href": "/blog/"
-          },
-          {
-            "text": "اتصل بنا",
-            "href": "/contact/"
-          },
-          {
-            "text": "English",
-            "href": "/en/"
           }
         ]
       }
     ],
-    "official": [
+    "nav": "التنقل الرئيسي",
+    "other": {
+      "text": "English",
+      "short": "EN",
+      "lang": "en",
+      "href": "/en/"
+    },
+    "whatsapp": "واتساب",
+    "call": "اتصال",
+    "story": "اعرض حالة هضاب",
+    "nudge": "شوف سناب الآن",
+    "dismiss": "إخفاء التنبيه",
+    "chat": "تواصل عبر واتساب",
+    "callNow": "اتصال فوري",
+    "quick": "تواصل سريع",
+    "footer": {
+      "about": "شركة هضاب للألعاب النارية — معتمدة منذ 2006، تختص بتنفيذ عروض الألعاب النارية والمؤثرات للمناسبات الحكومية والخاصة والاحتفالات الوطنية في جميع أنحاء المملكة.",
+      "groups": [
+        {
+          "title": "خدماتنا",
+          "links": [
+            {
+              "text": "عروض الألعاب النارية",
+              "href": "/fireworks-shows/"
+            },
+            {
+              "text": "عروض الأعراس",
+              "href": "/weddings/"
+            },
+            {
+              "text": "تنظيم الفعاليات",
+              "href": "/organizing/"
+            },
+            {
+              "text": "اليوم الوطني",
+              "href": "/national-day/"
+            },
+            {
+              "text": "يوم التأسيس",
+              "href": "/taasis-day/"
+            },
+            {
+              "text": "رأس السنة",
+              "href": "/new-year/"
+            },
+            {
+              "text": "السلامة والتصاريح",
+              "href": "/safety/"
+            }
+          ]
+        },
+        {
+          "title": "المناطق",
+          "links": [
+            {
+              "text": "أحياء الرياض",
+              "href": "/#riyadh-districts"
+            },
+            {
+              "text": "جدة",
+              "href": "/jeddah/"
+            },
+            {
+              "text": "الدمام والخبر",
+              "href": "/dammam/"
+            },
+            {
+              "text": "جميع مناطق التغطية",
+              "href": "/regions/"
+            }
+          ]
+        },
+        {
+          "title": "الشركة",
+          "links": [
+            {
+              "text": "الرئيسية",
+              "href": "/"
+            },
+            {
+              "text": "من نحن",
+              "href": "/about/"
+            },
+            {
+              "text": "أعمالنا",
+              "href": "/projects/"
+            },
+            {
+              "text": "المدونة",
+              "href": "/blog/"
+            },
+            {
+              "text": "اتصل بنا",
+              "href": "/contact/"
+            },
+            {
+              "text": "English",
+              "href": "/en/"
+            }
+          ]
+        }
+      ],
+      "official": [
+        {
+          "text": "الدفاع المدني",
+          "href": "https://998.gov.sa/"
+        },
+        {
+          "text": "المنصة الوطنية الموحدة",
+          "href": "https://www.my.gov.sa/"
+        }
+      ],
+      "licence": "مرخصة في المملكة العربية السعودية",
+      "site": "الموقع الإلكتروني",
+      "channels": "قنوات التواصل",
+      "social": [
+        "إنستقرام",
+        "تيك توك",
+        "يوتيوب",
+        "إكس"
+      ],
+      "linksTitle": "روابط سريعة",
+      "contact": "تواصل",
+      "office": "المقر:",
+      "address": "حي النسيم الشرقي، الرياض 14243، المملكة العربية السعودية",
+      "map": "موقعنا على خرائط قوقل",
+      "officialTitle": "مصادر رسمية",
+      "rights": "شركة هضاب للألعاب النارية. جميع الحقوق محفوظة.",
+      "registration": "س.ت",
+      "legal": [
+        {
+          "text": "سياسة الخصوصية",
+          "href": "/privacy/"
+        },
+        {
+          "text": "الشروط والأحكام",
+          "href": "/terms/"
+        }
+      ]
+    }
+  },
+  "en": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "home": "Home",
+    "main": [
       {
-        "text": "الدفاع المدني",
-        "href": "https://998.gov.sa/"
+        "text": "Services",
+        "href": "/#services"
       },
       {
-        "text": "المنصة الوطنية الموحدة",
-        "href": "https://www.my.gov.sa/"
+        "text": "About",
+        "href": "/about/"
+      },
+      {
+        "text": "Fireworks Shows",
+        "href": "/fireworks-shows/"
+      },
+      {
+        "text": "Fireworks Organizing",
+        "href": "/organizing/"
+      },
+      {
+        "text": "Contact",
+        "href": "/contact/"
       }
     ],
-    "licence": "مرخصة في المملكة العربية السعودية"
+    "groups": [
+      {
+        "title": "Areas",
+        "links": [
+          {
+            "text": "Riyadh districts",
+            "href": "/#riyadh-districts"
+          },
+          {
+            "text": "Jeddah",
+            "href": "/jeddah/"
+          },
+          {
+            "text": "Dammam",
+            "href": "/dammam/"
+          },
+          {
+            "text": "All Regions",
+            "href": "/regions/"
+          }
+        ]
+      },
+      {
+        "title": "More",
+        "links": [
+          {
+            "text": "Projects",
+            "href": "/projects/"
+          },
+          {
+            "text": "Safety",
+            "href": "/safety/"
+          },
+          {
+            "text": "Blog",
+            "href": "/blog/"
+          }
+        ]
+      }
+    ],
+    "nav": "Main navigation",
+    "other": {
+      "text": "العربية",
+      "short": "عربي",
+      "lang": "ar",
+      "href": "/"
+    },
+    "whatsapp": "WhatsApp",
+    "call": "Call",
+    "story": "View Hazab story",
+    "nudge": "See the story now",
+    "dismiss": "Dismiss",
+    "chat": "Chat on WhatsApp",
+    "callNow": "Call now",
+    "quick": "Quick contact",
+    "footer": {
+      "about": "Hazab Fireworks — licensed pyrotechnics in Riyadh and across Saudi Arabia since 2006.",
+      "groups": [
+        {
+          "title": "Services",
+          "links": [
+            {
+              "text": "Fireworks Shows",
+              "href": "/fireworks-shows/"
+            },
+            {
+              "text": "Weddings",
+              "href": "/weddings/"
+            },
+            {
+              "text": "Event Organizing",
+              "href": "/organizing/"
+            },
+            {
+              "text": "National Day",
+              "href": "/national-day/"
+            },
+            {
+              "text": "Founding Day",
+              "href": "/taasis-day/"
+            },
+            {
+              "text": "New Year",
+              "href": "/new-year/"
+            },
+            {
+              "text": "Safety & Permits",
+              "href": "/safety/"
+            }
+          ]
+        },
+        {
+          "title": "Areas",
+          "links": [
+            {
+              "text": "Riyadh districts",
+              "href": "/#riyadh-districts"
+            },
+            {
+              "text": "Jeddah",
+              "href": "/jeddah/"
+            },
+            {
+              "text": "Dammam & Khobar",
+              "href": "/dammam/"
+            },
+            {
+              "text": "All Coverage Regions",
+              "href": "/regions/"
+            }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            {
+              "text": "Home",
+              "href": "/"
+            },
+            {
+              "text": "About Us",
+              "href": "/about/"
+            },
+            {
+              "text": "Projects",
+              "href": "/projects/"
+            },
+            {
+              "text": "Blog",
+              "href": "/blog/"
+            },
+            {
+              "text": "Contact Us",
+              "href": "/contact/"
+            },
+            {
+              "text": "العربية",
+              "href": "/"
+            }
+          ]
+        }
+      ],
+      "official": [
+        {
+          "text": "Civil Defense",
+          "href": "https://998.gov.sa/"
+        },
+        {
+          "text": "National Unified Platform",
+          "href": "https://www.my.gov.sa/"
+        }
+      ],
+      "licence": "Licensed in Saudi Arabia",
+      "site": "Website",
+      "channels": "Contact channels",
+      "social": [
+        "Instagram",
+        "TikTok",
+        "YouTube",
+        "X"
+      ],
+      "linksTitle": "Quick Links",
+      "contact": "Contact",
+      "office": "Head office:",
+      "address": "An Naseem Ash Sharqi District, Riyadh 14243, Saudi Arabia",
+      "map": "View on Google Maps",
+      "officialTitle": "Official Sources",
+      "rights": "Hazab Fireworks Company. All rights reserved.",
+      "registration": "CR",
+      "legal": [
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "text": "Terms & Conditions",
+          "href": "/terms/"
+        }
+      ]
+    }
   }
 }

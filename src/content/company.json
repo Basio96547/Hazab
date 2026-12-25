@@ -30,22 +30,10 @@
     "map": "https://maps.google.com/?cid=9551102394793408172"
   },
   "social": [
-    {
-      "name": "إنستقرام",
-      "href": "https://www.instagram.com/hazabfireworks"
-    },
-    {
-      "name": "تيك توك",
-      "href": "https://www.tiktok.com/@hazabfireworks"
-    },
-    {
-      "name": "يوتيوب",
-      "href": "https://www.youtube.com/@hazab2040"
-    },
-    {
-      "name": "إكس",
-      "href": "https://x.com/hazabFeuerwerk"
-    }
+    "https://www.instagram.com/hazabfireworks",
+    "https://www.tiktok.com/@hazabfireworks",
+    "https://www.youtube.com/@hazab2040",
+    "https://x.com/hazabFeuerwerk"
   ],
   "sister": "https://hazabfireworks.com",
   "site": {

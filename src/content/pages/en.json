@@ -1,0 +1,502 @@
+{
+  "title": "Saudi Arabia Fireworks Company | Licensed Since 2006 | Hazab",
+  "description": "Hazab: fireworks company licensed in Saudi Arabia since 2006 — aerial, cold spark, drone & laser shows across Riyadh, Jeddah and 13 regions. Permits and insurance.",
+  "cover": {
+    "src": "/assets/img/brand/og-cover.jpg",
+    "alt": "Professional Saudi fireworks show by Hazab",
+    "width": 1200,
+    "height": 630
+  },
+  "lang": "en",
+  "trail": [],
+  "name": "Saudi Fireworks",
+  "heading": "Saudi Fireworks — Hazab Licensed Pyrotechnics Company",
+  "label": "Licensed & Certified Since 2006",
+  "lead": [
+    "Hazab is a Saudi fireworks company and licensed pyrotechnics provider in Riyadh and Jeddah. As a trusted fireworks company in Saudi Arabia, we specialize in licensed pyrotechnics shows across all 13 regions — official Civil Defense permits, comprehensive insurance, and professional on-site execution."
+  ],
+  "actions": [
+    {
+      "text": "Chat on WhatsApp",
+      "to": "whatsapp"
+    },
+    {
+      "text": "Our Services",
+      "to": "#services"
+    }
+  ],
+  "stats": [
+    {
+      "value": "20+",
+      "label": "Years Experience"
+    },
+    {
+      "value": "12+",
+      "label": "Show &amp; Effect Types"
+    },
+    {
+      "value": "13",
+      "label": "Regions Covered"
+    }
+  ],
+  "photo": {
+    "src": "/assets/img/gallery/fireworks-show.jpg",
+    "alt": "National celebration fireworks behind the Saudi flagpole — Hazab Fireworks",
+    "width": 682,
+    "height": 1024
+  },
+  "art": "fireworks-shows",
+  "sections": [
+    {
+      "id": "about",
+      "blocks": [
+        {
+          "parts": [
+            {
+              "type": "head",
+              "title": "From Riyadh in 2006 to All 13 Regions",
+              "label": "About Us",
+              "id": "about-title"
+            }
+          ]
+        },
+        {
+          "rule": true,
+          "parts": [
+            {
+              "type": "text",
+              "text": "Founded in 2006 in Riyadh, Hazab Fireworks is a licensed Saudi pyrotechnics company. Based in An Naseem Ash Sharqi district in east Riyadh, we serve clients across all 13 administrative regions with a trained field team that meets the highest technical and safety specifications."
+            },
+            {
+              "type": "text",
+              "text": "We act as your full operational partner: we assess your venue, measure audience distance and wind conditions, recommend the right mix of aerial fireworks, cold spark fountains, confetti, or laser shows, and clarify what requires official permits versus what can be safely executed indoors. From planning to the final spark, we synchronize every moment with your event program."
+            },
+            {
+              "type": "text",
+              "text": "Our work spans government, municipal, and private clients — weddings, National Day celebrations, festivals, and corporate events — with official permits and comprehensive insurance on every show."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "type": "badges",
+              "items": [
+                {
+                  "icon": "check",
+                  "text": "Licensed in Saudi Arabia"
+                },
+                {
+                  "icon": "check",
+                  "text": "Fully Insured"
+                },
+                {
+                  "icon": "check",
+                  "text": "Official Permits"
+                },
+                {
+                  "icon": "check",
+                  "text": "20+ Years Experience"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rule": true,
+          "parts": [
+            {
+              "type": "title",
+              "level": 3,
+              "text": "Licensed Pyrotechnics in Riyadh, Jeddah and All Saudi Regions"
+            },
+            {
+              "type": "text",
+              "text": "Whether you need Saudi fireworks for a wedding in Riyadh, a National Day celebration on Jeddah Corniche, or a corporate gala anywhere in the Kingdom, Hazab Licensed Pyrotechnics Company delivers safe, permitted, and spectacular shows. Our field teams cover open-air aerial displays, indoor cold spark fountains, laser shows, drone shows, and full event coordination from site survey to final ignition."
+            },
+            {
+              "type": "text",
+              "text": "We are licensed in Saudi Arabia and carry comprehensive insurance for every show. Contact us for a free consultation — licensed pyrotechnics in Riyadh and Jeddah with transparent pricing based on your event size and venue requirements."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "blocks": [
+        {
+          "parts": [
+            {
+              "type": "head",
+              "title": "Our Pyrotechnic & Visual Effects Services",
+              "label": "Services",
+              "text": "We master 12+ types of displays to match your budget and occasion.",
+              "id": "services-title"
+            },
+            {
+              "type": "cards",
+              "items": [
+                {
+                  "icon": "burst",
+                  "title": "Aerial Fireworks",
+                  "text": "High-altitude colorful formations for open venues, National Day, festivals, and large-scale outdoor events.",
+                  "tag": "Most Popular"
+                },
+                {
+                  "icon": "burst",
+                  "title": "Cold Spark",
+                  "text": "Low-heat spark effects ideal for indoor halls, walkways, and stages — luxurious visuals with minimal heat.",
+                  "tag": "Indoor Suitable"
+                },
+                {
+                  "icon": "fountain",
+                  "title": "Fire Fountains",
+                  "text": "Golden cascading waterfalls for bridal entrances, stages, and photo moments."
+                },
+                {
+                  "icon": "burst",
+                  "title": "Confetti &amp; Streamers",
+                  "text": "Celebratory confetti and paper launch systems for indoor and outdoor events."
+                },
+                {
+                  "icon": "bulb",
+                  "title": "Laser Shows",
+                  "text": "Laser displays synchronized with music and event programs for stunning visual impact."
+                },
+                {
+                  "icon": "smoke",
+                  "title": "Colored Smoke &amp; Stage FX",
+                  "text": "Colored smoke and stage lighting effects to complement pyrotechnic displays."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Learn about our <a href=\"/safety/\">safety standards and permit process</a>, or visit our <a href=\"/\">Riyadh</a> and <a href=\"/jeddah/\">Jeddah</a> service pages."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regions",
+      "blocks": [
+        {
+          "parts": [
+            {
+              "type": "head",
+              "title": "Saudi Fireworks in Riyadh, Jeddah and Nationwide",
+              "label": "Coverage",
+              "id": "regions-title"
+            }
+          ]
+        },
+        {
+          "rule": true,
+          "parts": [
+            {
+              "type": "text",
+              "text": "Hazab Saudi Fireworks delivers licensed pyrotechnics shows across the Kingdom — from National Day celebrations on Jeddah Corniche and Riyadh Boulevard to weddings, corporate galas, graduation ceremonies, and government events. Our mobile field teams operate in all 13 administrative regions with Civil Defense permits and full insurance on every show."
+            },
+            {
+              "type": "text",
+              "text": "In <strong>Riyadh</strong>, we serve every district — Al Yasmin, Al Narjis, Al Olaya, Al Malaz, Al Yarmouk, Al Aziziyah, Al Suwaidi, Diriyah, and Boulevard Riyadh. See our <a href=\"/\">Arabic homepage</a> for the full district-by-district breakdown."
+            },
+            {
+              "type": "text",
+              "text": "In <strong>Jeddah</strong>, we cover Al Hamra, Al Shati, Obhur North &amp; South, Al Rawdah, Al Faisaliyah, Al Rawis, Jeddah Corniche, and the Economic City. See our <a href=\"/jeddah/\">Jeddah page</a> for coastal and indoor venue details."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "type": "cards",
+              "items": [
+                {
+                  "icon": "ring",
+                  "title": "Weddings &amp; Private Events",
+                  "text": "Cold spark bridal entrances, fire fountains, confetti, and outdoor aerial displays for weddings and celebrations."
+                },
+                {
+                  "icon": "flag",
+                  "title": "National Day &amp; Public Events",
+                  "text": "Large-scale Saudi fireworks for National Day, Founding Day, festivals, and municipal celebrations."
+                },
+                {
+                  "icon": "pin",
+                  "title": "Corporate &amp; Government",
+                  "text": "Product launches, annual galas, and official ceremonies with full permit and safety compliance."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "blocks": [
+        {
+          "parts": [
+            {
+              "type": "head",
+              "title": "Frequently Asked Questions",
+              "label": "FAQ",
+              "id": "faq-title"
+            },
+            {
+              "type": "questions",
+              "items": [
+                {
+                  "question": "How do I choose a fireworks company in Saudi Arabia?",
+                  "answer": "Ask for three things: a commercial registration you can verify, a company that obtains the Civil Defense permit for your specific event, and a written site-safety plan. Hazab Fireworks has operated from Riyadh since 2006, covers all 13 Saudi regions, and handles the permit for every show it runs for government, municipal and private clients."
+                },
+                {
+                  "question": "Do you provide fireworks shows in Riyadh and Jeddah?",
+                  "answer": "Yes. Hazab organizes licensed fireworks in <a href=\"/\">Riyadh</a> (every district from Al Yasmin to Diriyah and Boulevard Riyadh) and <a href=\"/jeddah/\">Jeddah</a> (coastal venues along the Red Sea Corniche) — plus all 13 administrative regions."
+                },
+                {
+                  "question": "Do fireworks require a permit in Saudi Arabia?",
+                  "answer": "Yes. All outdoor aerial fireworks displays require official permits from the General Directorate of Civil Defense. Hazab handles the entire permit process on your behalf — venue coordination, compliance documentation, and all paperwork. <a href=\"/safety/\">See our safety &amp; permits page.</a>"
+                },
+                {
+                  "question": "What is the difference between aerial fireworks and cold spark?",
+                  "answer": "Aerial fireworks launch outdoors and rise tens of meters — ideal for open venues, National Day, and large festivals. Cold spark machines heat a fine metal alloy electrically to throw low-heat sparks — far cooler than pyrotechnics, but not heat-free, so we place them at the manufacturer's clearance distance from guests, fabrics and decor. They suit halls, stages and hotel events once the venue has approved them."
+                },
+                {
+                  "question": "Do you serve government clients?",
+                  "answer": "Yes. Past clients include the municipalities of Al-Dawadmi, Al-Majmaah and Al-Jumum, other government entities and a government cultural center — National Day and Founding Day events among them — and every show runs under its own Civil Defense permit."
+                },
+                {
+                  "question": "How much do fireworks displays cost in Saudi Arabia?",
+                  "answer": "Pricing depends on show type (aerial, cold spark, laser), duration, venue size, and location. Contact us via WhatsApp for a free consultation and a detailed quote tailored to your event — response within 24 hours."
+                },
+                {
+                  "question": "Do you offer drone shows and laser shows in Saudi Arabia?",
+                  "answer": "Yes. We provide drone shows (illuminated UAV formations synchronized with music) and laser shows (precision laser displays) across Saudi Arabia. Drone shows suit large outdoor festivals and Boulevard Riyadh. Laser shows are ideal for corporate galas and hotel events."
+                },
+                {
+                  "question": "Are your fireworks shows fully insured?",
+                  "answer": "Yes. Every Hazab show carries comprehensive insurance covering the venue, execution team, and audience — a condition of the fireworks activity permit in Saudi Arabia and of our own internal safety standards."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "blocks": [
+        {
+          "parts": [
+            {
+              "type": "head",
+              "title": "Related Pages",
+              "id": "related-title"
+            }
+          ]
+        },
+        {
+          "rule": true,
+          "parts": [
+            {
+              "type": "list",
+              "items": [
+                "<a href=\"/\">Arabic homepage — <span lang=\"ar\" dir=\"rtl\">شركة العاب نارية</span> in Riyadh and all cities</a>",
+                "<a href=\"/\">Fireworks Riyadh — licensed shows in all districts</a>",
+                "<a href=\"/jeddah/\">Fireworks Jeddah — licensed shows in all districts</a>",
+                "<a href=\"/safety/\">Safety &amp; Permits — Civil Defense standards</a>",
+                "<a href=\"/#services\">All services and visual effects</a>",
+                "<a href=\"/#gallery\">Photo gallery of successful shows</a>",
+                "<a href=\"/#contact\">Contact us — free consultation</a>"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Official resources: <a href=\"https://998.gov.sa/\" target=\"_blank\" rel=\"noopener noreferrer\">Saudi Civil Defense</a> · <a href=\"https://www.my.gov.sa/\" target=\"_blank\" rel=\"noopener noreferrer\">National Platform</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "blocks": [
+        {
+          "parts": [
+            {
+              "type": "head",
+              "title": "Book Your Free Consultation",
+              "label": "Contact",
+              "id": "contact-title"
+            },
+            {
+              "type": "contacts",
+              "items": [
+                {
+                  "icon": "mobile",
+                  "title": "WhatsApp",
+                  "text": [
+                    "<a href=\"https://wa.me/966540784699\" rel=\"noopener nofollow\">Chat directly on WhatsApp</a>"
+                  ]
+                },
+                {
+                  "icon": "phone-line",
+                  "title": "Phone",
+                  "text": [
+                    "<a href=\"tel:+966540784699\">+966 54 078 4699</a>"
+                  ]
+                },
+                {
+                  "icon": "mail",
+                  "title": "Email",
+                  "text": [
+                    "<a href=\"mailto:hazab2040@gmail.com\">hazab2040@gmail.com</a>"
+                  ]
+                },
+                {
+                  "icon": "place",
+                  "title": "Location",
+                  "text": [
+                    "An Naseem Ash Sharqi District, Riyadh 14243, Saudi Arabia"
+                  ]
+                },
+                {
+                  "icon": "globe-2",
+                  "title": "Follow Us",
+                  "text": [],
+                  "links": [
+                    {
+                      "text": "Instagram",
+                      "href": "https://www.instagram.com/hazabfireworks"
+                    },
+                    {
+                      "text": "TikTok",
+                      "href": "https://www.tiktok.com/@hazabfireworks"
+                    },
+                    {
+                      "text": "YouTube",
+                      "href": "https://www.youtube.com/@hazab2040"
+                    },
+                    {
+                      "text": "X",
+                      "href": "https://x.com/hazabFeuerwerk"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "type": "booking",
+              "title": "Ready for Your Next Event?",
+              "text": [
+                "Whether it's a wedding, National Day celebration, or corporate gala, we turn your vision into a breathtaking and safe pyrotechnic experience."
+              ],
+              "actions": [
+                {
+                  "text": "Start a Conversation",
+                  "to": "whatsapp"
+                }
+              ],
+              "level": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-25",
+  "shortTitle": "Saudi Fireworks | Hazab — Licensed Pyrotechnics Riyadh & Jeddah",
+  "summary": "Hazab Saudi Fireworks — licensed pyrotechnics company since 2006. Professional fireworks shows, cold spark, laser shows, and drone shows in Riyadh, Jeddah and all Saudi regions.",
+  "about": [
+    "Saudi Fireworks Company",
+    "Licensed Pyrotechnics Saudi Arabia",
+    "Fireworks Riyadh",
+    "Fireworks Jeddah",
+    "National Day Fireworks Saudi Arabia"
+  ],
+  "keywords": "Saudi fireworks, fireworks company Saudi Arabia, licensed pyrotechnics Saudi Arabia, fireworks Riyadh, fireworks Jeddah, Hazab fireworks, cold spark Saudi Arabia",
+  "area": [
+    {
+      "@type": "Country",
+      "name": "Saudi Arabia"
+    }
+  ],
+  "facts": [
+    {
+      "@type": "Service",
+      "name": "Professional Fireworks Display Services — Saudi Arabia",
+      "description": "Licensed pyrotechnics shows across all Saudi regions — aerial fireworks, cold spark, laser shows, drone shows, and full event coordination with Civil Defense permits and insurance",
+      "provider": {
+        "@id": "https://saudi-fireworks.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Saudi Arabia"
+      },
+      "serviceType": "Pyrotechnics Display Service",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Fireworks & Visual Effects Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Aerial Fireworks — outdoor venues, National Day, festivals"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cold Spark — low-heat spark effects suitable for indoor halls and stages"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fire Fountains — golden cascades for bridal entrances"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Laser Shows — music-synchronized laser displays"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Drone Shows — illuminated drone formations for large events"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Confetti & Streamers — celebratory launch systems"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Colored Smoke & Stage FX — theatrical effects and photography"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
