@@ -1,0 +1,62 @@
+---
+import Art from '../Art.astro';
+import Fold from '../Fold.astro';
+import Photo from '../Photo.astro';
+import Rail from '../Rail.astro';
+import Section from '../Section.astro';
+import services from '../../content/home/services.json';
+
+const { more, help } = services;
+---
+<Section id="services" label={services.label} title={services.title} text={services.text}>
+  <div slot="art" class="air"><Art name="air" width={940} height={887} /></div>
+  <Rail label="بطاقات الخدمات" previous="الخدمة السابقة" next="الخدمة التالية" size="card">
+    {services.items.map(({ title, text, tag, image }) => (
+      <article>
+        <div class="media">
+          <Photo picture={image} sizes="24rem" />
+          {tag && <span class="tag">{tag}</span>}
+        </div>
+        <h3>{title}</h3>
+        <p set:html={text} />
+      </article>
+    ))}
+  </Rail>
+  <div class="more">
+    <Fold title={`${more.title} ${more.count}`} level={3}>
+      {more.groups.map(({ title, items }) => (
+        <section>
+          <h3>{title}</h3>
+          <ul>
+            {items.map((item) => (
+              <li>
+                <h4>{item.title}{item.tag && <span class="tag">{item.tag}</span>}</h4>
+                <p set:html={item.text} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </Fold>
+  </div>
+  <div class="help">
+    <h3>{help.title}</h3>
+    <p set:html={help.text} />
+  </div>
+</Section>
+
+<style>
+  .air { width: 100%; max-width: 38rem; margin-inline: auto; }
+  article .media { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 3; margin-bottom: 1rem; border: 6px solid #fff; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .media :global(img) { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .media .tag { position: absolute; inset: .6rem .6rem auto auto; }
+  .tag { padding: .1rem .7rem; border-radius: 3px; background: var(--ink); color: #fff; font-size: .85rem; font-weight: 700; }
+  article p, li p { color: var(--soft); }
+  .more { margin-top: 2.5rem; }
+  section + section { margin-top: 2rem; }
+  section > h3 { color: var(--ember); }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; }
+  li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; color: var(--ink); }
+  .help { max-width: 42rem; margin: 2.5rem auto 0; text-align: center; }
+</style>

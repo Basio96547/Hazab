@@ -1,0 +1,53 @@
+---
+import Fold from '../Fold.astro';
+import { whatsapp } from '../../lib/company';
+import districts from '../../content/home/districts.json';
+
+const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+---
+<Fold id="riyadh-districts" titleId="riyadh-venues" title={districts.title} level={2}>
+  {districts.intro.map((text) => <p set:html={text} />)}
+  <p>
+    <label class="unseen" for="district">{districts.search}</label>
+    <input id="district" type="search" autocomplete="off" placeholder={districts.placeholder} data-district-search />
+  </p>
+  <nav aria-label="القفز إلى جهة في الرياض">
+    {districts.areas.map(({ id, title }) => <a href={`#${id}`}>{title.split(' — ')[0]}</a>)}
+  </nav>
+  <p data-district-none hidden set:html={districts.empty} />
+  {districts.areas.map(({ id, title, items }) => (
+    <section data-district-area>
+      <h3 id={id}>{title}</h3>
+      <div class="grid">
+        {items.map((place) => (
+          <article id={place.id} data-district={place.name}>
+            <h4>{place.href ? <a href={place.href}>{place.name}</a> : place.name}</h4>
+            {place.text.map((text) => <p set:html={text} />)}
+            <p class="where">
+              {place.km} كم بخط مستقيم من المقر — <a href={map(place.lat, place.lon)} target="_blank" rel="noopener nofollow"><bdi>{place.lat}, {place.lon}</bdi></a>
+            </p>
+            {place.href && <a class="button" href={place.href}>التفاصيل الكاملة<span class="unseen">: {place.name}</span></a>}
+            <a class="button" href={whatsapp(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)} rel="noopener nofollow">اطلب عرضاً في {place.name}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p set:html={districts.outro} />
+</Fold>
+
+<style>
+  input { width: 100%; max-width: 32rem; min-height: 3rem; padding: .5rem 1rem; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  nav a { padding-block: .4rem; font-weight: 700; text-underline-offset: .35em; }
+  section { padding-top: 1.5rem; }
+  h3, h4 { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 1.25rem; }
+  article { display: flex; flex-direction: column; align-items: stretch; gap: .6rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .where { margin-top: auto; font-size: .95rem; }
+  article:target { outline: 3px solid var(--ember); outline-offset: .75rem; }
+</style>
+
+<script>
+  import '../../scripts/districts';
+</script>

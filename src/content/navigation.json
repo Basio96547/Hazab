@@ -1,0 +1,175 @@
+{
+  "main": [
+    {
+      "text": "من نحن",
+      "href": "/about/"
+    },
+    {
+      "text": "خدماتنا",
+      "href": "/#services"
+    },
+    {
+      "text": "عروض الألعاب النارية",
+      "href": "/fireworks-shows/"
+    },
+    {
+      "text": "تنظيم العاب نارية",
+      "href": "/organizing/"
+    },
+    {
+      "text": "اعراس",
+      "href": "/weddings/"
+    },
+    {
+      "text": "اتصل بنا",
+      "href": "/contact/"
+    }
+  ],
+  "groups": [
+    {
+      "title": "المناطق",
+      "links": [
+        {
+          "text": "أحياء الرياض",
+          "href": "/#riyadh-districts"
+        },
+        {
+          "text": "جدة",
+          "href": "/jeddah/"
+        },
+        {
+          "text": "الدمام",
+          "href": "/dammam/"
+        },
+        {
+          "text": "كل المناطق",
+          "href": "/regions/"
+        }
+      ]
+    },
+    {
+      "title": "المزيد",
+      "links": [
+        {
+          "text": "أعمالنا",
+          "href": "/projects/"
+        },
+        {
+          "text": "المناسبات",
+          "href": "/#events"
+        },
+        {
+          "text": "المعرض",
+          "href": "/#gallery"
+        },
+        {
+          "text": "السلامة",
+          "href": "/safety/"
+        },
+        {
+          "text": "المدونة",
+          "href": "/blog/"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "about": "شركة هضاب للألعاب النارية — معتمدة منذ 2006، تختص بتنفيذ عروض الألعاب النارية والمؤثرات للمناسبات الحكومية والخاصة والاحتفالات الوطنية في جميع أنحاء المملكة.",
+    "groups": [
+      {
+        "title": "خدماتنا",
+        "links": [
+          {
+            "text": "عروض الألعاب النارية",
+            "href": "/fireworks-shows/"
+          },
+          {
+            "text": "عروض الأعراس",
+            "href": "/weddings/"
+          },
+          {
+            "text": "تنظيم الفعاليات",
+            "href": "/organizing/"
+          },
+          {
+            "text": "اليوم الوطني",
+            "href": "/national-day/"
+          },
+          {
+            "text": "يوم التأسيس",
+            "href": "/taasis-day/"
+          },
+          {
+            "text": "رأس السنة",
+            "href": "/new-year/"
+          },
+          {
+            "text": "السلامة والتصاريح",
+            "href": "/safety/"
+          }
+        ]
+      },
+      {
+        "title": "المناطق",
+        "links": [
+          {
+            "text": "أحياء الرياض",
+            "href": "/#riyadh-districts"
+          },
+          {
+            "text": "جدة",
+            "href": "/jeddah/"
+          },
+          {
+            "text": "الدمام والخبر",
+            "href": "/dammam/"
+          },
+          {
+            "text": "جميع مناطق التغطية",
+            "href": "/regions/"
+          }
+        ]
+      },
+      {
+        "title": "الشركة",
+        "links": [
+          {
+            "text": "الرئيسية",
+            "href": "/"
+          },
+          {
+            "text": "من نحن",
+            "href": "/about/"
+          },
+          {
+            "text": "أعمالنا",
+            "href": "/projects/"
+          },
+          {
+            "text": "المدونة",
+            "href": "/blog/"
+          },
+          {
+            "text": "اتصل بنا",
+            "href": "/contact/"
+          },
+          {
+            "text": "English",
+            "href": "/en/"
+          }
+        ]
+      }
+    ],
+    "official": [
+      {
+        "text": "الدفاع المدني",
+        "href": "https://998.gov.sa/"
+      },
+      {
+        "text": "المنصة الوطنية الموحدة",
+        "href": "https://www.my.gov.sa/"
+      }
+    ],
+    "licence": "مرخصة في المملكة العربية السعودية"
+  }
+}

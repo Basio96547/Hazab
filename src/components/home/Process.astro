@@ -1,0 +1,36 @@
+---
+import Section from '../Section.astro';
+import process from '../../content/home/process.json';
+---
+<Section id="process" label={process.label} title={process.title} text={process.text}>
+  <ol>
+    {process.items.map(({ title, text }) => (
+      <li>
+        <h3>{title}</h3>
+        <p set:html={text} />
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  ol { display: grid; padding: 0; list-style: none; counter-reset: step; }
+  li { position: relative; padding: 0 3.25rem 2.25rem 0; counter-increment: step; }
+  li::before {
+    content: counter(step) / '';
+    position: absolute;
+    inset: 0 0 auto auto;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+  }
+  /* فتيل يصل الخطوات */
+  li:not(:last-child)::after { content: ''; position: absolute; inset: 2.6rem 1rem .5rem auto; border-inline-start: 2px dashed var(--ember); }
+  p { color: var(--soft); }
+  @media (min-width: 56rem) { ol { grid-template-columns: repeat(3, 1fr); } li { padding-inline-end: 2rem; } li::after { display: none; } }
+</style>

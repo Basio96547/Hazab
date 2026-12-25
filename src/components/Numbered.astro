@@ -1,0 +1,38 @@
+---
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+---
+<div class="grid">
+  {items.map(({ title, text }) => (
+    <article>
+      <h3>{title}</h3>
+      <p set:html={text} />
+    </article>
+  ))}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2.25rem clamp(1.5rem, 3vw, 2.5rem);
+    counter-reset: number;
+  }
+  article {
+    position: relative;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.1rem;
+    counter-increment: number;
+  }
+  /* الرقم زينة في الـCSS، فلا يدخل نص الصفحة */
+  article::before {
+    content: counter(number, decimal-leading-zero) / '';
+    position: absolute;
+    inset: .1rem auto auto 0;
+    color: #10112a14;
+    font: 800 4.5rem/1 MiSans, sans-serif;
+    pointer-events: none;
+  }
+  h3, p { position: relative; }
+  p { margin-top: .4rem; color: var(--soft); }
+</style>

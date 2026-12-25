@@ -1,0 +1,61 @@
+---
+import Districts from './Districts.astro';
+import Fold from '../Fold.astro';
+import Photo from '../Photo.astro';
+import Section from '../Section.astro';
+import { address, company } from '../../lib/company';
+import about from '../../content/home/about.json';
+import regions from '../../content/home/regions.json';
+
+const { badge, story, office } = about;
+---
+<Section id="about" label={about.label} title={about.title} text={about.text}>
+  <div class="story">
+    <figure>
+      <Photo picture={about.photo} sizes="(min-width: 56rem) 36rem, 100vw" />
+      <figcaption><strong>{badge.value}</strong> {badge.text}</figcaption>
+    </figure>
+    <div>
+      <h3>{story.title}</h3>
+      <p set:html={story.text} />
+      <a class="button" href={story.link.href}>{story.link.text}</a>
+    </div>
+  </div>
+  <div class="office" id="nap">
+    <h3>{office.title}</h3>
+    <address>
+      <p><strong>{company.name}</strong></p>
+      <p>{address}</p>
+      <p>
+        هاتف: <a href={`tel:${company.phone}`} dir="ltr">{company.phoneText}</a> —
+        بريد: <a href={`mailto:${company.email}`} dir="ltr">{company.email}</a>
+      </p>
+      <p>{office.hours}</p>
+      <p><a href={company.location.map} target="_blank" rel="noopener noreferrer">موقع المقر على خرائط قوقل</a></p>
+    </address>
+    <p>{office.note}</p>
+  </div>
+  <Districts />
+  <Fold title={regions.title} level={2}>
+    <p set:html={regions.text} />
+    <ul id="regions">{regions.items.map(({ name, href }) => <li><a href={href}>{name}</a></li>)}</ul>
+    <p set:html={regions.note} />
+  </Fold>
+</Section>
+
+<style>
+  .story { display: grid; gap: 1.75rem 3rem; align-items: center; }
+  .story h3 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); }
+  .story p { margin-block: .75rem 1.25rem; color: var(--soft); }
+  figure { position: relative; border: 6px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  figure > :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { position: absolute; inset: auto 0 0 auto; padding: .5rem 1.1rem; background: var(--paper); font-weight: 700; }
+  figcaption strong { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.3; }
+  .office { margin-block: 2.75rem; border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+  address { margin-block: .5rem; font-style: normal; }
+  .office > p { color: var(--soft); }
+  ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  ul a { display: block; padding: .45rem 1rem; border: 1px solid var(--ink); border-radius: 3px; color: var(--ink); font-weight: 700; text-decoration: none; }
+  ul a:hover { background: var(--ink); color: #fff; }
+  @media (min-width: 56rem) { .story { grid-template-columns: 1fr 1fr; } }
+</style>

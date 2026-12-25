@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import Cards from '../components/Cards.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Section from '../components/Section.astro';
+import About from '../components/home/About.astro';
+import Clients from '../components/home/Clients.astro';
+import Countdown from '../components/home/Countdown.astro';
+import Finale from '../components/home/Finale.astro';
+import Gallery from '../components/home/Gallery.astro';
+import Guide from '../components/home/Guide.astro';
+import Hero from '../components/home/Hero.astro';
+import Process from '../components/home/Process.astro';
+import Questions from '../components/home/Questions.astro';
+import Services from '../components/home/Services.astro';
+import Trust from '../components/home/Trust.astro';
+import Videos from '../components/home/Videos.astro';
+import Why from '../components/home/Why.astro';
+import { homeSchema } from '../lib/schema/home';
+import gallery from '../content/home/gallery.json';
+import occasions from '../content/home/occasions.json';
+import operations from '../content/home/operations.json';
+import page from '../content/home/page.json';
+import preparation from '../content/home/preparation.json';
+import pricing from '../content/home/pricing.json';
+
+const alternates = [
+  { lang: 'ar-SA', path: '/' },
+  { lang: 'en', path: '/en/' },
+  { lang: 'x-default', path: '/' },
+];
+---
+<Base title={page.title} description={page.description} alternates={alternates} schema={homeSchema()}>
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hazab-wordmark.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/powder/home-m.webp" media="(max-width: 51.99rem)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/powder/home.webp" media="(min-width: 52rem)" fetchpriority="high" />
+  </Fragment>
+  <Hero />
+  <Trust />
+  <Why />
+  <Clients />
+  <Services />
+  <Videos />
+  <div class="fall"><Art name="fall" width={940} height={553} /></div>
+  <Gallery id="gallery" content={gallery} />
+  <Gallery id="prep-docs" content={preparation} />
+  <Section id="ops" label={operations.label} title={operations.title} text={operations.text}>
+    <Cards items={operations.items} />
+  </Section>
+  <Section id="events" label={occasions.label} title={occasions.title} text={occasions.text}>
+    <Art slot="art" name="smoke" width={940} height={783} />
+    <Cards items={occasions.items} />
+  </Section>
+  <Countdown />
+  <Process />
+  <Section id="pricing" label={pricing.label} title={pricing.title} text={pricing.text}>
+    <Cards items={pricing.items} />
+    <p class="note" set:html={pricing.note} />
+  </Section>
+  <Guide />
+  <About />
+  <Questions />
+  <Finale />
+  <Lightbox />
+</Base>
+
+<style>
+  .fall { height: clamp(18rem, 45vw, 40rem); }
+  .fall :global(img) { height: 100%; }
+  .note { margin-top: 2.5rem; text-align: center; }
+</style>

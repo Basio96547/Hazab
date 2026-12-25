@@ -1,0 +1,22 @@
+---
+import icons from '../content/icons.json';
+
+interface Props { name: string }
+const { name } = Astro.props;
+const shape = Object.entries(icons).find(([key]) => key === name)?.[1];
+if (!shape) throw new Error(`لا أيقونة باسم ${name}`);
+---
+<svg viewBox="0 0 24 24" aria-hidden="true" set:html={shape} />
+
+<style>
+  svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import Icon from '../Icon.astro';
+import Marquee from '../Marquee.astro';
+import trust from '../../content/home/trust.json';
+---
+<div class="strip">
+  <Marquee label={trust.label} seconds={48}>
+    {trust.items.map(({ icon, text }) => <li><Icon name={icon} />{text}</li>)}
+  </Marquee>
+</div>
+
+<style>
+  .strip { border-block: 2px solid var(--ink); padding-block: .35rem; }
+  .strip :global(.marquee) { display: flex; align-items: center; }
+  .strip :global(.view) { flex: 1; min-width: 0; }
+  .strip :global(.pause) { margin: 0; border: 0; }
+  li { display: flex; align-items: center; gap: .65rem; margin-inline-end: 2.5rem; font-weight: 700; white-space: nowrap; }
+  li :global(svg) { color: var(--ember); }
+</style>

@@ -1,0 +1,23 @@
+---
+import Fold from '../Fold.astro';
+import Numbered from '../Numbered.astro';
+import Section from '../Section.astro';
+import guide from '../../content/home/guide.json';
+
+const { definition, difference } = guide;
+---
+<Section id="fireworks-company" label={guide.label} title={guide.title} text={guide.text}>
+  <Fold title={definition.title} level={3}>
+    {definition.text.map((text) => <p set:html={text} />)}
+  </Fold>
+  <div class="tests"><Numbered items={guide.items} /></div>
+  <Fold title={difference.title} level={3}>
+    <ul>{difference.list.map((item) => <li set:html={item} />)}</ul>
+    {difference.text.map((text) => <p set:html={text} />)}
+  </Fold>
+</Section>
+
+<style>
+  .tests { margin-block: 2rem 2.5rem; }
+  li { padding-block: .5rem; border-bottom: 1px solid var(--line); }
+</style>

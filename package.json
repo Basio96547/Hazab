@@ -1,0 +1,24 @@
+{
+  "name": "hazab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && astro build && node scripts/check-pages.mjs",
+    "build:github": "npm run check && node scripts/github-preview.mjs",
+    "compare": "node reference/snapshot.mjs compare"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3"
+  }
+}

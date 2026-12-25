@@ -1,0 +1,8 @@
+---
+import { srcset, type Picture } from '../lib/pictures';
+
+interface Props { picture: Picture; sizes: string }
+const { picture, sizes } = Astro.props;
+const sources = srcset(picture);
+---
+<img {...picture} srcset={sources} sizes={sources && sizes} loading="lazy" decoding="async" />

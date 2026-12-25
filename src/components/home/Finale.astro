@@ -1,0 +1,36 @@
+---
+import { company, whatsapp } from '../../lib/company';
+import finale from '../../content/home/finale.json';
+---
+<section id="contact" aria-labelledby="contact-title">
+  <img src="/assets/powder/finale.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+  <video data-finale data-wide="/assets/hero/hero-loop-d-v1.mp4" data-tall="/assets/hero/hero-loop-m-v1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="wide">
+    <p class="tag">{finale.label}</p>
+    <h2 id="contact-title">{finale.title}</h2>
+    <p>{finale.text}</p>
+    <p class="actions">
+      <a class="button" href={whatsapp()} rel="noopener nofollow">{finale.action}</a>
+      <a class="button" href={`tel:${company.phone}`} dir="ltr">{company.phoneText}</a>
+    </p>
+    <p>{finale.note}</p>
+  </div>
+</section>
+
+<style>
+  /* الورق يحترق من أسفله، فيظهر الليل والعرض خلفه */
+  section { position: relative; margin-top: clamp(3.5rem, 7.5vw, 9.5rem); display: grid; align-items: end; min-height: min(46rem, 100svh); padding-block: 9rem 4rem; background: var(--night); color: #fff; text-align: center; isolation: isolate; }
+  section::before { content: ''; position: absolute; inset: auto 0 calc(100% - 2px); height: clamp(3.5rem, 7.5vw, 9.5rem); background: url('/assets/powder/burn-edge.webp') center bottom / auto 100% repeat-x; pointer-events: none; }
+  section::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#04040c, #0b0b1600 22%, #0b0b16d9 70%, var(--night)); }
+  img, video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  h2 { font-size: clamp(1.9rem, 5vw, 3.25rem); }
+  .tag { color: #ff9a57; font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-block: 1.5rem 1rem; }
+  .actions a { border-color: #fff; background: #fff; color: var(--ink); text-decoration: none; }
+  .actions a + a { background: none; color: #fff; }
+  .actions a:hover { border-color: var(--ember); background: var(--ember); color: #fff; }
+</style>
+
+<script>
+  import '../../scripts/finale';
+</script>

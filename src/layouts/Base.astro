@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Head, { type Props } from '../components/Head.astro';
+import Header from '../components/Header.astro';
+---
+<!doctype html>
+<html lang="ar-SA" dir="rtl">
+  <head>
+    <Head {...Astro.props} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <Contact />
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; inset: 0 0 auto auto; z-index: 9; padding: .75rem 1.25rem; background: var(--ink); color: #fff; }
+  .skip:not(:focus) { translate: 0 -110%; }
+</style>

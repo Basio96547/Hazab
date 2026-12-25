@@ -1,0 +1,62 @@
+---
+/** شريط بطاقات يُسحب أفقياً، وتظهر أزراره حين يزيد المحتوى عن العرض. */
+interface Props { label: string; previous: string; next: string; size: 'photo' | 'card' }
+const { label, previous, next, size } = Astro.props;
+---
+<scroll-rail class={size}>
+  <div class="track" data-track tabindex="0" role="region" aria-label={label}><slot /></div>
+  <div class="controls" data-controls hidden>
+    <span class="line" aria-hidden="true"><i data-thumb></i></span>
+    <button type="button" data-step="-1" aria-label={previous}></button>
+    <button type="button" data-step="1" aria-label={next}></button>
+  </div>
+</scroll-rail>
+
+<style>
+  scroll-rail { display: block; }
+  .track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--column);
+    align-items: start;
+    gap: clamp(.9rem, 2vw, 1.5rem);
+    margin-inline: calc(-1 * var(--edge));
+    padding: .35rem var(--edge) 1rem;
+    scroll-padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+  .track::-webkit-scrollbar { display: none; }
+  .track > :global(*) { scroll-snap-align: start; }
+  .photo { --column: min(70%, 17.5rem); }
+  .card { --column: min(82%, 24rem); }
+  .controls { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; }
+  .line { position: relative; flex: 1; height: 3px; background: var(--line); }
+  i { position: absolute; inset-block: 0; background: linear-gradient(to left, var(--ink), var(--ember)); }
+  button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    background: none;
+  }
+  button::before {
+    content: '';
+    width: .65rem;
+    height: .65rem;
+    border: solid;
+    border-width: 2.5px 2.5px 0 0;
+    rotate: 45deg;
+  }
+  button:last-child::before { rotate: 225deg; }
+  :global([dir='ltr']) button::before { rotate: 225deg; }
+  :global([dir='ltr']) button:last-child::before { rotate: 45deg; }
+  button[aria-disabled='true'] { opacity: .3; cursor: default; }
+</style>
+
+<script>
+  import '../scripts/rail';
+</script>

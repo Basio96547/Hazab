@@ -1,0 +1,33 @@
+---
+interface Props { title: string; level: 2 | 3; id?: string; titleId?: string; name?: string }
+const { title, level, id, titleId, name } = Astro.props;
+const Heading = `h${level}` as const;
+---
+<details id={id} name={name} class:list={{ big: level === 2 }}>
+  <summary><Heading id={titleId}>{title}</Heading></summary>
+  <div class="body"><slot /></div>
+</details>
+
+<style>
+  details { border-top: 2px solid var(--ink); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+  summary::after {
+    content: '';
+    flex: none;
+    width: .7rem;
+    height: .7rem;
+    margin-inline-end: .35rem;
+    border: solid var(--ember);
+    border-width: 0 3px 3px 0;
+    rotate: 45deg;
+    transition: rotate .2s;
+  }
+  [open] > summary::after { rotate: 225deg; }
+  .big > summary > h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); }
+  .body { padding-bottom: 1.75rem; color: var(--soft); }
+  .body > :global(* + *) { margin-top: .9rem; }
+</style>
+
+<script>
+  import '../scripts/reveal';
+</script>

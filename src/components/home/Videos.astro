@@ -1,0 +1,39 @@
+---
+import Photo from '../Photo.astro';
+import Rail from '../Rail.astro';
+import Section from '../Section.astro';
+import videos from '../../content/home/videos.json';
+---
+<Section id="videos" label={videos.label} title={videos.title} text={videos.text}>
+  <Rail label="مقاطع الفيديو" previous="المقطع السابق" next="المقطع التالي" size="photo">
+    {videos.items.map(({ slug, title, place, date, month, length, image }) => (
+      <a href={`/projects/video/${slug}/`} id={`video-${slug}`}>
+        <span class="frame">
+          <Photo picture={image} sizes="17.5rem" />
+          <span class="length">{length}</span>
+        </span>
+        <strong>{title}</strong>
+        <span class="when">{place && `${place} · `}نُشر <time datetime={date}>{month}</time></span>
+      </a>
+    ))}
+  </Rail>
+</Section>
+
+<style>
+  a { display: grid; gap: .1rem; text-decoration: none; }
+  .frame { position: relative; margin-bottom: .6rem; border: 6px solid #fff; box-shadow: 0 0 0 1px var(--line); background: var(--night); }
+  .frame :global(img) { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: 50% 50% auto auto;
+    translate: 50% -50%;
+    border-block: 1.1rem solid transparent;
+    border-left: 1.8rem solid #fff;
+    filter: drop-shadow(0 0 6px #0009);
+  }
+  .length { position: absolute; inset: auto auto .5rem .5rem; padding: 0 .5rem; border-radius: 3px; background: #000b; color: #fff; font-size: .85rem; }
+  strong { line-height: 1.6; }
+  .when { color: var(--soft); font-size: .92rem; }
+  a:hover strong { color: var(--ember); }
+</style>

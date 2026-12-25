@@ -1,0 +1,29 @@
+---
+interface Props { id: string; label: string; title: string; text?: string }
+const { id, label, title, text } = Astro.props;
+const art = Astro.slots.has('art');
+---
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wide">
+    <div class:list={['top', { art }]}>
+      <header>
+        <p class="label">{label}</p>
+        <h2 id={`${id}-title`}>{title}</h2>
+        {text && <p class="text" set:html={text} />}
+      </header>
+      <slot name="art" />
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .top { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  header { max-width: 44rem; }
+  h2 { font-size: clamp(1.65rem, 4.2vw, 2.75rem); }
+  .text { margin-top: .75rem; max-width: 40rem; color: var(--soft); }
+  .art { display: flex; flex-direction: column-reverse; gap: 1.5rem; }
+  @media (min-width: 56rem) {
+    .art { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 3rem; }
+  }
+</style>

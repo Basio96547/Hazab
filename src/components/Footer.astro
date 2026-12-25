@@ -1,0 +1,55 @@
+---
+import { address, company, whatsapp } from '../lib/company';
+import navigation from '../content/navigation.json';
+
+const { footer } = navigation;
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wide">
+    <div class="columns">
+      <div class="about">
+        <p>{footer.about}</p>
+        <p class="social">{company.social.map(({ name, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}</p>
+      </div>
+      {footer.groups.map(({ title, links }) => (
+        <nav aria-label={title}>
+          <p class="title">{title}</p>
+          {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+        </nav>
+      ))}
+      <div class="contact">
+        <p class="title">تواصل</p>
+        <a href={whatsapp()} rel="noopener nofollow">واتساب</a>
+        <a href={`tel:${company.phone}`}><bdi>{company.phoneLocal}</bdi></a>
+        <a href={`mailto:${company.email}`}><bdi>{company.email}</bdi></a>
+        <a href={company.location.map} target="_blank" rel="noopener noreferrer">موقعنا على خرائط قوقل</a>
+        <p>المقر: {address}</p>
+        <p class="title">مصادر رسمية</p>
+        {footer.official.map(({ text, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{text}</a>)}
+      </div>
+    </div>
+    <div class="legal">
+      <p>© {year} {company.name}. جميع الحقوق محفوظة.</p>
+      <p>{footer.licence}</p>
+      <p>س.ت <bdi>{company.registration}</bdi></p>
+      <p><a href="/privacy/">سياسة الخصوصية</a> · <a href="/terms/">الشروط والأحكام</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: 3rem 6rem; background: var(--night); color: #d5d7e3; font-size: 1rem; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 2rem; }
+  .about, .contact { grid-column: 1 / -1; }
+  nav, .contact { display: grid; align-content: start; justify-items: start; }
+  a { font-weight: 400; text-decoration: none; padding-block: .3rem; }
+  a:hover { color: #fff; text-decoration: underline var(--ember) 2px; text-underline-offset: .35em; }
+  .title { color: #fff; font-weight: 700; margin-top: .5rem; }
+  .social { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .75rem; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; margin-top: 2.5rem; border-top: 1px solid #ffffff2e; padding-top: 1.25rem; font-size: .92rem; }
+  @media (min-width: 64rem) {
+    .columns { grid-template-columns: 2fr repeat(3, 1fr) 1.7fr; }
+    .about, .contact { grid-column: auto; }
+  }
+</style>

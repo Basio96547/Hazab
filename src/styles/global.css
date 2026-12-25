@@ -1,0 +1,95 @@
+@font-face { font-family: MiSans; src: url('/assets/fonts/misans-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: MiSans; src: url('/assets/fonts/misans-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: MiSans; src: url('/assets/fonts/misans-heavy.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: Hazab; src: url('/assets/fonts/hazab-wordmark.woff2') format('woff2'); font-display: swap; unicode-range: U+627, U+628, U+636, U+647; }
+
+:root {
+  --paper: #eceef1;
+  --sheet: #f7f8fa;
+  --ink: #10112a;
+  --soft: #2c2e4a;
+  --line: #10112a3d;
+  --ember: #c23a00;
+  --pink: #d1125e;
+  --blue: #0878a8;
+  --yellow: #f5b400;
+  --violet: #5a21d1;
+  --green: #0a7f50;
+  --night: #0b0b16;
+  --edge: clamp(1rem, 4vw, 2rem);
+  --header: 4.5rem;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 1rem);
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper) url('/assets/powder/paper.webp');
+  color: var(--ink);
+  font: 400 1.0625rem/1.8 MiSans, 'Segoe UI', Tahoma, sans-serif;
+  overflow-wrap: break-word;
+}
+
+main { overflow-x: clip; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 { font-weight: 800; line-height: 1.4; text-wrap: balance; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; }
+ul { list-style: none; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+
+/* رابط داخل جملة */
+p a, li p a, address a {
+  font-weight: 700;
+  text-decoration: underline var(--ember) 2px;
+  text-underline-offset: .35em;
+}
+
+.wide { width: min(100% - 2 * var(--edge), 1240px); margin-inline: auto; }
+.section { padding-block: clamp(2.5rem, 5.5vw, 5rem); }
+.label { color: var(--ember); font-weight: 700; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 3rem;
+  padding: .55rem 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.button.solid, .button:hover { background: var(--ink); color: #fff; }
+.button.solid:hover { background: var(--ember); border-color: var(--ember); }
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

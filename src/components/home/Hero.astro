@@ -1,0 +1,61 @@
+---
+import Icon from '../Icon.astro';
+import { whatsapp } from '../../lib/company';
+import hero from '../../content/home/hero.json';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wide grid">
+    <h1 id="hero-title">
+      <span class="kicker">{hero.kicker}</span>
+      <span class="name"><span>{hero.brand}</span></span>
+      <span class="since">{hero.since}</span>
+    </h1>
+    <div class="side">
+      <p class="label">{hero.badge}</p>
+      <p set:html={hero.text} />
+      <p class="actions">
+        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="chat" />{hero.actions[0]}</a>
+        <a class="button" href="#services">{hero.actions[1]}</a>
+      </p>
+    </div>
+  </div>
+  <ul class="wide stats">
+    {hero.stats.map(({ value, label }) => <li><strong>{value}</strong> <span>{label}</span></li>)}
+  </ul>
+</section>
+
+<style>
+  .grid, h1 { display: grid; }
+  .name {
+    order: -1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1200 / 540;
+    margin-inline: calc(-1 * var(--edge));
+    background: url('/assets/powder/home-m.webp') center / 100% auto no-repeat;
+  }
+  .name span { font: 400 clamp(8rem, 37vw, 27rem)/1 Hazab, MiSans, sans-serif; }
+  .kicker { font-size: clamp(1.85rem, 5vw, 3.35rem); line-height: 1.35; margin-top: .75rem; }
+  .since { color: var(--ember); font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+  .side { margin-top: 1.25rem; }
+  .side p + p { margin-top: .35rem; }
+  .side p + .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .actions a { flex: 1 1 12rem; text-decoration: none; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; margin-block: 2.5rem; }
+  .stats li { border-top: 2px solid var(--ink); padding-top: .75rem; }
+  strong { display: block; font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.3; }
+  .stats span { color: var(--soft); }
+
+  @media (min-width: 52rem) {
+    .name { aspect-ratio: 1200 / 500; margin: 0; background-image: url('/assets/powder/home.webp'); }
+    .name span { font-size: min(33vw, 27rem); }
+    /* العنوان على العمودين، والنص الجانبي يجاور سطريه الأخيرين */
+    .grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 3rem; }
+    h1 { grid-area: 1 / 1 / 4 / 3; grid-template: subgrid / subgrid; }
+    .name { grid-area: 1 / 1 / 2 / 3; }
+    .kicker, .since { grid-column: 1; }
+    .side { grid-area: 2 / 2 / 4 / 3; z-index: 1; margin-top: 1rem; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

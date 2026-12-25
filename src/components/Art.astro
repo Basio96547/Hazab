@@ -1,0 +1,10 @@
+---
+/** رسمة بارود للزينة، لا تُحمَّل إلا حين يقترب منها الزائر. */
+interface Props { name: string; width: number; height: number }
+const { name, width, height } = Astro.props;
+---
+<img src={`/assets/powder/${name}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" data-powder={name} />
+
+<style>
+  img { width: 100%; }
+</style>

@@ -1,0 +1,40 @@
+---
+import { company, whatsapp } from '../lib/company';
+import Icon from './Icon.astro';
+---
+<aside aria-label="تواصل سريع">
+  <a class="whatsapp" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" /><span class="unseen">تواصل عبر واتساب</span></a>
+  <a href={`tel:${company.phone}`}><Icon name="phone" /><span class="unseen">اتصال فوري</span></a>
+</aside>
+
+<style>
+  aside {
+    position: fixed;
+    inset: auto auto calc(1rem + env(safe-area-inset-bottom)) 1rem;
+    z-index: 4;
+    display: grid;
+    gap: .6rem;
+  }
+  /* في أول الصفحة أزرار التواصل ظاهرة، فلا يغطيها الزر العائم */
+  @supports (animation-timeline: scroll()) {
+    aside {
+      animation-name: appear;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 45svh 60svh;
+    }
+  }
+  @keyframes appear { from { opacity: 0; visibility: hidden; } }
+  a {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 2px solid var(--sheet);
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+  }
+  .whatsapp { background: #15803d; }
+</style>
