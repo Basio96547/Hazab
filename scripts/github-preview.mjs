@@ -3,7 +3,7 @@
  * لا يصح أن تفهرسها جوجل، وبعض صفحاتها لم يُبنَ بعد. ومسارات الملفات تصير نسبية إلى
  * الصفحة نفسها، فتعمل على عنوان GitHub (داخل مجلد باسم المستودع) وعلى نطاق خاص معاً.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'dist';
@@ -11,6 +11,24 @@ const live = 'https://saudi-fireworks.com';
 const [owner, repository] = (process.env.GITHUB_REPOSITORY ?? 'Basio96547/Hazab').split('/');
 // صفحة 404 تظهر على أي مسار، فلا يصح فيها مسار نسبي
 const home = `https://${owner.toLowerCase()}.github.io/${repository}/`;
+
+// المقاطع أكبر من أن تُحفظ في المستودع، والموقع لا يعطيها لصفحة من موقع آخر: تُنزَّل مرة وتُحفظ بين مرات النشر
+const videos = JSON.parse(readFileSync('src/content/videos.json', 'utf8')).map(({ slug }) => `${slug}.mp4`);
+mkdirSync('.videos', { recursive: true });
+mkdirSync(join(root, 'assets/video'), { recursive: true });
+await Promise.all(videos.map(async (name) => {
+  const saved = join('.videos', name);
+  try {
+    if (!existsSync(saved)) {
+      const reply = await fetch(`${live}/assets/video/${name}`);
+      if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+      writeFileSync(saved, Buffer.from(await reply.arrayBuffer()));
+    }
+    copyFileSync(saved, join(root, 'assets/video', name));
+  } catch (error) {
+    console.warn(`مقطع لن يعمل في نسخة المتابعة: ${name} (${error.message})`);
+  }
+}));
 
 const built = (path) => {
   const clean = path.split(/[?#]/)[0];
@@ -32,7 +50,7 @@ for (const file of readdirSync(root, { recursive: true })) {
     text = text
       .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
       .replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, '')
-      .replace(/(\s(?:href|src|data-photo|data-wide|data-tall)=")(\/[^"]*)/g, (_, start, target) => start + move(target))
+      .replace(/(\s(?:href|src|poster|data-photo|data-wide|data-tall)=")(\/[^"]*)/g, (_, start, target) => start + move(target))
       .replace(/(\ssrcset=")([^"]+)/g, (_, start, set) => start + set.replace(/(^|,\s*)(\/\S+)/g, (__, gap, target) => gap + move(target)));
   }
   text = text.replace(/(url\(["']?)(\/[^"')]+)/g, (_, start, target) => start + move(target));
