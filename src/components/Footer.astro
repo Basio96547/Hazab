@@ -1,6 +1,7 @@
 ---
 import { address, company, whatsapp } from '../lib/company';
 import navigation from '../content/navigation.json';
+import Mark from './Mark.astro';
 
 const { footer } = navigation;
 const year = new Date().getFullYear();
@@ -9,22 +10,32 @@ const year = new Date().getFullYear();
   <div class="wide">
     <div class="columns">
       <div class="about">
+        <Mark lazy />
         <p>{footer.about}</p>
-        <p class="social">{company.social.map(({ name, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}</p>
-      </div>
-      {footer.groups.map(({ title, links }) => (
-        <nav aria-label={title}>
-          <p class="title">{title}</p>
-          {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+        <nav class="social" aria-label="قنوات التواصل">
+          <a href="/">الموقع الإلكتروني</a>
+          {company.social.map(({ name, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}
+          <a href={whatsapp()} rel="noopener nofollow">واتساب</a>
         </nav>
-      ))}
-      <div class="contact">
+      </div>
+      <nav class="links" aria-label="روابط سريعة">
+        <p class="title">روابط سريعة</p>
+        {footer.groups.map(({ title, links }) => (
+          <div>
+            <p class="group">{title}</p>
+            {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+          </div>
+        ))}
+      </nav>
+      <div>
         <p class="title">تواصل</p>
         <a href={whatsapp()} rel="noopener nofollow">واتساب</a>
         <a href={`tel:${company.phone}`}><bdi>{company.phoneLocal}</bdi></a>
         <a href={`mailto:${company.email}`}><bdi>{company.email}</bdi></a>
+        <p class="place"><strong>المقر:</strong> {address}</p>
         <a href={company.location.map} target="_blank" rel="noopener noreferrer">موقعنا على خرائط قوقل</a>
-        <p>المقر: {address}</p>
+      </div>
+      <div>
         <p class="title">مصادر رسمية</p>
         {footer.official.map(({ text, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{text}</a>)}
       </div>
@@ -39,17 +50,36 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  footer { padding-block: 3rem 6rem; background: var(--night); color: #d5d7e3; font-size: 1rem; }
-  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 2rem; }
-  .about, .contact { grid-column: 1 / -1; }
-  nav, .contact { display: grid; align-content: start; justify-items: start; }
-  a { font-weight: 400; text-decoration: none; padding-block: .3rem; }
-  a:hover { color: #fff; text-decoration: underline var(--ember) 2px; text-underline-offset: .35em; }
-  .title { color: #fff; font-weight: 700; margin-top: .5rem; }
-  .social { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .75rem; }
-  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; margin-top: 2.5rem; border-top: 1px solid #ffffff2e; padding-top: 1.25rem; font-size: .92rem; }
+  /* ليلٌ يظهر من تحت الورق المحترق */
+  footer { position: relative; margin-top: clamp(5rem, 10vw, 9rem); padding-block: 1.5rem calc(6rem + env(safe-area-inset-bottom)); background: var(--night); color: #b9bacb; font-size: .9rem; }
+  footer::before { content: ''; position: absolute; inset: auto 0 calc(100% - 3px); height: clamp(70px, 7.5vw, 150px); background: url('/assets/powder/burn-edge.webp') 50% 100% / auto 100%; pointer-events: none; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
+  .about, .links { grid-column: 1 / -1; }
+  .about p { margin-top: 1rem; line-height: 1.7; }
+  a { display: block; padding-block: .6rem; color: inherit; font-weight: 400; text-decoration: none; }
+  a:hover { color: #fff; }
+  .social { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 1rem; font-size: .85rem; }
+  .social a { padding-block: .7rem; }
+  .title { margin-bottom: 1rem; color: #fff; font-size: 1rem; font-weight: 700; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; align-content: start; }
+  .links .title { grid-column: 1 / -1; }
+  .links div { margin-bottom: 1rem; }
+  /* «خدماتنا» و«المناطق» فوق بعضهما، و«الشركة» بجانبهما */
+  .links div:last-child { grid-area: 2 / 2 / span 2; }
+  .group { margin-block: .1rem .35rem; border-bottom: 1px solid #ffffff33; padding-bottom: .3rem; color: #f3f1ec; font-size: .82rem; font-weight: 700; }
+  .place { margin-block: .5rem .2rem; font-size: .85rem; }
+  strong { display: block; color: #d9dae6; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.25rem; margin-top: 2rem; border-top: 1px solid #ffffff33; padding-top: 1.5rem; font-size: .85rem; text-align: center; }
+  .legal a { display: inline-block; padding-block: 0; }
+  @media (min-width: 48rem) {
+    .links { grid-template-columns: repeat(3, 1fr); }
+    .links div:last-child { grid-area: auto; }
+    a { padding-block: .35rem; }
+    .social a { padding-block: 0; }
+    .legal { justify-content: space-between; }
+  }
   @media (min-width: 64rem) {
-    .columns { grid-template-columns: 2fr repeat(3, 1fr) 1.7fr; }
-    .about, .contact { grid-column: auto; }
+    .columns { grid-template-columns: 1.3fr 2.6fr 1fr 1fr; gap: 2rem; }
+    .about, .links { grid-column: auto; }
   }
 </style>

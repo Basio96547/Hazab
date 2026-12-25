@@ -1,63 +1,62 @@
 ---
-import Art from '../Art.astro';
 import Icon from '../Icon.astro';
+import Powder from '../Powder.astro';
 import { whatsapp } from '../../lib/company';
 import hero from '../../content/home/hero.json';
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wide grid">
+<section class="hero" aria-labelledby="hero-title" data-stage>
+  <Powder name="word" />
+  <div class="wide core">
     <h1 id="hero-title">
       <span class="kicker">{hero.kicker}</span>
-      <span class="name"><Art name="home" small="home-m" first /><span>{hero.brand}</span></span>
+      <span class="brand" data-brand>{hero.brand}</span>
       <span class="since">{hero.since}</span>
     </h1>
     <div class="side">
       <p class="label">{hero.badge}</p>
-      <p set:html={hero.text} />
-      <p class="actions">
-        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="chat" />{hero.actions[0]}</a>
+      <p class="text" set:html={hero.text} />
+      <p class="actions" data-booking>
+        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{hero.actions[0]}</a>
         <a class="button" href="#services">{hero.actions[1]}</a>
       </p>
     </div>
+    <ul>
+      {hero.stats.map(({ value, label }) => <li><strong>{value}</strong> <span>{label}</span></li>)}
+    </ul>
   </div>
-  <ul class="wide stats">
-    {hero.stats.map(({ value, label }) => <li><strong>{value}</strong> <span>{label}</span></li>)}
-  </ul>
 </section>
 
 <style>
-  .grid, h1 { display: grid; }
-  .name {
-    order: -1;
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1200 / 540;
-    margin-inline: calc(-1 * var(--edge));
-  }
-  .name > :global(*) { grid-area: 1 / 1; }
-  .name :global(powder-art) { width: 100%; }
-  .name span { z-index: 1; font: 400 clamp(8rem, 37vw, 27rem)/1 Hazab, MiSans, sans-serif; }
-  .kicker { font-size: clamp(1.85rem, 5vw, 3.35rem); line-height: 1.35; margin-top: .75rem; }
-  .since { color: var(--ember); font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
-  .side { margin-top: 1.25rem; }
-  .side p + p { margin-top: .35rem; }
-  .side p + .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-  .actions a { flex: 1 1 12rem; text-decoration: none; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; margin-block: 2.5rem; }
-  .stats li { border-top: 2px solid var(--ink); padding-top: .75rem; }
-  strong { display: block; font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.3; }
-  .stats span { color: var(--soft); }
+  .hero { --name: min(39vw, 40svh); position: relative; padding-block: calc(var(--header) + .5rem) 2rem; overflow: clip; overflow-clip-margin: 4rem; touch-action: pan-y pinch-zoom; }
+  /* أوسع من الاسم: الانفجارات تخرج من الحروف إلى حافة الشاشة */
+  .hero > :global(.powder) { position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--header) + var(--name) * 1.02 + 4.6rem); }
+  .core { display: flex; flex-direction: column; }
+  h1 { display: contents; }
+  h1 span { display: block; }
+  /* بعرض الكلمة وحدها: المحرك يقيس مكان حروفها من صندوقها */
+  .brand { order: -1; width: max-content; margin: 1.2rem auto 2.2rem; color: #0d0b11; font: 400 var(--name)/1.02 Hazab, MiSans, sans-serif; text-align: center; translate: 0 -4%; transition: color .5s; }
+  /* الأثر المحترق مرسوم في مكان الاسم نفسه */
+  .brand:global(.burnt) { color: transparent; }
+  .kicker { font-size: clamp(1.8rem, 3.5vw, 3.35rem); font-weight: 800; line-height: 1.42; }
+  .since { color: var(--ember); font-size: clamp(1.2rem, 1.9vw, 1.75rem); font-weight: 700; line-height: 1.25; }
+  .side { margin-top: .6rem; padding-top: .9rem; }
+  .text { max-width: 36rem; margin-block: .35rem 1.4rem; font-size: 1.05rem; line-height: 1.85; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .actions a { flex: 1 1 100%; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; margin-top: 2rem; }
+  li { border-top: 2px solid var(--ink); padding-top: .7rem; }
+  strong { display: block; font-size: clamp(1.9rem, 3.2vw, 3rem); font-weight: 800; line-height: 1.3; }
+  li span { color: var(--soft); }
 
-  @media (min-width: 52rem) {
-    .name { aspect-ratio: 1200 / 500; margin: 0; }
-    .name span { font-size: min(33vw, 27rem); }
-    /* العنوان على العمودين، والنص الجانبي يجاور سطريه الأخيرين */
-    .grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 3rem; }
-    h1 { grid-area: 1 / 1 / 4 / 3; grid-template: subgrid / subgrid; }
-    .name { grid-area: 1 / 1 / 2 / 3; }
+  @media (min-width: 51.3rem) {
+    .hero { --name: min(30vw, 58svh); padding-bottom: 3rem; }
+    .hero > :global(.powder) { top: 1.6rem; height: calc(var(--header) + var(--name) * 1.02 + 2rem); }
+    .core { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 4rem; }
+    .brand, ul { grid-column: 1 / -1; }
+    .brand { margin-block: 0; }
     .kicker, .since { grid-column: 1; }
-    .side { grid-area: 2 / 2 / 4 / 3; z-index: 1; margin-top: 1rem; }
-    .stats { grid-template-columns: repeat(4, 1fr); }
+    .side { grid-area: 2 / 2 / span 2; margin-top: 0; }
+    .actions a { flex: none; }
+    ul { grid-template-columns: repeat(4, 1fr); gap: 0 2.4rem; margin-top: 2.6rem; }
   }
 </style>

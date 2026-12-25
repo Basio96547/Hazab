@@ -1,5 +1,10 @@
 ---
-/** شريط بطاقات يُسحب أفقياً، وتظهر أزراره حين يزيد المحتوى عن العرض. */
+import Icon from './Icon.astro';
+
+/**
+ * شريط بطاقات يُسحب أفقياً ويتقدم وحده ما دام ظاهراً. يقف حين يلمسه الزائر أو يمر عليه بالفأرة أو
+ * يصل إليه بلوحة المفاتيح، وله زر إيقاف حوله حلقة تمتلئ مع المهلة.
+ */
 interface Props { label: string; previous: string; next: string; size: 'photo' | 'card' }
 const { label, previous, next, size } = Astro.props;
 ---
@@ -7,54 +12,58 @@ const { label, previous, next, size } = Astro.props;
   <div class="track" data-track tabindex="0" role="region" aria-label={label}><slot /></div>
   <div class="controls" data-controls hidden>
     <span class="line" aria-hidden="true"><i data-thumb></i></span>
-    <button type="button" data-step="-1" aria-label={previous}></button>
-    <button type="button" data-step="1" aria-label={next}></button>
+    <button type="button" class="arrow" data-step="-1" aria-label={previous}></button>
+    <button type="button" class="play" data-play aria-pressed="false" aria-label="إيقاف العرض التلقائي">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" pathLength="100"></circle></svg>
+      <Icon name="pause" /><Icon name="play" />
+    </button>
+    <button type="button" class="arrow" data-step="1" aria-label={next}></button>
   </div>
 </scroll-rail>
 
 <style>
   scroll-rail { display: block; }
   .track {
+    --gap: 1.25rem;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: var(--column);
+    grid-auto-columns: calc((100% - (var(--fit) - 1) * var(--gap)) / var(--fit));
     align-items: start;
-    gap: clamp(.9rem, 2vw, 1.5rem);
+    gap: var(--gap);
     margin-inline: calc(-1 * var(--edge));
-    padding: .35rem var(--edge) 1rem;
+    padding: .25rem var(--edge) 1.5rem;
     scroll-padding-inline: var(--edge);
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
   @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
   .track::-webkit-scrollbar { display: none; }
-  .track > :global(*) { scroll-snap-align: start; }
-  .photo { --column: min(70%, 17.5rem); }
-  .card { --column: min(82%, 24rem); }
-  .controls { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; }
-  .line { position: relative; flex: 1; height: 3px; background: var(--line); }
-  i { position: absolute; inset-block: 0; background: linear-gradient(to left, var(--ink), var(--ember)); }
-  button {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border: 0;
-    background: none;
-  }
-  button::before {
-    content: '';
-    width: .65rem;
-    height: .65rem;
-    border: solid;
-    border-width: 2.5px 2.5px 0 0;
-    rotate: 45deg;
-  }
-  button:last-child::before { rotate: 225deg; }
-  :global([dir='ltr']) button::before { rotate: 225deg; }
-  :global([dir='ltr']) button:last-child::before { rotate: 45deg; }
-  button[aria-disabled='true'] { opacity: .3; cursor: default; }
+  .track > :global(*) { scroll-snap-align: start; transition: opacity .4s, scale .4s; }
+  /* البطاقة الواقفة خارج النظر أخفت وأصغر، فيظهر أن بعدها غيرها */
+  .track:global([data-ready]) > :global(:not([data-seen])) { opacity: .45; scale: .965; }
+  .photo { --fit: 4; }
+  .card { --fit: 3; }
+  @media (max-width: 56.2rem) { .photo { --fit: 3.15; } .card { --fit: 2.15; } }
+  @media (max-width: 39.9rem) { .track { --gap: .9rem; } .photo { --fit: 1.6; } .card { --fit: 1.19; } }
+
+  .controls { display: flex; align-items: center; gap: .6rem; }
+  .line { position: relative; flex: 1; height: 4px; margin-inline-end: .6rem; border-radius: 4px; background: #10112a0f; overflow: hidden; }
+  i { position: absolute; inset-block: 0; border-radius: inherit; background: linear-gradient(to left, var(--ink), var(--orange)); }
+  button { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: color .2s, translate .2s, opacity .2s; }
+  button:hover:not([aria-disabled='true']) { color: var(--ember); translate: 0 -2px; }
+  button[aria-disabled='true'] { opacity: .35; cursor: default; }
+  .arrow::before { content: ''; width: .6rem; height: .6rem; border: solid; border-width: 2.5px 2.5px 0 0; rotate: 45deg; }
+  .arrow:last-child::before { rotate: 225deg; }
+  :global([dir='ltr']) .arrow::before { rotate: 225deg; }
+  :global([dir='ltr']) .arrow:last-child::before { rotate: 45deg; }
+  .play > :global(svg) { grid-area: 1 / 1; width: 1.25rem; height: 1.25rem; }
+  .play > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+  .play[aria-pressed='false'] > :global(svg:last-child), .play[aria-pressed='true'] > :global(svg:nth-child(2)) { visibility: hidden; }
+  circle { fill: none; stroke: var(--ember); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  scroll-rail:global([data-counting]) circle { animation: count var(--wait) linear; }
+  @keyframes count { to { stroke-dashoffset: 0; } }
 </style>
 
 <script>

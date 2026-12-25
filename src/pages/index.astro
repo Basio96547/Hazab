@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Art from '../components/Art.astro';
 import Cards from '../components/Cards.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Powder from '../components/Powder.astro';
 import Section from '../components/Section.astro';
 import About from '../components/home/About.astro';
 import Clients from '../components/home/Clients.astro';
@@ -34,8 +34,6 @@ const alternates = [
 <Base title={page.title} description={page.description} alternates={alternates} schema={homeSchema()}>
   <Fragment slot="head">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hazab-wordmark.woff2" crossorigin />
-    <link rel="preload" as="image" href="/assets/powder/home-m.webp" media="(max-width: 51.99rem)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/powder/home.webp" media="(min-width: 52rem)" fetchpriority="high" />
   </Fragment>
   <Hero />
   <Trust />
@@ -43,14 +41,14 @@ const alternates = [
   <Clients />
   <Services />
   <Videos />
-  <div class="fall"><Art name="fall" /></div>
+  <div class="fall"><Powder name="fall" /></div>
   <Gallery id="gallery" content={gallery} />
   <Gallery id="prep-docs" content={preparation} />
-  <Section id="ops" label={operations.label} title={operations.title} text={operations.text}>
-    <Cards items={operations.items} />
+  <Section id="ops" label={operations.label} title={operations.title} text={operations.text} quiet>
+    <Cards items={operations.items} columns={4} />
   </Section>
   <Section id="events" label={occasions.label} title={occasions.title} text={occasions.text}>
-    <div slot="art"><Art name="smoke" /></div>
+    <Powder slot="art" name="smoke" />
     <Cards items={occasions.items} />
   </Section>
   <Countdown />
@@ -67,7 +65,7 @@ const alternates = [
 </Base>
 
 <style>
-  .fall { height: clamp(18rem, 45vw, 40rem); }
-  .fall :global(:is(powder-art, picture, img)) { height: 100%; }
-  .note { margin-top: 2.5rem; text-align: center; }
+  .fall :global(.powder) { height: min(128vw, 38rem); }
+  .note { margin-top: 2rem; color: var(--soft); text-align: center; }
+  @media (min-width: 48rem) { .fall :global(.powder) { height: min(92vh, 54rem); } }
 </style>

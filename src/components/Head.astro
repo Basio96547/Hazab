@@ -20,6 +20,14 @@ const url = (path: string) => new URL(path, Astro.site).href;
 const canonical = url(Astro.url.pathname);
 ---
 <meta charset="utf-8" />
+<script is:inline>
+  // `live` قبل الرسم: جهاز يقدر على البارود الحي، ولم يطلب صاحبه تقليل الحركة ولا توفير البيانات
+  (({ connection: { saveData, effectiveType } = {}, deviceMemory: memory = 8 }) => {
+    if (window.WebGL2RenderingContext && memory > 2 && !saveData && !/2g/.test(effectiveType) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('live');
+    }
+  })(navigator);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />

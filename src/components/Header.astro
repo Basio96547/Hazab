@@ -1,90 +1,132 @@
 ---
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
 import { company, whatsapp } from '../lib/company';
 import navigation from '../content/navigation.json';
+import story from '../content/story.json';
+
+let order = 0;
 ---
+<script is:inline define:vars={{ key: `story-seen:${story.id}` }}>
+  // من شاهد الحالة قبل اليوم يرى حلقتها هادئة من أول رسم
+  try { if (localStorage.getItem(key)) document.documentElement.classList.add('watched'); } catch {}
+</script>
 <header>
-  <div class="wide bar">
-    <a class="brand" href="/">
-      <img src="/assets/img/brand/logo.jpg" alt="شعار شركة هضاب للألعاب النارية" width="44" height="44" />
-      <span translate="no">{company.name}</span>
-    </a>
+  <div class="bar">
+    <div class="logo">
+      <Mark />
+      <p class="nudge" data-story-nudge hidden>
+        <button type="button" data-story-open aria-haspopup="dialog">{story.nudge}</button>
+        <button type="button" data-story-dismiss aria-label="إخفاء التنبيه">×</button>
+      </p>
+    </div>
+    <a class="name" href="/" translate="no" aria-label={company.name}><span class="full">{company.name}</span><span class="short">هضاب</span></a>
     <nav id="menu" popover aria-label="التنقل الرئيسي">
-      {navigation.main.map(({ text, href }) => <a href={href}>{text}</a>)}
-      {navigation.groups.map(({ title, links }) => (
-        <details name="menu-group">
-          <summary>{title}</summary>
-          <div>{links.map(({ text, href }) => <a href={href}>{text}</a>)}</div>
-        </details>
+      {navigation.main.map(({ text, href }) => <a href={href} style={`--i:${order++}`}>{text}</a>)}
+      {navigation.groups.map(({ title, links }, index) => (
+        <>
+          <button type="button" class="more" popovertarget={`more-${index}`}>{title}</button>
+          <div id={`more-${index}`} popover data-more>
+            {links.map(({ text, href }) => <a href={href} style={`--i:${order++}`}>{text}</a>)}
+          </div>
+        </>
       ))}
+      <a class="english" href="/en/" lang="en" style={`--i:${order++}`}>English</a>
       <div class="quick">
-        <a class="button solid" href={whatsapp()} rel="noopener nofollow">واتساب</a>
+        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />واتساب</a>
         <a class="button" href={`tel:${company.phone}`}>اتصال</a>
       </div>
     </nav>
-    <a class="language" href="/en/" lang="en" aria-label="English">EN</a>
-    <button class="toggle" type="button" popovertarget="menu" aria-label="القائمة"></button>
+    <a class="language" href="/en/" lang="en" aria-label="English">EN<Icon name="globe" /></a>
+    <button class="toggle" type="button" popovertarget="menu" aria-label="القائمة"><i></i></button>
   </div>
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 5; background: #eceef1f5; }
-  .bar { display: flex; align-items: center; gap: .75rem; min-height: var(--header); }
-  .brand { display: flex; align-items: center; gap: .6rem; margin-inline-end: auto; font-size: clamp(.8rem, 3.9vw, 1.0625rem); font-weight: 800; text-decoration: none; white-space: nowrap; }
-  .brand img { border-radius: 50%; }
-  nav a, summary { text-decoration: none; font-weight: 700; }
-  .language {
-    display: grid;
-    place-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    border: 2px solid;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .toggle { width: 2.75rem; height: 2.75rem; padding: .7rem .6rem; border: 0; background: none; }
-  .toggle::before { content: ''; display: block; height: 100%; border-block: 2.5px solid; background: linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat; }
-  summary { display: flex; align-items: center; gap: .5rem; }
-  summary::after { content: ''; width: .45rem; height: .45rem; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+  header { position: fixed; inset: 0 0 auto; z-index: 10; padding-top: env(safe-area-inset-top); transition: background-color .26s var(--out); }
+  header::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--ink); scale: 0 1; transform-origin: right; transition: scale .56s var(--out); }
+  :global([dir='ltr']) header::after { transform-origin: left; }
+  /* ‎.995 لا 1: خلف شريط معتم تماماً يحذف Chrome جزءاً من لوحات البارود ويخطئ مكانه */
+  header:global([data-moved]) { background-color: #f0f2f5fe; }
+  header:global([data-moved])::after { scale: 1; }
+  .bar { display: flex; align-items: center; gap: .6rem; width: min(100% - 2.5rem, 1240px); height: var(--header); margin-inline: auto; }
+  .logo { position: relative; display: flex; }
+  .name { color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .full { font-size: 1.1rem; font-weight: 700; }
+  .short { display: block; font: 400 1.75rem/1.5 Hazab, MiSans, sans-serif; }
 
-  @media (max-width: 71.99rem) {
+  .nudge { position: absolute; inset: calc(100% + .9rem) 0 auto auto; display: flex; align-items: center; gap: .35rem; padding: .35rem .85rem .35rem .35rem; border-radius: 3px; background: var(--ink); color: #fff; white-space: nowrap; animation: drop .4s ease-out; }
+  .nudge::before { content: ''; position: absolute; inset: -5px 22px auto auto; width: 10px; height: 10px; rotate: 45deg; background: inherit; }
+  .nudge button { font-size: .82rem; font-weight: 800; }
+  .nudge button + button { width: 22px; height: 22px; border-radius: 50%; background: #ffffff29; font-size: 1rem; line-height: 1; }
+  @keyframes drop { from { opacity: 0; translate: 0 -6px; } }
+
+  .language { position: relative; display: flex; align-items: center; gap: .32rem; padding: .28rem .62rem; border: 2px solid var(--ink); border-radius: 3px; font-size: .74rem; font-weight: 700; text-decoration: none; }
+  .language :global(svg) { width: .85rem; height: .85rem; }
+  /* مساحة لمس أوسع من الإطار */
+  .language::after { content: ''; position: absolute; inset: -7px; }
+  .language:hover { background: var(--ink); color: #fff; }
+
+  .toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+  .toggle i { width: 24px; height: 16px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; transition: background-size .2s; }
+  .toggle i::before, .toggle i::after { content: ''; display: block; height: 2px; background: var(--ink); transition: translate .26s, rotate .26s; }
+  .toggle i::after { margin-top: 12px; }
+  :global(html:has(#menu:popover-open)) .toggle i { background-size: 0 2px; }
+  :global(html:has(#menu:popover-open)) .toggle i::before { translate: 0 7px; rotate: 45deg; }
+  :global(html:has(#menu:popover-open)) .toggle i::after { translate: 0 -7px; rotate: -45deg; }
+
+  .more::after { content: ''; width: .38rem; height: .38rem; margin-top: -.2rem; border: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+
+  @media (max-width: 79.99rem) {
+    .bar { flex-direction: row-reverse; }
+    .name { flex: 1; text-align: center; }
+    .full, .more { display: none; }
     nav {
-      inset: var(--header) 0 0;
-      width: 100%;
-      height: calc(100dvh - var(--header));
-      max-width: none;
-      max-height: none;
-      padding: .5rem var(--edge) 2rem;
+      position: fixed;
+      inset: calc(var(--header) + env(safe-area-inset-top) - 6px) 1rem auto;
+      width: auto;
+      max-width: 40rem;
+      max-height: min(70dvh, 100dvh - var(--header) - 1.5rem);
+      margin-inline: auto;
+      padding: .5rem .5rem 0;
       border: 0;
-      border-top: 2px solid var(--ink);
-      background: var(--paper) url('/assets/powder/paper.webp');
-      color: var(--ink);
+      border-radius: 0 0 4px 4px;
+      background: #f0f2f5 url('/assets/powder/paper.webp') 0 0 / 384px;
+      color: var(--soft);
+      box-shadow: 0 26px 50px #10112a38;
       overflow-y: auto;
       overscroll-behavior: contain;
+      opacity: 0;
+      clip-path: inset(0 0 100%);
+      transition: opacity .35s, clip-path .5s cubic-bezier(.4, 0, .2, 1), overlay .5s allow-discrete, display .5s allow-discrete;
     }
-    nav > a, summary { display: flex; min-height: 3.25rem; align-items: center; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
-    summary { justify-content: space-between; }
-    details div { padding-inline-start: 1.25rem; }
-    details a { display: flex; align-items: center; min-height: 3rem; }
-    .quick { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+    nav:popover-open { display: flex; flex-direction: column; opacity: 1; clip-path: inset(0 -3rem -4rem); }
+    @starting-style { nav:popover-open { opacity: 0; clip-path: inset(0 0 100%); } }
+    nav::backdrop { inset: calc(var(--header) + env(safe-area-inset-top)) 0 0; background: #eceef180; opacity: 0; transition: opacity .4s, overlay .5s allow-discrete, display .5s allow-discrete; }
+    nav:popover-open::backdrop { opacity: 1; }
+    @starting-style { nav:popover-open::backdrop { opacity: 0; } }
+    nav > div:not(.quick) { display: contents; }
+    nav a:not(.button) { flex: none; display: flex; align-items: center; min-height: 3.6rem; padding-inline: 1rem; border-radius: 3px; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+    nav a:not(.button):active { background: #10112a0f; }
+    @media (prefers-reduced-motion: no-preference) {
+      nav:popover-open a:not(.button) { animation: drop .5s var(--out) calc(min(var(--i), 8) * 50ms + 120ms) backwards; }
+    }
+    .quick { position: sticky; bottom: 0; display: grid; grid-template-columns: 1.4fr 1fr; gap: .6rem; padding: .9rem 0 .75rem; background: linear-gradient(transparent, #f0f2f5 32%); }
+    .quick a { padding-block: .7rem; font-size: 1rem; }
     :global(html:has(#menu:popover-open)) { overflow: hidden; }
   }
+  /* على الجوال تكفي حلقة الشعار */
+  @media (max-width: 37.5rem) { .nudge { display: none; } }
 
-  @media (min-width: 72rem) {
-    .toggle, .quick { display: none; }
-    nav { position: static; display: flex; align-items: center; gap: 1.35rem; padding: 0; border: 0; background: none; color: inherit; overflow: visible; font-size: .97rem; }
-    nav > a:hover, summary:hover, details a:hover { color: var(--ember); }
-    details { position: relative; }
-    details div {
-      position: absolute;
-      inset: calc(100% + .9rem) auto auto 0;
-      display: grid;
-      min-width: 11rem;
-      padding: .5rem;
-      border: 2px solid var(--ink);
-      background: var(--sheet);
-    }
-    details a { padding: .4rem .8rem; }
+  @media (min-width: 80rem) {
+    .toggle, .quick, nav a.english, .short { display: none; }
+    .logo { margin-inline-end: .15rem; }
+    .nudge { inset: calc(100% + .9rem) 0 auto auto; }
+    nav { position: static; display: flex; align-items: center; justify-content: center; flex: 1; gap: .1rem; width: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+    nav a, .more { display: flex; align-items: center; gap: .35rem; padding: .5rem .55rem; color: var(--soft); font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    nav a:hover, .more:hover, .more:has(+ :popover-open) { background: linear-gradient(var(--orange) 0 0) 50% calc(100% - .2rem) / calc(100% - 1.1rem) 2px no-repeat; color: var(--ink); }
+    [data-more] { position: fixed; inset: auto; min-width: 11.5rem; padding: .4rem; border: 2px solid var(--ink); border-radius: 3px; background: #fff; box-shadow: 0 18px 40px #10112a29; }
+    [data-more]:popover-open { display: block; }
   }
 </style>
 

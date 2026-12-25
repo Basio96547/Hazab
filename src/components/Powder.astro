@@ -1,0 +1,25 @@
+---
+/**
+ * موضع رسمة بارود. المحرك يرسم فيه مشهداً حياً على ورق الصفحة نفسه (scripts/powder)، وحين لا يعمل
+ * تظهر الرسمة نفسها صورة ساكنة من هنا.
+ */
+interface Props { name: 'word' | '800' | 'air' | 'fall' | 'smoke' }
+const { name } = Astro.props;
+---
+<i class="powder" data-powder={name} aria-hidden="true"></i>
+
+<style>
+  .powder { display: block; pointer-events: none; }
+  :global(html:not(.live)) .powder { background: center / contain no-repeat; }
+  :global(html:not(.live)) [data-powder='word'] {
+    background: url('/assets/powder/home.webp') 50% 0 / min(100%, 76rem) auto no-repeat;
+    mask: linear-gradient(#000 72%, transparent);
+  }
+  :global(html:not(.live)) [data-powder='800'] { background-image: url('/assets/powder/n800.webp'); }
+  :global(html:not(.live)) [data-powder='air'] { background-image: url('/assets/powder/air.webp'); }
+  :global(html:not(.live)) [data-powder='smoke'] { background-image: url('/assets/powder/smoke.webp'); }
+  :global(html:not(.live)) [data-powder='fall'] { background: url('/assets/powder/fall.webp') center / 100% 100% no-repeat; }
+  @media (max-width: 51.25rem) {
+    :global(html:not(.live)) [data-powder='word'] { background: url('/assets/powder/home-m.webp') 50% 72% / 118% auto no-repeat; mask: none; }
+  }
+</style>

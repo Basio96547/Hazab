@@ -1,7 +1,7 @@
 ---
 /**
- * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء، والنسخ الثلاث مخفية عن
- * قارئ الشاشة، فتبدأ الدورة من جديد بلا قفزة.
+ * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء، والنسخ الثلاث مخفية عن قارئ
+ * الشاشة، فتبدأ الدورة من جديد بلا قفزة. `always`: يتحرك حتى مع تقليل الحركة، ومعه زر إيقاف.
  */
 interface Props { label: string; seconds: number; always?: boolean }
 const { label, seconds, always = false } = Astro.props;
@@ -13,33 +13,35 @@ const list = await Astro.slots.render('default');
       {[0, 1, 2, 3].map((copy) => <ul aria-hidden={copy > 0 ? 'true' : undefined} set:html={list} />)}
     </div>
   </div>
-  <label class="pause"><input type="checkbox" class="unseen" aria-label="إيقاف حركة الشريط" /></label>
+  {always && <label class="pause"><input type="checkbox" class="unseen" aria-label="إيقاف حركة الشريط" /></label>}
 </div>
 
 <style>
-  .marquee { position: relative; }
-  .view { overflow: clip; mask: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
-  .track { display: flex; width: max-content; }
+  .view { overflow: clip; mask: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+  .track { display: flex; width: max-content; animation: slide var(--time) linear infinite; }
   ul { display: flex; flex: none; }
-  .track { animation: slide var(--time) linear infinite; }
-  .marquee:is([data-moving='off'], :has(:checked, .track:hover)) .track { animation-play-state: paused; }
+  .marquee:is([data-moving='off'], :has(:checked, :focus-visible)) .track { animation-play-state: paused; }
+  @media (hover: hover) { .view:hover .track { animation-play-state: paused; } }
   @keyframes slide { to { translate: var(--shift, 25%); } }
   :global([dir='ltr']) .track { --shift: -25%; }
   .pause {
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin: .5rem auto 0;
-    border: 1px solid var(--line);
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: .35rem auto 0;
     border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #10112a38;
     cursor: pointer;
   }
-  .pause::before { content: ''; width: .7rem; height: .85rem; border-inline: 4px solid; }
-  .pause:has(:checked)::before { width: 0; border-block: .45rem solid transparent; border-inline: 0 solid; border-inline-end-width: .75rem; }
+  .pause::before { content: ''; width: .7rem; height: .8rem; border-inline: 4px solid; }
+  .pause:has(:checked)::before { width: 0; border-block: .42rem solid transparent; border-inline: 0 solid; border-inline-end-width: .7rem; }
   .pause:has(:focus-visible) { outline: 3px solid var(--ember); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
+    .marquee:not(.always) .view { overflow-x: auto; }
     .marquee:not(.always) .track { animation: none; }
+    .marquee:not(.always) ul + ul { display: none; }
   }
 </style>
 

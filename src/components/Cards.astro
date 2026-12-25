@@ -2,16 +2,16 @@
 import Icon from './Icon.astro';
 
 type Mark = string | { image: string; alt: string };
-interface Props { items: { icon: Mark; title: string; text: string; tags?: string[] }[] }
-const { items } = Astro.props;
+interface Props { items: { icon: Mark; title: string; text: string; tags?: string[] }[]; columns?: 3 | 4 }
+const { items, columns = 3 } = Astro.props;
 ---
-<div class="grid">
+<div class:list={['grid', { four: columns === 4 }]}>
   {items.map(({ icon, title, text, tags }) => (
-    <article>
-      <span class="mark">
+    <article data-appear>
+      <span class:list={['mark', { emblem: typeof icon !== 'string' }]}>
         {typeof icon === 'string'
           ? <Icon name={icon} />
-          : <img src={icon.image} alt={icon.alt} width="30" height="30" loading="lazy" />}
+          : <img src={icon.image} alt={icon.alt} width="36" height="36" loading="lazy" />}
       </span>
       <h3>{title}</h3>
       <p set:html={text} />
@@ -21,44 +21,35 @@ const { items } = Astro.props;
 </div>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 2.25rem clamp(1.5rem, 3vw, 2.5rem);
-  }
-  article {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-content: start;
-    align-items: center;
-    gap: .5rem .9rem;
-    border-top: 2px solid var(--ink);
-    padding-top: 1.1rem;
-  }
-  /* لطخة بارود خلف الأيقونة، يتغيّر صبغها من بطاقة إلى أخرى */
-  .mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    isolation: isolate;
-  }
-  .mark::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--tint, var(--pink));
-    mask: url('/assets/powder/splat.webp') center / contain no-repeat;
-    opacity: .45;
-  }
-  article:nth-child(5n + 2) { --tint: var(--blue); }
-  article:nth-child(5n + 3) { --tint: var(--yellow); }
-  article:nth-child(5n + 4) { --tint: var(--violet); }
-  article:nth-child(5n) { --tint: var(--green); }
+  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.4rem; }
+  article { flex: 0 0 100%; display: grid; grid-template-columns: 2.5rem 1fr; align-content: start; align-items: center; column-gap: .85rem; border-top: 2px solid var(--ink); padding: 1.35rem 0 1.5rem; }
+  h3 { line-height: 1.45; }
   p, ul { grid-column: 1 / -1; }
-  p { color: var(--soft); }
-  ul { display: flex; flex-wrap: wrap; gap: .5rem; }
-  li { border: 1px solid var(--line); border-radius: 3px; padding: .1rem .7rem; font-size: .9rem; font-weight: 700; }
+  p { margin-top: .7rem; color: var(--soft); font-size: .92rem; }
+  ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+  li { padding: .2rem .65rem; border: 1px solid var(--line); border-radius: 3px; font-size: .74rem; font-weight: 700; }
+
+  /* لطخة بارود خلف الأيقونة، يتغيّر صبغها واتجاهها من بطاقة إلى أخرى */
+  .mark { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; isolation: isolate; }
+  .mark:not(.emblem)::before { content: ''; position: absolute; inset: -.2rem; z-index: -1; background: var(--tint, var(--pink)); mask: url('/assets/powder/splat.webp') center / contain no-repeat; opacity: .62; rotate: var(--turn, 0deg); }
+  .mark :global(svg) { stroke-width: 2.2; }
+  article:nth-child(6n + 2) { --tint: var(--blue); --turn: 40deg; }
+  article:nth-child(6n + 3) { --tint: var(--yellow); --turn: 80deg; }
+  article:nth-child(6n + 4) { --tint: var(--violet); --turn: 130deg; }
+  article:nth-child(6n + 5) { --tint: var(--orange); --turn: 200deg; }
+  article:nth-child(6n) { --tint: var(--green); --turn: 260deg; }
+  .emblem { border-radius: 12px; background: #fff; }
+
+  @media (min-width: 40rem) {
+    article { display: block; flex-basis: calc((100% - 2.4rem) / 2); }
+    .mark { width: 4.6rem; height: 4.6rem; margin-bottom: 1rem; }
+    .mark::before { inset: 0; }
+    .mark:not(.emblem) :global(svg) { width: 1.7rem; height: 1.7rem; }
+    .emblem { width: 3rem; height: 3rem; }
+    h3 { line-height: 1.55; }
+  }
+  @media (min-width: 64rem) {
+    article { flex-basis: calc((100% - 4.81rem) / 3); }
+    .four article { flex-basis: calc((100% - 7.21rem) / 4); }
+  }
 </style>

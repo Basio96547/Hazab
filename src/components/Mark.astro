@@ -1,0 +1,29 @@
+---
+import story from '../content/story.json';
+
+/** شعار الشركة بحلقته، يفتح «الحالة». */
+interface Props { lazy?: boolean }
+const { lazy = false } = Astro.props;
+---
+<button type="button" class="ring" data-story-open aria-haspopup="dialog" aria-label={story.label}>
+  <img src="/assets/img/brand/logo.jpg" alt="شعار شركة هضاب للألعاب النارية" width="48" height="48" loading={lazy ? 'lazy' : 'eager'} />
+</button>
+
+<style>
+  @property --turn { syntax: '<angle>'; inherits: false; initial-value: -45deg; }
+  .ring {
+    flex: none;
+    padding: 3px;
+    border-radius: 50%;
+    background: conic-gradient(from var(--turn), var(--pink), var(--orange), var(--yellow), var(--green), var(--blue), var(--violet), var(--pink));
+    transition: scale .2s;
+  }
+  .ring:hover { scale: 1.05; }
+  img { width: 48px; height: 48px; border: 2px solid var(--sheet); border-radius: 50%; object-fit: cover; }
+  /* بعد مشاهدة الحالة تهدأ الحلقة */
+  :global(html.watched) .ring { background: linear-gradient(135deg, #9ea4b4, #60667a); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.watched)) .ring { animation: turn 1.6s cubic-bezier(.2, .7, .2, 1); }
+  }
+  @keyframes turn { to { --turn: 315deg; } }
+</style>

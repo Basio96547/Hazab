@@ -2,39 +2,34 @@
 import { company, whatsapp } from '../lib/company';
 import Icon from './Icon.astro';
 ---
-<aside aria-label="تواصل سريع">
-  <a class="whatsapp" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" /><span class="unseen">تواصل عبر واتساب</span></a>
+<aside aria-label="تواصل سريع" data-contact>
+  <a href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" /><span class="unseen">تواصل عبر واتساب</span></a>
   <a href={`tel:${company.phone}`}><Icon name="phone" /><span class="unseen">اتصال فوري</span></a>
 </aside>
 
 <style>
-  aside {
-    position: fixed;
-    inset: auto auto calc(1rem + env(safe-area-inset-bottom)) 1rem;
-    z-index: 4;
-    display: grid;
-    gap: .6rem;
-  }
-  /* في أول الصفحة أزرار التواصل ظاهرة، فلا يغطيها الزر العائم */
-  @supports (animation-timeline: scroll()) {
-    aside {
-      animation-name: appear;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 45svh 60svh;
-    }
-  }
-  @keyframes appear { from { opacity: 0; visibility: hidden; } }
+  aside { position: relative; z-index: 6; transition: opacity .26s var(--out), translate .26s var(--out), visibility 0s; }
+  /* زرّا الحجز في الصفحة ظاهران، فلا حاجة للعائمين فوقهما */
+  aside:global([data-away]) { opacity: 0; translate: 0 16px; visibility: hidden; transition-delay: 0s, 0s, .26s; }
   a {
+    position: fixed;
+    inset: auto auto calc(1.5rem + env(safe-area-inset-bottom)) 1.5rem;
     display: grid;
     place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border: 2px solid var(--sheet);
-    border-radius: 50%;
+    width: 3.625rem;
+    height: 3.625rem;
+    border-radius: 4px;
     background: var(--ink);
     color: #fff;
+    box-shadow: 0 0 0 3px var(--paper), 0 8px 22px #10112a4d;
+    transition: scale .16s, box-shadow .16s;
   }
-  .whatsapp { background: #15803d; }
+  a + a { left: auto; right: 1.5rem; }
+  a:hover { box-shadow: 0 0 0 3px var(--paper), 0 8px 22px #10112a80; }
+  a:active { scale: .94; }
+  a :global(svg) { width: 1.75rem; height: 1.75rem; }
 </style>
+
+<script>
+  import '../scripts/contact';
+</script>

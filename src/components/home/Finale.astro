@@ -1,34 +1,56 @@
 ---
+import Icon from '../Icon.astro';
 import { company, whatsapp } from '../../lib/company';
 import finale from '../../content/home/finale.json';
 ---
-<section id="contact" aria-labelledby="contact-title">
-  <img src="/assets/powder/finale.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-  <video data-finale data-wide="/assets/hero/hero-loop-d-v1.mp4" data-tall="/assets/hero/hero-loop-m-v1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<section id="contact" aria-labelledby="contact-title" data-finale>
+  <video data-wide="/assets/hero/hero-loop-d-v1.mp4" data-tall="/assets/hero/hero-loop-m-v1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wide">
-    <p class="tag">{finale.label}</p>
-    <h2 id="contact-title">{finale.title}</h2>
-    <p>{finale.text}</p>
-    <p class="actions">
-      <a class="button" href={whatsapp()} rel="noopener nofollow">{finale.action}</a>
-      <a class="button" href={`tel:${company.phone}`} dir="ltr">{company.phoneText}</a>
-    </p>
-    <p>{finale.note}</p>
+    <div class="text">
+      <p class="tag">{finale.label}</p>
+      <h2 id="contact-title">{finale.title}</h2>
+      <p>{finale.text}</p>
+      <p class="actions" data-booking>
+        <a class="button" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{finale.action}</a>
+        <a class="button" href={`tel:${company.phone}`} dir="ltr">{company.phoneText}</a>
+      </p>
+      <p class="now">{finale.note}</p>
+    </div>
   </div>
 </section>
 
 <style>
-  /* الورق يحترق من أسفله، فيظهر الليل والعرض خلفه */
-  section { position: relative; margin-top: clamp(3.5rem, 7.5vw, 9.5rem); display: grid; align-items: end; min-height: min(46rem, 100svh); padding-block: 9rem 4rem; background: var(--night); color: #fff; text-align: center; isolation: isolate; }
-  section::before { content: ''; position: absolute; inset: auto 0 calc(100% - 2px); height: clamp(3.5rem, 7.5vw, 9.5rem); background: url('/assets/powder/burn-edge.webp') center bottom / auto 100% repeat-x; pointer-events: none; }
-  section::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#04040c, #0b0b1600 22%, #0b0b16d9 70%, var(--night)); }
-  img, video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  h2 { font-size: clamp(1.9rem, 5vw, 3.25rem); }
-  .tag { color: #ff9a57; font-weight: 700; }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-block: 1.5rem 1rem; }
-  .actions a { border-color: #fff; background: #fff; color: var(--ink); text-decoration: none; }
+  section { position: relative; display: grid; align-items: end; color: #fff; }
+  .text { max-width: 46rem; }
+  h2 { margin-bottom: 1rem; font-size: clamp(2rem, 4.8vw, 4.4rem); line-height: 1.42; }
+  .tag { color: #ffc27a; font-weight: 700; }
+  h2 + p { max-width: 44rem; color: #e4e5f0; font-size: 1.075rem; line-height: 1.75; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .actions a { flex: 1 1 100%; border-color: #fff; background: #fff; }
   .actions a + a { background: none; color: #fff; }
-  .actions a:hover { border-color: var(--ember); background: var(--ember); color: #fff; }
+  .actions a:hover { background: var(--night); color: #fff; }
+  .now { display: flex; align-items: center; gap: .6rem; margin-top: 1.1rem; }
+  .now::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: #3ddc84; animation: pulse 2s infinite; }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 #3ddc8480; } to { box-shadow: 0 0 0 .7rem #3ddc8400; } }
+  @media (min-width: 40rem) { .actions a { flex: none; } }
+
+  /* حيّاً: الورق نفسه يحترق (stage.ts) فيظهر الفيديو الثابت خلف الصفحة كلها، ثم النص حين يكتمل الليل */
+  video { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100lvh; background: var(--night) url('/assets/powder/finale.webp') center / cover; object-fit: cover; visibility: hidden; }
+  :global(html.live) section { min-height: 125svh; margin-top: 12vh; padding-bottom: 9vh; background: linear-gradient(transparent 45%, #06070fb3 75%, var(--night)); background-size: 100% 0; background-repeat: no-repeat; }
+  :global(html.live) .text { opacity: 0; transition: opacity .5s; }
+  :global(html.live.night) section { background-size: 100% 100%; }
+  :global(html.live.night) .text { opacity: 1; }
+  section:global([data-open]) video { visibility: visible; }
+  @media (min-width: 51.3rem) { :global(html.live) section { min-height: 135svh; } }
+
+  /* بلا المحرك: صورة الليل، وفوقها حافة ورق محترقة */
+  :global(html:not(.live)) section { margin-top: 14vw; padding-block: 22vh 9vh; background: linear-gradient(#06070f66, #06070fb3 70%, var(--night)), url('/assets/powder/finale.webp') center / cover; }
+  :global(html:not(.live)) section::before { content: ''; position: absolute; inset: auto 0 calc(100% - 3px); height: clamp(70px, 7.5vw, 150px); background: url('/assets/powder/burn-edge.webp') 50% 100% / auto 100%; pointer-events: none; }
+  :global(html:not(.live)) video { display: none; }
+
+  /* الختام ليل أصلاً، فلا حافة محترقة ثانية فوق التذييل */
+  :global(main:has(> [data-finale]) + footer) { margin-top: 0; }
+  :global(main:has(> [data-finale]) + footer)::before { content: none; }
 </style>
 
 <script>

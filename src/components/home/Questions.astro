@@ -5,9 +5,15 @@ import faq from '../../content/home/faq.json';
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wide">
     <Fold title={faq.title} titleId="faq-title" level={2}>
-      {faq.items.map(({ question, answer }) => (
-        <Fold title={question} level={3} name="question"><p set:html={answer} /></Fold>
-      ))}
+      <div class="list">
+        {faq.items.map(({ question, answer }) => (
+          <Fold title={question} level={3} name="question" plain><p set:html={answer} /></Fold>
+        ))}
+      </div>
     </Fold>
   </div>
 </section>
+
+<style>
+  .list { max-width: 50rem; margin-inline: auto; }
+</style>

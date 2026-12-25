@@ -1,14 +1,15 @@
 ---
-interface Props { id: string; label: string; title: string; text?: string }
-const { id, label, title, text } = Astro.props;
+/** `quiet`: قسم مساند، عنوانه أصغر. */
+interface Props { id: string; label: string; title: string; text?: string; quiet?: boolean }
+const { id, label, title, text, quiet = false } = Astro.props;
 const art = Astro.slots.has('art');
 ---
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="wide">
     <div class:list={['top', { art }]}>
-      <header>
+      <header data-appear>
         <p class="label">{label}</p>
-        <h2 id={`${id}-title`}>{title}</h2>
+        <h2 id={`${id}-title`} class:list={{ quiet }}>{title}</h2>
         {text && <p class="text" set:html={text} />}
       </header>
       <slot name="art" />
@@ -18,12 +19,18 @@ const art = Astro.slots.has('art');
 </section>
 
 <style>
-  .top { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
-  header { max-width: 44rem; }
-  h2 { font-size: clamp(1.65rem, 4.2vw, 2.75rem); }
-  .text { margin-top: .75rem; max-width: 40rem; color: var(--soft); }
-  .art { display: flex; flex-direction: column-reverse; gap: 1.5rem; }
-  @media (min-width: 56rem) {
-    .art { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 3rem; }
+  .top { margin-bottom: 2.25rem; }
+  header { max-width: 52rem; }
+  .label { margin-bottom: .35rem; }
+  h2 { font-size: clamp(1.65rem, 3.3vw, 3rem); line-height: 1.42; }
+  .quiet { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+  .text { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.075rem; line-height: 1.75; }
+
+  /* رسمة أو صورة بجانب العنوان، تمتد إلى حافة الصفحة */
+  .art { display: flex; flex-direction: column-reverse; gap: 1.25rem; margin-bottom: 2rem; }
+  .art > :global(:last-child) { aspect-ratio: var(--shape, 1.06); margin-inline: calc(-1 * var(--edge)); }
+  @media (min-width: 57rem) {
+    .art { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: 2rem; }
+    .art > :global(:last-child) { margin-inline: 0 min(-1 * var(--edge), 620px - 50vw); }
   }
 </style>

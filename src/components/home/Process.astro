@@ -5,7 +5,8 @@ import process from '../../content/home/process.json';
 <Section id="process" label={process.label} title={process.title} text={process.text}>
   <ol>
     {process.items.map(({ title, text }) => (
-      <li>
+      <li data-appear>
+        <i aria-hidden="true"></i>
         <h3>{title}</h3>
         <p set:html={text} />
       </li>
@@ -14,23 +15,55 @@ import process from '../../content/home/process.json';
 </Section>
 
 <style>
-  ol { display: grid; padding: 0; list-style: none; counter-reset: step; }
-  li { position: relative; padding: 0 3.25rem 2.25rem 0; counter-increment: step; }
+  ol { --rope: 1.25rem; position: relative; display: grid; gap: 1.5rem 2.4rem; padding: 0; list-style: none; counter-reset: step; }
+  li { position: relative; padding: 1.35rem 2.6rem 1.5rem 0; overflow: clip; counter-increment: step; }
   li::before {
-    content: counter(step) / '';
+    content: counter(step, decimal-leading-zero) / '';
     position: absolute;
-    inset: 0 0 auto auto;
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
-    font-weight: 800;
+    inset: -1.2rem auto auto .5rem;
+    background: linear-gradient(#10112a24, #10112a03 85%) text;
+    color: transparent;
+    font: 800 6rem/1 MiSans, sans-serif;
+    -webkit-text-stroke: 1px #10112a17;
+    pointer-events: none;
+    transition: transform .45s;
   }
-  /* فتيل يصل الخطوات */
-  li:not(:last-child)::after { content: ''; position: absolute; inset: 2.6rem 1rem .5rem auto; border-inline-start: 2px dashed var(--ember); }
-  p { color: var(--soft); }
-  @media (min-width: 56rem) { ol { grid-template-columns: repeat(3, 1fr); } li { padding-inline-end: 2rem; } li::after { display: none; } }
+  li:hover::before { transform: translateY(6px) scale(1.06); }
+  h3, p { position: relative; }
+  p { margin-top: .5rem; color: var(--soft); font-size: .88rem; }
+
+  /* على الجوال: فتيل ينزل مع التمرير ويشعل نقطة كل خطوة */
+  ol::before, ol::after {
+    content: '';
+    position: absolute;
+    inset: 2.2rem calc(var(--rope) - 1px) 1.35rem auto;
+    width: 2px;
+    mask: linear-gradient(#000 calc(100% - 5rem), transparent calc(100% - 1rem));
+  }
+  ol::before { background: repeating-linear-gradient(#10112a2e 0 6px, transparent 6px 11px); }
+  ol::after { background: linear-gradient(#10112a40, var(--ink) calc(100% - 2rem), var(--ember)); transform-origin: top; }
+  i { position: absolute; inset: calc(2.2rem - 5px) calc(var(--rope) - 5px) auto auto; z-index: 1; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+  i::after { content: ''; position: absolute; inset: -3px; border: 1.5px solid var(--orange); border-radius: 50%; opacity: 0; }
+
+  @media (min-width: 40rem) {
+    ol { grid-template-columns: repeat(2, 1fr); }
+    ol::before, ol::after, i { display: none; }
+    li { padding-inline-start: 0; }
+  }
+  @media (min-width: 64rem) { ol { grid-template-columns: repeat(3, 1fr); } }
+
+  /* خصائص مفردة: المصغّر يدمج animation مع الخط الزمني في مختصرة يرفضها Chrome */
+  @supports (animation-timeline: view()) {
+    @media (max-width: 39.99rem) and (prefers-reduced-motion: no-preference) {
+      ol { view-timeline: --steps block; view-timeline-inset: 48%; }
+      ol::after, i, i::after { animation-timing-function: linear; animation-fill-mode: both; }
+      ol::after { animation-name: burn; animation-timeline: --steps; }
+      i, i::after { animation-timeline: view(block 48% 48%); }
+      i { animation-name: light; }
+      i::after { animation-name: spark; }
+    }
+  }
+  @keyframes burn { from { transform: scaleY(0); } }
+  @keyframes light { from { opacity: .35; scale: .6; } }
+  @keyframes spark { 35% { opacity: 0; scale: 1; } 45% { opacity: .9; scale: 1.2; } 100% { opacity: 0; scale: 2.6; } }
 </style>

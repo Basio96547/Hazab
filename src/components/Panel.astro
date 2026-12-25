@@ -1,0 +1,19 @@
+---
+/** عنوان وبجانبه نصّه، تحت خط حبر. */
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<div class="panel" id={id} data-appear>
+  <h3>{title}</h3>
+  <div><slot /></div>
+</div>
+
+<style>
+  .panel { margin-block: 1.75rem; border-top: 2px solid var(--ink); padding: 1.6rem 0 .5rem; }
+  h3 { margin-bottom: .75rem; font-size: 1.1rem; }
+  div > div { color: var(--soft); line-height: 1.85; }
+  @media (min-width: 57rem) {
+    .panel { display: grid; grid-template-columns: 19rem 1fr; gap: 2.5rem; max-width: 1200px; margin-block: 2.5rem; }
+    div > div { max-width: 56rem; border-inline-start: 1px solid var(--line); padding-inline-start: 2.5rem; }
+  }
+</style>

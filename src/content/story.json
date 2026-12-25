@@ -1,0 +1,47 @@
+{
+  "id": "works-2026-09",
+  "label": "اعرض حالة هضاب",
+  "nudge": "شوف سناب الآن",
+  "slides": [
+    {
+      "src": "/assets/img/gallery/aerial-fireworks-golden.webp",
+      "alt": "عرض ألعاب نارية جوية ذهبية — شركة هضاب",
+      "width": 576,
+      "height": 1024
+    },
+    {
+      "src": "/assets/img/setup/golden-waterfall-curtain-800.webp",
+      "alt": "شلالات نارية ذهبية متساقطة من جسر معدني ونافورات أرضية — شركة هضاب للألعاب النارية",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/img/gallery/colored-smoke-jets-800.webp",
+      "alt": "ستة أعمدة دخان ملون — أحمر وبرتقالي وأصفر وأخضر وبنفسجي وأزرق — تتصاعد من قاذفات أرضية في عرض ليلي — شركة هضاب",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/img/setup/flame-columns-stage-800.webp",
+      "alt": "صف أعمدة لهب على حافة المسرح في فعالية — شركة هضاب للألعاب النارية",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/img/setup/confetti-team-show-800.webp",
+      "alt": "إطلاق كونفيتي ونافورات شرر في حفل وفريق هضاب في الموقع — شركة هضاب للألعاب النارية",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "src": "/assets/img/setup/ground-fountains-02-800.webp",
+      "alt": "صف من ستة أجهزة كولد سبارك متزامنة في ساحة مفتوحة — تنفيذ شركة هضاب للألعاب النارية",
+      "width": 800,
+      "height": 649
+    }
+  ],
+  "link": {
+    "text": "شاهد أعمالنا",
+    "href": "/projects/"
+  }
+}
