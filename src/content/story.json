@@ -2,44 +2,59 @@
   "id": "works-2026-09",
   "slides": [
     {
-      "src": "/assets/img/gallery/aerial-fireworks-golden.webp",
-      "alt": "عرض ألعاب نارية جوية ذهبية — شركة هضاب",
-      "width": 576,
-      "height": 1024
+      "image": {
+        "src": "/assets/img/gallery/aerial-fireworks-golden.webp",
+        "alt": "عرض ألعاب نارية جوية ذهبية — شركة هضاب",
+        "width": 576,
+        "height": 1024
+      },
+      "en": "Golden aerial fireworks display — Hazab"
     },
     {
-      "src": "/assets/img/setup/golden-waterfall-curtain-800.webp",
-      "alt": "شلالات نارية ذهبية متساقطة من جسر معدني ونافورات أرضية — شركة هضاب للألعاب النارية",
-      "width": 800,
-      "height": 600
+      "image": {
+        "src": "/assets/img/setup/golden-waterfall-curtain-800.webp",
+        "alt": "شلالات نارية ذهبية متساقطة من جسر معدني ونافورات أرضية — شركة هضاب للألعاب النارية",
+        "width": 800,
+        "height": 600
+      },
+      "en": "Golden fire waterfalls falling from a metal bridge with ground fountains — Hazab Fireworks"
     },
     {
-      "src": "/assets/img/gallery/colored-smoke-jets-800.webp",
-      "alt": "ستة أعمدة دخان ملون — أحمر وبرتقالي وأصفر وأخضر وبنفسجي وأزرق — تتصاعد من قاذفات أرضية في عرض ليلي — شركة هضاب",
-      "width": 800,
-      "height": 600
+      "image": {
+        "src": "/assets/img/gallery/colored-smoke-jets-800.webp",
+        "alt": "ستة أعمدة دخان ملون — أحمر وبرتقالي وأصفر وأخضر وبنفسجي وأزرق — تتصاعد من قاذفات أرضية في عرض ليلي — شركة هضاب",
+        "width": 800,
+        "height": 600
+      },
+      "en": "Six colored smoke columns — red, orange, yellow, green, purple and blue — rising from ground launchers in a night show — Hazab"
     },
     {
-      "src": "/assets/img/setup/flame-columns-stage-800.webp",
-      "alt": "صف أعمدة لهب على حافة المسرح في فعالية — شركة هضاب للألعاب النارية",
-      "width": 800,
-      "height": 600
+      "image": {
+        "src": "/assets/img/setup/flame-columns-stage-800.webp",
+        "alt": "صف أعمدة لهب على حافة المسرح في فعالية — شركة هضاب للألعاب النارية",
+        "width": 800,
+        "height": 600
+      },
+      "en": "A row of flame columns along the edge of a stage at an event — Hazab Fireworks"
     },
     {
-      "src": "/assets/img/setup/confetti-team-show-800.webp",
-      "alt": "إطلاق كونفيتي ونافورات شرر في حفل وفريق هضاب في الموقع — شركة هضاب للألعاب النارية",
-      "width": 800,
-      "height": 600
+      "image": {
+        "src": "/assets/img/setup/confetti-team-show-800.webp",
+        "alt": "إطلاق كونفيتي ونافورات شرر في حفل وفريق هضاب في الموقع — شركة هضاب للألعاب النارية",
+        "width": 800,
+        "height": 600
+      },
+      "en": "Confetti launch and spark fountains at a party, with the Hazab team on site — Hazab Fireworks"
     },
     {
-      "src": "/assets/img/setup/ground-fountains-02-800.webp",
-      "alt": "صف من ستة أجهزة كولد سبارك متزامنة في ساحة مفتوحة — تنفيذ شركة هضاب للألعاب النارية",
-      "width": 800,
-      "height": 649
+      "image": {
+        "src": "/assets/img/setup/ground-fountains-02-800.webp",
+        "alt": "صف من ستة أجهزة كولد سبارك متزامنة في ساحة مفتوحة — تنفيذ شركة هضاب للألعاب النارية",
+        "width": 800,
+        "height": 649
+      },
+      "en": "A row of six synchronized cold spark machines in an open square — executed by Hazab Fireworks"
     }
   ],
-  "link": {
-    "text": "شاهد أعمالنا",
-    "href": "/projects/"
-  }
+  "link": "/projects/"
 }

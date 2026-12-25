@@ -10,8 +10,8 @@
       "image": {
         "src": "/assets/img/gallery/aerial-fireworks-golden.webp",
         "alt": "عرض العاب نارية جوية ذهبية احترافية",
-        "width": 800,
-        "height": 1422
+        "width": 576,
+        "height": 1024
       }
     },
     {
@@ -40,8 +40,8 @@
       "image": {
         "src": "/assets/img/gallery/laser-show.webp",
         "alt": "ليزر شو — عروض ليزر احترافية للحفلات والفعاليات",
-        "width": 800,
-        "height": 1066
+        "width": 736,
+        "height": 981
       }
     },
     {
@@ -50,8 +50,8 @@
       "image": {
         "src": "/assets/img/setup/setup-firing-site-panel.webp",
         "alt": "موقع إطلاق مجهَّز بلوحة تحكم إلكترونية ورفوف قذائف ومخروط تحذير",
-        "width": 640,
-        "height": 853
+        "width": 1086,
+        "height": 1448
       }
     },
     {
@@ -80,8 +80,8 @@
       "image": {
         "src": "/assets/img/setup/setup-mortar-racks.webp",
         "alt": "رفوف أنابيب إطلاق محمّلة بالقذائف في موقع الإطلاق — مدافع احتفال من شركة هضاب",
-        "width": 800,
-        "height": 598
+        "width": 1451,
+        "height": 1084
       }
     },
     {
@@ -124,8 +124,8 @@
       "image": {
         "src": "/assets/img/setup/ground-fountains-02.webp",
         "alt": "صف أجهزة كولد سبارك في ساحة مفتوحة — شركة هضاب للألعاب النارية",
-        "width": 800,
-        "height": 649
+        "width": 1398,
+        "height": 1134
       }
     }
   ],

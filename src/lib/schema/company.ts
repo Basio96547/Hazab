@@ -9,17 +9,15 @@ const kingdom = { '@type': 'Country', name: company.address.country };
 const service = (name: string, rest: object = {}) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, ...rest } });
 const point = { '@type': 'GeoCoordinates', latitude: company.location.latitude, longitude: company.location.longitude };
 
-/** الشركة نفسها. الأماكن أحياء الرياض التي لها بطاقة في الرئيسية. */
-export function organization(places: { name: string; path: string }[]): object {
+/** الشركة نفسها. الأماكن أحياء الرياض التي لها بطاقة في الرئيسية. الاسم المسجل عربي في اللغتين. */
+export function organization(places: { name: string; path: string }[], lang?: 'en'): object {
   return {
     '@type': ['Organization', 'LocalBusiness'],
     ...companyId,
     name: company.name,
     alternateName: company.alternateName,
     legalName: company.name,
-    description: company.description,
-    disambiguatingDescription: company.disambiguatingDescription,
-    slogan: company.slogan,
+    ...(lang ? { description: company.english.description } : { description: company.description, disambiguatingDescription: company.disambiguatingDescription, slogan: company.slogan }),
     url: url('/'),
     logo: url('/assets/img/brand/logo.jpg'),
     image: ['16x9', '4x3', '1x1'].map((shape) => url(`/assets/img/brand/hazab-${shape}.jpg`)),
@@ -74,7 +72,8 @@ export function services(): object[] {
 }
 
 /** صورة من تصوير الشركة، بصاحبها وحقوقها. */
-export function photo({ src, alt, width, height }: Picture, name?: string): object {
+export function photo({ src, alt, width, height }: Picture, { name, lang }: { name?: string; lang?: 'en' | undefined } = {}): object {
+  const owner = lang ? company.english.name : company.name;
   return {
     '@type': 'ImageObject',
     url: url(src),
@@ -83,9 +82,9 @@ export function photo({ src, alt, width, height }: Picture, name?: string): obje
     caption: alt,
     width,
     height,
-    creator: { '@type': 'Organization', ...companyId, name: company.name },
-    creditText: company.name,
-    copyrightNotice: `© ${company.name}`,
+    creator: { '@type': 'Organization', ...companyId, name: owner },
+    creditText: owner,
+    copyrightNotice: `© ${owner}`,
     license: url('/terms/'),
     acquireLicensePage: url('/contact/'),
   };

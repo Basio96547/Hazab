@@ -11,8 +11,11 @@ export interface Props {
   lang?: 'en' | undefined;
   /** تاريخا المقال */
   article?: { published: string; updated: string } | undefined;
+  updated?: string | undefined;
+  /** صفحة الخطأ لا تُفهرس ولا عنوان ثابت لها */
+  hidden?: boolean;
 }
-const { title, description, alternates = [], schema = [], lang, article } = Astro.props;
+const { title, description, alternates = [], schema = [], lang, article, updated, hidden = false } = Astro.props;
 const image = Astro.props.image ?? {
   src: '/assets/img/brand/og-cover.jpg',
   alt: 'أعلام سعودية أمام مشهد ختامي لعرض ألعاب نارية جوية — شركة هضاب للألعاب النارية',
@@ -34,14 +37,17 @@ const canonical = url(Astro.url.pathname);
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<link rel="canonical" href={canonical} />
+<meta name="robots" content={hidden ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+{!hidden && <link rel="canonical" href={canonical} />}
 {alternates.map(({ lang, path }) => <link rel="alternate" hreflang={lang} href={url(path)} />)}
+<link rel="alternate" type="application/rss+xml" title={`مدونة ${company.name}`} href="/rss.xml" />
 <meta name="theme-color" content="#eceef1" />
+<meta name="color-scheme" content="light" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta property="og:type" content={article ? 'article' : 'website'} />
 {article && (
   <>
@@ -49,11 +55,13 @@ const canonical = url(Astro.url.pathname);
     <meta property="article:modified_time" content={article.updated} />
   </>
 )}
-<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ar_SA'} />
+{updated && <meta property="og:updated_time" content={`${updated}T00:00:00+03:00`} />}
+<meta property="og:locale" content={lang ? 'en_US' : 'ar_SA'} />
+{alternates.length > 0 && <meta property="og:locale:alternate" content={lang ? 'ar_SA' : 'en_US'} />}
 <meta property="og:site_name" content={company.site.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{!hidden && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={url(image.src)} />
 <meta property="og:image:alt" content={image.alt} />
 <meta property="og:image:width" content={String(image.width)} />

@@ -4,11 +4,11 @@ import { file, length, video } from '../../lib/videos';
 /** مشغّل المقطع. لا يُنزَّل منه شيء قبل ضغط زر التشغيل. */
 interface Props { slug: string }
 const item = video(Astro.props.slug);
-const { image, title, place, date, month } = item;
+const { image, title, place, date, month, width, height } = item;
 ---
 <p>{place && `${place} · `}نُشر <time datetime={date}>{month}</time> · المدة <bdi dir="ltr">{length(item)}</bdi></p>
-<figure id={`video-${item.slug}`} style={`--shape: ${image.width} / ${image.height}; --ratio: ${(image.width / image.height).toFixed(3)}; --most: ${image.width < image.height ? 440 : 960}px`}>
-  <video controls playsinline preload="none" poster={image.src} width={image.width} height={image.height} aria-label={title}>
+<figure id={`video-${item.slug}`} style={`--shape: ${width} / ${height}; --ratio: ${(width / height).toFixed(3)}; --most: ${width < height ? 440 : 960}px`}>
+  <video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableRemotePlayback playsinline preload="none" poster={image.src} {width} {height} aria-label={title}>
     <source src={file(item)} type="video/mp4" />
     متصفحك لا يدعم تشغيل هذا المقطع.
   </video>

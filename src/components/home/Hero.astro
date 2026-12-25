@@ -1,7 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import Powder from '../Powder.astro';
-import { whatsapp } from '../../lib/company';
+import { chat } from '../../lib/company';
 import hero from '../../content/home/hero.json';
 ---
 <section class="hero" aria-labelledby="hero-title" data-stage>
@@ -16,7 +16,7 @@ import hero from '../../content/home/hero.json';
       <p class="label">{hero.badge}</p>
       <p class="text" set:html={hero.text} />
       <p class="actions" data-booking>
-        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{hero.actions[0]}</a>
+        <a class="button solid" {...chat()}><Icon name="whatsapp" />{hero.actions[0]}</a>
         <a class="button" href="#services">{hero.actions[1]}</a>
       </p>
     </div>

@@ -1,10 +1,10 @@
 ---
 /** شعار الشركة بحلقته، يفتح «الحالة». */
-interface Props { label: string; lazy?: boolean }
-const { label, lazy = false } = Astro.props;
+interface Props { label: string; alt: string; lazy?: boolean }
+const { label, alt, lazy = false } = Astro.props;
 ---
 <button type="button" class="ring" data-story-open aria-haspopup="dialog" aria-label={label}>
-  <img src="/assets/img/brand/logo.jpg" alt="شعار شركة هضاب للألعاب النارية" width="48" height="48" loading={lazy ? 'lazy' : 'eager'} />
+  <img src="/assets/img/brand/logo.jpg" alt={alt} width="48" height="48" loading={lazy ? 'lazy' : 'eager'} />
 </button>
 
 <style>

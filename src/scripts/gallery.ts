@@ -1,17 +1,18 @@
 /** معاينة صور المعرض وتصفيتها. */
 const box = document.querySelector<HTMLDialogElement>('#lightbox');
-const image = box?.querySelector('img');
+const image = new Image();
 const caption = box?.querySelector('figcaption');
 let photos: HTMLElement[] = [];
 let current = 0;
 
 function show(index: number): void {
   const photo = photos.at(index % photos.length);
-  if (!photo || !image || !caption) return;
+  if (!photo || !caption) return;
   current = photos.indexOf(photo);
   image.src = photo.dataset['photo'] ?? '';
   image.alt = photo.querySelector('img')?.alt ?? '';
   caption.textContent = photo.dataset['caption'] ?? '';
+  caption.before(image);
 }
 
 for (const photo of document.querySelectorAll<HTMLElement>('[data-photo]')) {

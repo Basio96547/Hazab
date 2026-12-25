@@ -1,22 +1,26 @@
 ---
+import { words } from '../lib/company';
 import story from '../content/story.json';
 
 /** «الحالة»: شرائح تتقدم وحدها كقصص سناب. تُفتح من حلقة الشعار في أي صفحة. */
+interface Props { lang?: 'en' | undefined }
+const { lang } = Astro.props;
+const { slides: text } = words(lang);
 ---
-<dialog id="story" data-story={`story-seen:${story.id}`} aria-label="حالة هضاب">
+<dialog id="story" data-story={`story-seen:${story.id}`} aria-label={text.title}>
   <div class="bars" aria-hidden="true">{story.slides.map(() => <i></i>)}</div>
   <div class="frame" data-story-frame>
-    {story.slides.map((slide) => (
+    {story.slides.map(({ image, en }) => (
       <figure>
-        <img class="haze" src={slide.src} alt="" loading="lazy" decoding="async" />
-        <img {...slide} loading="lazy" decoding="async" draggable="false" />
+        <img class="haze" src={image.src} alt="" loading="lazy" decoding="async" />
+        <img {...image} alt={lang ? en : image.alt} loading="lazy" decoding="async" draggable="false" />
       </figure>
     ))}
-    <button type="button" data-story-step="-1" aria-label="الصورة السابقة"></button>
-    <button type="button" data-story-step="1" aria-label="الصورة التالية"></button>
+    <button type="button" data-story-step="-1" aria-label={text.back}></button>
+    <button type="button" data-story-step="1" aria-label={text.next}></button>
   </div>
-  <p><a class="button" href={story.link.href}>{story.link.text}</a></p>
-  <button type="button" class="close" data-story-close aria-label="إغلاق"></button>
+  {Astro.url.pathname !== story.link && <p><a class="button" href={story.link}>{text.link}</a></p>}
+  <button type="button" class="close" data-story-close aria-label={text.close}></button>
 </dialog>
 
 <style>

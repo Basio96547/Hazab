@@ -16,7 +16,7 @@ export const getStaticPaths = (async () =>
 
 interface Props { path: string; page: Page }
 const { path, page } = Astro.props;
-const { title, description, cover, lang, article, published, updated, photo, sections } = page;
+const { title, description, cover, lang, article, published, updated, photo, sections, footer } = page;
 // الإنجليزية نسخة من الرئيسية وحدها
 const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', path }, { lang: 'x-default', path: '/' }] : [];
 ---
@@ -28,6 +28,8 @@ const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', 
   alternates={alternates}
   schema={await pageSchema(path, page)}
   article={article && published ? { published, updated } : undefined}
+  updated={updated}
+  footer={footer}
 >
   <Fuse />
   <PageHeader page={page} />

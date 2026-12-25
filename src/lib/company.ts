@@ -11,3 +11,6 @@ export function whatsapp(message?: string): string {
 
 /** كلمات القائمة والتذييل بلغة الصفحة. */
 export const words = (lang?: 'en') => navigation[lang ?? 'ar'];
+
+/** سمات رابط محادثة: نافذة جديدة فلا يضيع الموقع على من يفتحه من حاسوب، ورسالة جاهزة دائماً. */
+export const chat = (message = words().hello) => ({ href: whatsapp(message), target: '_blank', rel: 'noopener nofollow' });

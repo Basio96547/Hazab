@@ -1,15 +1,28 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
+import { chat } from '../lib/company';
+
+const pages = [
+  { text: 'الرئيسية', href: '/' },
+  { text: 'العاب نارية جدة', href: '/jeddah/' },
+  { text: 'السلامة والتصاريح', href: '/safety/' },
+  { text: 'English', href: '/en/' },
+];
 ---
-<Base title="الصفحة غير موجودة | هضاب" description="هذا الرابط لا يقود إلى صفحة في موقع شركة هضاب للألعاب النارية.">
+<Base hidden title="الصفحة غير موجودة | شركة هضاب للألعاب النارية" description="هذا الرابط لا يقود إلى صفحة في موقع شركة هضاب للألعاب النارية.">
   <section class="wide">
     <div class="hole" aria-hidden="true"><img src="/assets/img/setup/national-day-flags-finale-800.webp" alt="" width="800" height="600" /><b>404</b></div>
     <h1>الصفحة غير موجودة</h1>
     <p>ربما تغيّر الرابط أو كُتب ناقصاً.</p>
     <p class="actions">
       <a class="button solid" href="/">ارجع إلى الرئيسية</a>
-      <a class="button" href="/contact/">كلّمنا</a>
+      <a class="button" {...chat()}><Icon name="whatsapp" />تواصل عبر واتساب</a>
     </p>
+    <nav aria-labelledby="pages">
+      <h2 id="pages">صفحات قد تبحث عنها</h2>
+      {pages.map(({ text, href }) => <a href={href}>{text}</a>)}
+    </nav>
   </section>
 </Base>
 
@@ -21,5 +34,8 @@ import Base from '../layouts/Base.astro';
   .hole::after { content: ''; position: absolute; inset: 0; background: url('/assets/powder/hole-ring.webp') 50% / 100% 100% no-repeat; }
   b { z-index: 1; color: #fff; font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; text-shadow: 0 2px 24px #000a; }
   h1 { margin-block: 1rem .5rem; font-size: clamp(1.65rem, 5vw, 2.6rem); }
+  h2 { flex: 1 1 100%; margin: 0; font-size: 1.15rem; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; margin-top: 2.5rem; }
+  nav a { padding-block: .7rem; }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
 </style>

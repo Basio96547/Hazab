@@ -113,5 +113,9 @@
       "type": "تنظيم العاب نارية للحفلات والفعاليات",
       "description": "تنظيم العاب نارية مرخصة للحفلات والفعاليات المؤسسية — تصاريح وتأمين وتنفيذ ميداني"
     }
-  ]
+  ],
+  "english": {
+    "name": "Hazab Fireworks Company",
+    "description": "Fireworks company licensed in Saudi Arabia since 2006 — pyrotechnic displays and visual effects for weddings, national, government and corporate events across all Saudi regions."
+  }
 }

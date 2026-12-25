@@ -1,0 +1,13 @@
+---
+/** أرقام الصفحة: كل رقم فوق خط، وتحته ما يعدّه. */
+interface Props { items: { value: string; label: string }[] }
+---
+<ul>{Astro.props.items.map(({ value, label }) => <li><strong set:html={value} /><span set:html={label} /></li>)}</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin-top: 2.2rem; }
+  li { border-top: 2px solid var(--ink); padding-top: .7rem; }
+  strong { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.4; }
+  span { color: var(--soft); font-size: .8rem; }
+  @media (min-width: 51.3rem) { ul { display: flex; flex-wrap: wrap; gap: 1rem 1.7rem; } }
+</style>

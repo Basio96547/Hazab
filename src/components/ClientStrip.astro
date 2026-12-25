@@ -2,12 +2,16 @@
 import Marquee from './Marquee.astro';
 import Photo from './Photo.astro';
 import clients from '../content/home/clients.json';
+
+/** `cities`: يُكتب مكان الجهة بعد اسمها. */
+interface Props { cities?: boolean | undefined }
+const { cities = false } = Astro.props;
 ---
 <Marquee label={clients.label} seconds={17} always>
-  {clients.items.map(({ kind, name, image }) => (
+  {clients.items.map(({ kind, name, image, city }) => (
     <li class:list={{ logo: image.width === image.height }}>
       <Photo picture={image} sizes="6rem" />
-      <p><span>{kind}</span> {name}</p>
+      <p><span>{kind}</span> {cities && city ? `${name} — ${city}` : name}</p>
     </li>
   ))}
 </Marquee>

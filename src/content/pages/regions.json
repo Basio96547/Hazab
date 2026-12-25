@@ -42,6 +42,10 @@
     }
   ],
   "art": "regions",
+  "refs": {
+    "mainEntity": "#regions-list"
+  },
+  "footer": "شركة هضاب للألعاب النارية — تغطية 13 منطقة إدارية في المملكة العربية السعودية.",
   "sections": [
     {
       "blocks": [

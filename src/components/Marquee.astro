@@ -1,16 +1,20 @@
 ---
 /**
  * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء، والنسخ الثلاث مخفية عن قارئ
- * الشاشة، فتبدأ الدورة من جديد بلا قفزة. `always`: يتحرك حتى مع تقليل الحركة، ومعه زر إيقاف.
+ * الشاشة وكلماتها يرسمها CSS فلا تتكرر في نص الصفحة، وتبدأ الدورة من جديد بلا قفزة. `always`: يتحرك حتى مع تقليل الحركة، ومعه زر إيقاف.
  */
 interface Props { label: string; seconds: number; always?: boolean }
 const { label, seconds, always = false } = Astro.props;
 const list = await Astro.slots.render('default');
+const copy = list
+  .replace(/ alt="[^"]*"/g, ' alt=""')
+  .replace(/>([^<]*\S[^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
 <div class:list={['marquee', { always }]} role="group" aria-label={label} data-moving style={`--time:${seconds}s`}>
   <div class="view">
     <div class="track">
-      {[0, 1, 2, 3].map((copy) => <ul aria-hidden={copy > 0 ? 'true' : undefined} set:html={list} />)}
+      <ul set:html={list} />
+      {[1, 2, 3].map(() => <ul aria-hidden="true" set:html={copy} />)}
     </div>
   </div>
   {always && <label class="pause"><input type="checkbox" class="unseen" aria-label="إيقاف حركة الشريط" /></label>}
@@ -20,6 +24,8 @@ const list = await Astro.slots.render('default');
   .view { overflow: clip; mask: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
   .track { display: flex; width: max-content; animation: slide var(--time) linear infinite; }
   ul { display: flex; flex: none; }
+  ul :global([data-text]) { font-style: normal; }
+  ul :global([data-text])::before { content: attr(data-text); }
   .marquee:is([data-moving='off'], :has(:checked, :focus-visible)) .track { animation-play-state: paused; }
   @media (hover: hover) { .view:hover .track { animation-play-state: paused; } }
   @keyframes slide { to { translate: var(--shift, 25%); } }

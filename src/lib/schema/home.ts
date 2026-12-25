@@ -21,11 +21,13 @@ const album = (id: string, name: string, description: string, { items }: Album):
   description,
   url: url('/'),
   publisher: companyId,
-  image: items.map(({ image, title, caption }) => photo({ ...image, alt: caption }, title)),
+  image: items.map(({ image, title, caption }) => photo({ ...image, alt: caption }, { name: title })),
 });
 
-const places = districts.areas.flatMap(({ items }) => items.map(({ id, name }) => ({ name, path: `/#${id}` })));
+const places = districts.areas.flatMap(({ items }) => items.map(({ id, name, href }) => ({ name, path: href ?? `/#${id}` })));
 const pictures = [about.photo, ...serviceCards.items.map(({ image }) => image), ...videos.items.map((slug) => video(slug).image)];
+/** كل صور الشركة في الرئيسية، لخريطة الموقع */
+export const homePictures = [why.photo, ...gallery.items.map(({ image }) => image), ...preparation.items.map(({ image }) => image), ...pictures];
 
 /** البيانات المنظمة للرئيسية، وكلها من النصوص الظاهرة في الصفحة نفسها. */
 export const homeSchema = (): object[] => [
@@ -43,6 +45,7 @@ export const homeSchema = (): object[] => [
     description: page.summary,
     url: url('/'),
     inLanguage: 'ar-SA',
+    dateModified: page.updated,
     keywords: page.keywords,
     mainEntity: companyId,
     about: page.about.map((name) => ({ '@type': 'Thing', name })),
@@ -62,10 +65,10 @@ export const homeSchema = (): object[] => [
     name: page.clientsName,
     description: page.clientsText,
     numberOfItems: page.clients.length,
-    itemListElement: page.clients.map(({ type, name, city }, index) => ({
+    itemListElement: page.clients.map(({ type, name, city, description }, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      item: { '@type': type, name, address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: 'SA' } },
+      item: { '@type': type, name, description, address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: 'SA' } },
     })),
   },
   album('image-gallery', page.galleryName, page.galleryText, gallery),

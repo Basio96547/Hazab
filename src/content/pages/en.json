@@ -18,7 +18,8 @@
   "actions": [
     {
       "text": "Chat on WhatsApp",
-      "to": "whatsapp"
+      "to": "whatsapp",
+      "message": "Hello, I would like to inquire about Hazab Fireworks services"
     },
     {
       "text": "Our Services",
@@ -340,7 +341,7 @@
                   "icon": "mobile",
                   "title": "WhatsApp",
                   "text": [
-                    "<a href=\"https://wa.me/966540784699\" rel=\"noopener nofollow\">Chat directly on WhatsApp</a>"
+                    "<a href=\"https://wa.me/966540784699?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20Hazab%20Fireworks%20services\" target=\"_blank\" rel=\"noopener nofollow\">Chat directly on WhatsApp</a>"
                   ]
                 },
                 {
@@ -402,7 +403,8 @@
               "actions": [
                 {
                   "text": "Start a Conversation",
-                  "to": "whatsapp"
+                  "to": "whatsapp",
+                  "message": "Hello, I would like to inquire about Hazab Fireworks services"
                 }
               ],
               "level": 3

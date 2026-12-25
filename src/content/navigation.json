@@ -216,6 +216,15 @@
           "href": "/terms/"
         }
       ]
+    },
+    "hello": "مرحباً، اود الاستفسار عن خدمات الألعاب النارية لدى شركة هضاب",
+    "mark": "شعار شركة هضاب للألعاب النارية",
+    "slides": {
+      "title": "حالة هضاب",
+      "back": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "close": "إغلاق",
+      "link": "شاهد أعمالنا"
     }
   },
   "en": {
@@ -423,6 +432,15 @@
           "href": "/terms/"
         }
       ]
+    },
+    "hello": "Hello, I would like to inquire about Hazab Fireworks services",
+    "mark": "Hazab Fireworks Company logo",
+    "slides": {
+      "title": "Hazab story",
+      "back": "Previous image",
+      "next": "Next image",
+      "close": "Close",
+      "link": "See our work"
     }
   }
 }

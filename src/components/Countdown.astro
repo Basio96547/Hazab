@@ -1,41 +1,38 @@
 ---
 import Section from './Section.astro';
 import Icon from './Icon.astro';
-import { whatsapp } from '../lib/company';
+import { chat } from '../lib/company';
+import { booking, day, upcoming } from '../lib/season';
 import countdown from '../content/home/countdown.json';
 
-/** أقرب المناسبات، والأولى بعدّاد كبير. `focus`: مناسبة الصفحة تتقدم على الأقرب. */
+/** أقرب المناسبات، والأولى بعدّاد كبير. ما عليه `data-put` يبدّله المتصفح إن مرّت المناسبة قبل نشر جديد. */
 interface Props { focus?: string; label?: string; title?: string; text?: string }
 const { focus, label, title, text } = { ...countdown, ...Astro.props };
-const coming = countdown.dates.filter(({ date }) => Date.parse(date) > Date.now());
-const next = coming.slice(0, 4);
-const first = coming.find(({ key }) => key === focus) ?? coming[0];
-const day = (date: string) =>
-  new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'long', timeZone: 'Asia/Riyadh' }).format(new Date(date));
+const { first, next } = upcoming(focus);
 const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيقة'], ['seconds', 'ثانية']];
 ---
 {first && (
 <Section id="countdown" label={label} title={title} text={text}>
-  <article data-countdown={first.date} data-lead={first.leadDays}>
-    <h3><span aria-hidden="true">{first.emoji}</span> {first.name}</h3>
-    <p>{day(first.date)}{first.approximate && ` ${countdown.approximate}`}</p>
+  <article data-countdown={focus ?? ''} data-date={first.date}>
+    <h3><span aria-hidden="true" data-put="emoji">{first.emoji}</span> <b data-put="name">{first.name}</b></h3>
+    <p><span data-put="date">{day(first.date)}</span><span data-put="approximate" hidden={!first.approximate}> {countdown.approximate}</span></p>
     <div class="clock" role="timer">
       {units.map(([unit, text]) => <p><b data-unit={unit} data-live="—"></b> {text}</p>)}
     </div>
-    <p>{first.note}</p>
-    <p class="lead"><strong>{countdown.leadLabel}</strong> <span data-soon hidden>{countdown.leadSoon}</span> <span data-early>{first.leadNote}</span></p>
+    <p data-put="note">{first.note}</p>
+    <p class="lead" hidden><strong>{countdown.leadLabel}</strong> <span data-soon hidden>{countdown.leadSoon}</span> <span data-put="lead">{first.leadNote}</span></p>
     <p class="actions">
-      <a class="button solid" href={whatsapp(`مرحباً، أود حجز عرض ${first.name}`)} rel="noopener nofollow"><Icon name="whatsapp" />احجز عرض {first.name}</a>
-      <a class="button" href={first.href}>تفاصيل العروض<span class="unseen"> — {first.name}</span></a>
+      <a class="button solid" {...chat(booking(first.name))}><Icon name="whatsapp" /><span>احجز عرض <span data-put="name">{first.name}</span></span></a>
+      <a class="button" href={first.href}><span>تفاصيل العروض<span class="unseen"> — <span data-put="name">{first.name}</span></span></span></a>
     </p>
   </article>
   <ul>
     {next.map(({ emoji, name, date, href }) => (
       <li>
-        <a href={href} aria-current={date === first.date ? 'true' : undefined}>
-          <span class="emoji" aria-hidden="true">{emoji}</span>
-          <strong>{name}</strong>
-          <span><b data-days-to={date} data-live="—"></b> يوم متبقٍ</span>
+        <a href={href} data-date={date} aria-current={date === first.date ? 'true' : undefined}>
+          <span class="emoji" aria-hidden="true" data-put="emoji">{emoji}</span>
+          <strong data-put="name">{name}</strong>
+          <span><b data-live="—"></b> يوم متبقٍ</span>
         </a>
       </li>
     ))}
@@ -49,6 +46,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
   article { max-width: 51.25rem; margin-inline: auto; border-top: 2px solid var(--ink); padding: 1.5rem 1rem; text-align: center; }
   h3 { display: inline; font-size: 1.2rem; font-weight: 700; }
   h3 + p { margin-top: .25rem; color: var(--soft); font-size: .92rem; }
+  h3 b { font-weight: inherit; }
   h3 span { font-size: 1.6em; vertical-align: -.12em; }
   .clock { display: flex; justify-content: center; gap: .75rem; margin-block: 1.5rem; }
   .clock p { flex: 1; min-width: 0; max-width: 6.5rem; border-top: 2px solid var(--orange); padding-top: .6rem; color: var(--soft); font-size: .8rem; }

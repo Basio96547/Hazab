@@ -1,12 +1,12 @@
 ---
-import { company, whatsapp, words } from '../lib/company';
+import { chat, company, words } from '../lib/company';
 import Icon from './Icon.astro';
 
 interface Props { lang?: 'en' | undefined }
 const text = words(Astro.props.lang);
 ---
 <aside aria-label={text.quick} data-contact>
-  <a href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" /><span class="unseen">{text.chat}</span></a>
+  <a {...chat(text.hello)}><Icon name="whatsapp" /><span class="unseen">{text.chat}</span></a>
   <a href={`tel:${company.phone}`}><Icon name="phone" /><span class="unseen">{text.callNow}</span></a>
 </aside>
 

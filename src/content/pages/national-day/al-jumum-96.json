@@ -33,6 +33,11 @@
     }
   ],
   "art": "national-day-al-jumum-96",
+  "refs": {
+    "primaryImageOfPage": "#poster",
+    "about": "#event"
+  },
+  "footer": "شركة هضاب للألعاب النارية — منفّذ الألعاب النارية في احتفال اليوم الوطني الـ96 بمحافظة الجموم.",
   "sections": [
     {
       "blocks": [

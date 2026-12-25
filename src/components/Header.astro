@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Mark from './Mark.astro';
-import { company, whatsapp, words } from '../lib/company';
+import { chat, company, words } from '../lib/company';
 import story from '../content/story.json';
 
 interface Props { lang?: 'en' | undefined }
@@ -17,7 +17,7 @@ let order = 0;
 <header>
   <div class="bar">
     <div class="logo">
-      <Mark label={text.story} />
+      <Mark label={text.story} alt={text.mark} />
       <p class="nudge" data-story-nudge hidden>
         <button type="button" data-story-open aria-haspopup="dialog">{text.nudge}</button>
         <button type="button" data-story-dismiss aria-label={text.dismiss}>×</button>
@@ -37,7 +37,7 @@ let order = 0;
       ))}
       <a class="other" href={text.other.href} lang={text.other.lang} hreflang={text.other.lang} style={`--i:${order++}`}>{text.other.text}</a>
       <div class="quick">
-        <a class="button solid" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{text.whatsapp}</a>
+        <a class="button solid" {...chat(text.hello)}><Icon name="whatsapp" />{text.whatsapp}</a>
         <a class="button" href={`tel:${company.phone}`}>{text.call}</a>
       </div>
     </nav>

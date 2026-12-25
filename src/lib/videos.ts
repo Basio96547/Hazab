@@ -14,6 +14,9 @@ export interface Video {
   date: string;
   month: string;
   seconds: number;
+  /** مقاس المقطع نفسه، وصورة غلافه قد تكون أصغر */
+  width: number;
+  height: number;
   image: Picture;
 }
 export const videos: Video[] = list;

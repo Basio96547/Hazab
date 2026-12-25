@@ -5,6 +5,7 @@ import Action from '../Action.astro';
 import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
 import Questions from '../Questions.astro';
+import Stats from '../Stats.astro';
 import Areas from '../parts/Areas.astro';
 import Booking from '../parts/Booking.astro';
 import Cards from '../parts/Cards.astro';
@@ -61,7 +62,8 @@ interface Props { items: Part[] }
       );
     case 'actions': return <p class="actions" data-booking>{part.items.map((action) => <Action {...action} />)}</p>;
     case 'questions': return <Questions items={part.items} />;
-    case 'clients': return <ClientStrip />;
+    case 'clients': return <ClientStrip cities={part.cities} />;
+    case 'stats': return <Stats items={part.items} />;
     case 'gallery': return <Prints items={part.items} />;
     case 'links': return <Links items={part.items} />;
     case 'booking': return <Booking {...part} />;

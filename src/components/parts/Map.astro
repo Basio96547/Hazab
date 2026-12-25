@@ -4,7 +4,7 @@ import { company } from '../../lib/company';
 interface Props { title: string }
 const { latitude, longitude } = company.location;
 ---
-<iframe title={Astro.props.title} src={`https://maps.google.com/maps?q=${latitude},${longitude}&z=14&hl=ar&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<iframe title={Astro.props.title} src={`https://maps.google.com/maps?q=${latitude},${longitude}&z=15&hl=ar&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 
 <style>
   iframe { display: block; width: 100%; aspect-ratio: 4 / 3; margin-block: 1.25rem; border: 7px solid #fff; border-radius: 2px; box-shadow: var(--print); }

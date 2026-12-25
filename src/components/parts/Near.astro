@@ -11,7 +11,7 @@ const { title, text, places } = Astro.props;
   <p role="status"></p>
   <label class="unseen" for="near">ابحث عن مدينة أو حي</label>
   <input id="near" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: النرجس، جدة، القصيم…" />
-  <p data-none hidden>ما لقينا منطقة بهذا الاسم — جرّب اسم المدينة، أو <a href="/contact/">كلّمنا مباشرة</a> ونرتّبها لك.</p>
+  <template><p>ما لقينا منطقة بهذا الاسم — جرّب اسم المدينة، أو <a href="/contact/">كلّمنا مباشرة</a> ونرتّبها لك.</p></template>
   <ul>
     {places.map(({ name, city, href, at }) => (
       <li data-words={`${name} ${city}`} data-at={JSON.stringify(at)}><a href={href}><strong>{name}</strong><span data-live=""></span></a></li>

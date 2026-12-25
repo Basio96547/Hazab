@@ -6,6 +6,7 @@ import { z } from 'astro/zod';
 const picture = z.strictObject({ src: z.string().startsWith('/assets/'), alt: z.string().min(5), width: z.number(), height: z.number() });
 /** `to`: رابط، أو `whatsapp` ومعه رسالته، أو `phone`. */
 const action = z.strictObject({ text: z.string(), to: z.union([z.literal('whatsapp'), z.literal('phone'), z.string().regex(/^(\/|#|https:\/\/|mailto:)/)]), message: z.string().optional() });
+const stats = z.array(z.strictObject({ value: z.string(), label: z.string() }));
 const card = z.strictObject({
   icon: z.string().optional(),
   title: z.string(),
@@ -17,9 +18,10 @@ const card = z.strictObject({
   more: z.string().optional(),
 });
 
+/** `question` في العنوان: سؤال يُعلن لجوجل، وجوابه ما تحته */
 const part = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('head'), title: z.string(), id: z.string().optional(), label: z.string().optional(), text: z.string().optional() }),
-  z.strictObject({ type: z.literal('title'), level: z.union([z.literal(2), z.literal(3)]), text: z.string(), id: z.string().optional(), hidden: z.literal(true).optional() }),
+  z.strictObject({ type: z.literal('title'), level: z.union([z.literal(2), z.literal(3)]), text: z.string(), id: z.string().optional(), hidden: z.literal(true).optional(), question: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('text'), text: z.string(), small: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('list'), items: z.array(z.string()), ordered: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('photo'), image: picture, caption: z.string().optional() }),
@@ -33,7 +35,8 @@ const part = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('badges'), items: z.array(z.strictObject({ icon: z.string(), text: z.string() })) }),
   z.strictObject({ type: z.literal('notice'), text: z.array(z.string()) }),
   z.strictObject({ type: z.literal('chips'), items: z.array(z.strictObject({ tag: z.string(), name: z.string(), place: z.string().optional() })) }),
-  z.strictObject({ type: z.literal('clients') }),
+  z.strictObject({ type: z.literal('clients'), cities: z.literal(true).optional() }),
+  z.strictObject({ type: z.literal('stats'), items: stats }),
   z.strictObject({ type: z.literal('videos'), items: z.array(z.string()), featured: z.string().optional() }),
   z.strictObject({ type: z.literal('table'), caption: z.string(), head: z.array(z.string()), rows: z.array(z.array(z.string())) }),
   z.strictObject({ type: z.literal('poster'), image: picture, caption: z.string(), facts: z.array(z.tuple([z.string(), z.string()])), text: z.array(z.string()) }),
@@ -67,13 +70,17 @@ const pages = defineCollection({
     lead: z.array(z.string()),
     where: z.string().optional(),
     actions: z.array(action).optional(),
-    stats: z.array(z.strictObject({ value: z.string(), label: z.string() })).optional(),
+    stats: stats.optional(),
     photo: picture.optional(),
     /** مشهد البارود في `scenes.json` */
     art: z.string(),
     /** مقطع الصفحة من `videos.json` */
     video: z.string().optional(),
     article: z.literal(true).optional(),
+    /** خاصية في البيانات المنظمة تشير إلى عنصر في الصفحة نفسها بمعرّفه */
+    refs: z.partialRecord(z.enum(['mainEntity', 'about', 'primaryImageOfPage']), z.string().startsWith('#')).optional(),
+    /** جملة الصفحة تحت الشعار في التذييل */
+    footer: z.string().optional(),
     sections: z.array(z.union([
       z.strictObject({ id: z.string().optional(), blocks: z.array(z.strictObject({ id: z.string().optional(), rule: z.literal(true).optional(), parts: z.array(part) })) }),
       z.strictObject({ countdown: z.string(), label: z.string(), title: z.string(), text: z.string() }),

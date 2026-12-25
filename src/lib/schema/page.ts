@@ -9,7 +9,7 @@ const brand = { ...companyId, '@type': 'Organization', name: company.name, url: 
 const thing = (name: string): object => ({ '@type': 'Thing', name });
 
 /** صور الشركة في الصفحة. ملصق الجهة الحكومية ليس من تصويرها. */
-function pictures(page: Page): Picture[] {
+export function pictures(page: Page): Picture[] {
   const inside = partsOf(page).flatMap((part): Picture[] => {
     switch (part.type) {
       case 'photo': return [part.image];
@@ -18,7 +18,7 @@ function pictures(page: Page): Picture[] {
       default: return [];
     }
   });
-  const all = [...(page.photo ? [page.photo] : []), ...inside];
+  const all = [...(page.photo ? [page.photo] : []), ...(page.video ? [video(page.video).image] : []), ...inside];
   return all.filter(({ src }, index) => all.findIndex((other) => other.src === src) === index);
 }
 
@@ -34,8 +34,8 @@ function clip(slug: string, path: string): object {
     thumbnailUrl: url(item.image.src),
     contentUrl: url(file(item)),
     encodingFormat: 'video/mp4',
-    width: item.image.width,
-    height: item.image.height,
+    width: item.width,
+    height: item.height,
     isFamilyFriendly: true,
     inLanguage: 'ar',
     publisher: companyId,
@@ -60,10 +60,10 @@ const post = (path: string, { title, shortTitle = title, summary, description, p
   publisher: brand,
 });
 
-/** عناوين المقال التي هي أسئلة، وجواب كل سؤال ما تحته حتى العنوان التالي. */
+/** أسئلة المقال عناوين معلَّمة فيه، وجواب كل سؤال ما تحته حتى العنوان التالي. */
 function headings(parts: Part[]): { question: string; answer: string }[] {
   return parts.flatMap((part, index) => {
-    if (part.type !== 'title' || !part.text.endsWith('؟')) return [];
+    if (part.type !== 'title' || !part.question) return [];
     const rest = parts.slice(index + 1);
     const end = rest.findIndex(({ type }) => type === 'title' || type === 'booking');
     const answer = rest.slice(0, end < 0 ? undefined : end).flatMap((under) => (under.type === 'text' ? [under.text] : under.type === 'list' ? under.items : []));
@@ -73,11 +73,11 @@ function headings(parts: Part[]): { question: string; answer: string }[] {
 
 /** البيانات المنظمة لصفحة داخلية: من نصوصها الظاهرة، ومعها ما في `facts` وحده. */
 export async function pageSchema(path: string, page: Page): Promise<object[]> {
-  const { title, shortTitle = title, description, summary, trail, name, updated, published, keywords, about, area, facts = [], kind = 'WebPage', lang = 'ar-SA' } = page;
+  const { title, shortTitle = title, description, summary, trail, name, updated, published, keywords, about, area, facts = [], refs = {}, kind = 'WebPage', lang } = page;
   const parts = partsOf(page);
   const asked = parts.flatMap((part) => (part.type === 'questions' ? part.items : []));
   const questions = asked.length || !page.article ? asked : headings(parts);
-  const steps = [{ name: lang === 'en' ? 'Home' : 'الرئيسية', href: '/' }, ...trail, { name, href: path }];
+  const steps = [{ name: lang ? 'Home' : 'الرئيسية', href: '/' }, ...trail, { name, href: path }];
   const images = pictures(page);
   const main = {
     '@type': kind,
@@ -85,34 +85,36 @@ export async function pageSchema(path: string, page: Page): Promise<object[]> {
     name: shortTitle,
     description: summary ?? description,
     url: url(path),
-    inLanguage: lang,
+    inLanguage: lang ?? 'ar-SA',
     ...(published && { datePublished: published }),
     dateModified: updated,
-    isPartOf: { '@type': 'WebSite', name: company.site.name, url: url('/') },
+    isPartOf: { '@type': 'WebSite', ...(lang ? { name: company.english.name, alternateName: company.name } : { name: company.site.name }), url: url('/') },
     publisher: companyId,
     ...(keywords && { keywords }),
     ...(about && { about: about.map(thing) }),
     ...((kind === 'AboutPage' || kind === 'ContactPage') && { mainEntity: companyId }),
-    ...(page.photo && { primaryImageOfPage: photo(page.photo) }),
+    ...(kind === 'ContactPage' && { about: companyId }),
+    ...(page.photo && { primaryImageOfPage: photo(page.photo, { lang }) }),
     ...(page.video && { mainEntity: { '@id': url(`${path}#video-${page.video}`) } }),
+    ...Object.fromEntries(Object.entries(refs).map(([property, id]) => [property, { '@id': url(path + id) }])),
     ...(area && { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead'] } }),
   };
   return [
     { '@type': 'BreadcrumbList', itemListElement: steps.map(({ name: step, href }, index) => ({ '@type': 'ListItem', position: index + 1, name: step, item: url(href) })) },
     { '@graph': [area || kind === 'AboutPage' ? {
-      ...organization([]),
+      ...organization([], lang),
       ...(area && { areaServed: area }),
-      contactPoint: { '@type': 'ContactPoint', telephone: company.phone, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['ar', 'en'] },
+      contactPoint: { '@type': 'ContactPoint', telephone: company.phone, email: company.email, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['ar', 'en'] },
     } : brand] },
     page.article ? post(path, page) : main,
     ...facts.map((fact) => (fact['@type'] === 'Service' && !fact['provider'] ? { ...fact, provider: companyId } : fact)),
     ...(page.video ? [clip(page.video, path)] : []),
     ...(path === '/blog/'
-      ? [{ '@type': 'Blog', '@id': url('/blog/#blog'), name: shortTitle, description, url: url(path), inLanguage: lang, publisher: companyId, blogPost: (await posts()).map((item) => post(item.path, item.page)) }]
+      ? [{ '@type': 'Blog', '@id': url('/blog/#blog'), name: shortTitle, description, url: url(path), inLanguage: 'ar-SA', publisher: companyId, blogPost: (await posts()).map((item) => post(item.path, item.page)) }]
       : []),
     ...(questions.length
       ? [{ '@type': 'FAQPage', mainEntity: questions.map(({ question, answer }) => ({ '@type': 'Question', name: plain(question), acceptedAnswer: { '@type': 'Answer', text: plain(answer) } })) }]
       : []),
-    ...(images.length ? [{ '@graph': images.map((image) => photo(image)) }] : []),
+    ...(images.length ? [{ '@graph': images.map((image) => photo(image, { lang })) }] : []),
   ];
 }

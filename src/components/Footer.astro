@@ -1,21 +1,23 @@
 ---
-import { company, whatsapp, words } from '../lib/company';
+import { chat, company, words } from '../lib/company';
 import Mark from './Mark.astro';
 
-interface Props { lang?: 'en' | undefined }
-const { story, whatsapp: chat, other, footer } = words(Astro.props.lang);
+/** `about` جملة الصفحة تحت الشعار */
+interface Props { lang?: 'en' | undefined; about?: string | undefined }
+const { lang, about } = Astro.props;
+const { story, mark, whatsapp, hello, other, footer } = words(lang);
 const year = new Date().getFullYear();
 ---
 <footer>
   <div class="wide">
     <div class="columns">
       <div class="about">
-        <Mark label={story} lazy />
-        <p>{footer.about}</p>
+        <Mark label={story} alt={mark} lazy />
+        <p>{about ?? footer.about}</p>
         <nav class="social" aria-label={footer.channels}>
           <a href="/">{footer.site}</a>
           {company.social.map((href, index) => <a href={href} target="_blank" rel="noopener noreferrer">{footer.social[index]}</a>)}
-          <a href={whatsapp()} rel="noopener nofollow">{chat}</a>
+          <a {...chat(hello)}>{whatsapp}</a>
         </nav>
       </div>
       <nav class="links" aria-label={footer.linksTitle}>
@@ -29,8 +31,8 @@ const year = new Date().getFullYear();
       </nav>
       <div>
         <p class="title">{footer.contact}</p>
-        <a href={whatsapp()} rel="noopener nofollow">{chat}</a>
-        <a href={`tel:${company.phone}`}><bdi dir="ltr">{company.phoneLocal}</bdi></a>
+        <a {...chat(hello)}>{whatsapp}</a>
+        <a href={`tel:${company.phone}`}><bdi dir="ltr">{lang ? company.phoneText : company.phoneLocal}</bdi></a>
         <a href={`mailto:${company.email}`}><bdi dir="ltr">{company.email}</bdi></a>
         <p class="place"><strong>{footer.office}</strong> {footer.address}</p>
         <a href={company.location.map} target="_blank" rel="noopener noreferrer">{footer.map}</a>

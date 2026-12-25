@@ -1,6 +1,6 @@
 ---
 import Icon from '../Icon.astro';
-import { company, whatsapp } from '../../lib/company';
+import { chat, company } from '../../lib/company';
 import finale from '../../content/home/finale.json';
 ---
 <section id="contact" aria-labelledby="contact-title" data-finale>
@@ -11,7 +11,7 @@ import finale from '../../content/home/finale.json';
       <h2 id="contact-title">{finale.title}</h2>
       <p>{finale.text}</p>
       <p class="actions" data-booking>
-        <a class="button" href={whatsapp()} rel="noopener nofollow"><Icon name="whatsapp" />{finale.action}</a>
+        <a class="button" {...chat()}><Icon name="whatsapp" />{finale.action}</a>
         <a class="button" href={`tel:${company.phone}`} dir="ltr">{company.phoneText}</a>
       </p>
       <p class="now">{finale.note}</p>

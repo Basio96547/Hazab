@@ -1,6 +1,6 @@
 ---
 import Fold from '../Fold.astro';
-import { whatsapp } from '../../lib/company';
+import { chat } from '../../lib/company';
 import districts from '../../content/home/districts.json';
 
 const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
@@ -15,7 +15,7 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
   <nav aria-label="القفز إلى جهة في الرياض">
     {districts.areas.map(({ id, title }) => <a href={`#${id}`}>{title.split(' — ')[0]}</a>)}
   </nav>
-  <p data-none hidden set:html={districts.empty} />
+  <template><p set:html={districts.empty} /></template>
   {districts.areas.map(({ id, title, items }) => (
     <section data-group>
       <h3 id={id}>{title}</h3>
@@ -28,7 +28,7 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
               {place.km} كم بخط مستقيم من المقر — <a href={map(place.lat, place.lon)} target="_blank" rel="noopener nofollow"><bdi>{place.lat}, {place.lon}</bdi></a>
             </p>
             {place.href && <a class="button" href={place.href}>التفاصيل الكاملة<span class="unseen">: {place.name}</span></a>}
-            <a class="button" href={whatsapp(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)} rel="noopener nofollow">اطلب عرضاً في {place.name}</a>
+            <a class="button" {...chat(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)}>اطلب عرضاً في {place.name}</a>
           </article>
         ))}
       </div>

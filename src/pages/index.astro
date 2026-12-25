@@ -31,7 +31,7 @@ const alternates = [
   { lang: 'x-default', path: '/' },
 ];
 ---
-<Base title={page.title} description={page.description} alternates={alternates} schema={homeSchema()}>
+<Base title={page.title} description={page.description} alternates={alternates} updated={page.updated} schema={homeSchema()}>
   <Fragment slot="head">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hazab-wordmark.woff2" crossorigin />
   </Fragment>

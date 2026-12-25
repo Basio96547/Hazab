@@ -3,6 +3,7 @@ import scenes from '../../content/scenes.json';
 import { srcset } from '../../lib/pictures';
 import type { Page } from '../../lib/pages';
 import Action from '../Action.astro';
+import Stats from '../Stats.astro';
 import Player from './Player.astro';
 
 /** رأس الصفحة الداخلية: مسارها وعنوانها، ورسمة بارود تتفجر ما دامت ظاهرة، وصورة في ثقب محترق إن وُجدت. */
@@ -31,10 +32,10 @@ if (!scene) throw new Error(`لا مشهد باسم ${art} في scenes.json`);
     {label && <p class="label">{label}</p>}
     <h1 set:html={heading} />
     {lead.map((text) => <p class="lead" set:html={text} />)}
-    {where && <p class="where" set:html={where} />}
     {video && <Player slug={video} />}
     {actions && <p class="actions" data-booking>{actions.map((action) => <Action {...action} />)}</p>}
-    {stats && <ul>{stats.map(({ value, label: text }) => <li><strong set:html={value} /><span set:html={text} /></li>)}</ul>}
+    {where && <p class="where" set:html={where} />}
+    {stats && <Stats items={stats} />}
   </div>
 </section>
 
@@ -64,10 +65,6 @@ if (!scene) throw new Error(`لا مشهد باسم ${art} في scenes.json`);
   .where { color: var(--soft); font-size: 1rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
   .actions :global(a) { flex: 1 1 100%; }
-  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin-top: 2.2rem; }
-  li { border-top: 2px solid var(--ink); padding-top: .7rem; }
-  li strong { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.4; }
-  li span { color: var(--soft); font-size: .8rem; }
 
   @media (min-width: 51.3rem) {
     .top { display: grid; align-items: center; min-height: min(41rem, 84svh); padding-block: calc(var(--header) + 3.6rem) 3rem; }
@@ -77,6 +74,5 @@ if (!scene) throw new Error(`لا مشهد باسم ${art} في scenes.json`);
     .hole { inset: auto auto .5rem; inset-inline-end: max(50% - 620px - 2.5rem, -2rem); width: min(33vw, 29rem); }
     h1 { font-size: clamp(1.9rem, 3.5vw, 3.35rem); line-height: 1.38; }
     .actions :global(a) { flex: none; }
-    ul { display: flex; flex-wrap: wrap; gap: 1rem 1.7rem; }
   }
 </style>

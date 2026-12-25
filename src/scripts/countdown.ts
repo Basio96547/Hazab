@@ -1,44 +1,68 @@
 /** عدّاد أقرب مناسبة، والأيام المتبقية لما بعدها. يتوقف حين يخرج من الشاشة. */
+import { booking, day, daysTo, upcoming, type Occasion } from '../lib/season';
+
 const card = document.querySelector<HTMLElement>('[data-countdown]');
-const others = document.querySelectorAll<HTMLElement>('[data-days-to]');
-const DAY = 86_400;
+const items = card?.parentElement?.querySelectorAll<HTMLAnchorElement>('[data-date]:not([data-countdown])') ?? [];
+const { first, next } = upcoming(card?.dataset['countdown']);
 
-const secondsTo = (date: string): number => Math.max(0, Math.floor((Date.parse(date) - Date.now()) / 1000));
+function put(within: ParentNode, texts: Record<string, string>): void {
+  for (const [name, text] of Object.entries(texts)) for (const place of within.querySelectorAll(`[data-put="${name}"]`)) place.textContent = text;
+}
+const live = (place: Element | null, value: string): void => void place?.setAttribute('data-live', value);
 
-function show(name: string, value: number): void {
-  const place = card?.querySelector<HTMLElement>(`[data-unit="${name}"]`);
-  if (place) place.dataset['live'] = String(value).padStart(name === 'days' ? 1 : 2, '0');
+/** مرّت مناسبة بعد آخر بناء للموقع: تحل محلها التي بعدها. */
+function replace(box: HTMLElement, { emoji, name, date, note, href, approximate, leadNote: lead }: Occasion): void {
+  put(box, { emoji, name, note, lead, date: day(date) });
+  box.querySelector('[data-put="approximate"]')?.toggleAttribute('hidden', !approximate);
+  const [chat, details] = box.querySelectorAll('a');
+  if (chat) chat.href = chat.href.replace(/text=.*/, `text=${encodeURIComponent(booking(name))}`);
+  if (details) details.href = href;
 }
 
-function tick(date: string): void {
-  const left = secondsTo(date);
-  show('days', Math.floor(left / DAY));
-  show('hours', Math.floor(left / 3600) % 24);
-  show('minutes', Math.floor(left / 60) % 60);
-  show('seconds', left % 60);
+function tick(box: HTMLElement, { date, name }: Occasion): void {
+  const left = Math.max(0, Date.parse(date) - Date.now());
+  const two = (value: number): string => String(Math.floor(value)).padStart(2, '0');
+  const units = { days: String(daysTo(date)), hours: two((left / 3_600_000) % 24), minutes: two((left / 60_000) % 60), seconds: two((left / 1000) % 60) };
+  for (const [unit, value] of Object.entries(units)) live(box.querySelector(`[data-unit="${unit}"]`), value);
+  if (left > 0) return;
+  // اليوم نفسه: تهنئة مكان الوصف، ولا تنبيه حجز
+  put(box, { note: `اليوم مناسبة ${name} — كل عام وأنتم بخير 🎆` });
+  box.querySelector('.lead')?.setAttribute('hidden', '');
 }
 
-for (const place of others) {
-  const { daysTo = '' } = place.dataset;
-  // مناسبة فاتت بعد آخر بناء للموقع
-  place.closest('li')?.toggleAttribute('hidden', secondsTo(daysTo) === 0);
-  place.dataset['live'] = String(Math.floor(secondsTo(daysTo) / DAY));
-}
+if (card && !first) card.closest('section')?.remove();
+if (card && first) {
+  if (first.date !== card.dataset['date']) replace(card, first);
+  items.forEach((item, index) => {
+    const event = next[index];
+    item.closest('li')?.toggleAttribute('hidden', !event);
+    if (!event) return;
+    if (event.date !== item.dataset['date']) {
+      item.href = event.href;
+      put(item, { emoji: event.emoji, name: event.name });
+    }
+    if (event === first) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+    live(item.querySelector('[data-live]'), String(daysTo(event.date)));
+  });
 
-const date = card?.dataset['countdown'];
-if (card && date) {
-  card.hidden = secondsTo(date) === 0;
-  const soon = secondsTo(date) < 7 * DAY;
-  card.querySelector('[data-soon]')?.toggleAttribute('hidden', !soon);
-  card.querySelector('[data-early]')?.toggleAttribute('hidden', soon);
+  const days = daysTo(first.date);
+  card.querySelector('.lead')?.toggleAttribute('hidden', days >= first.leadDays);
+  card.querySelector('[data-soon]')?.toggleAttribute('hidden', days >= 7);
+  card.querySelector('[data-put="lead"]')?.toggleAttribute('hidden', days < 7);
 
   let timer = 0;
-  new IntersectionObserver(([entry]) => {
+  let seen = false;
+  const run = (): void => {
     clearInterval(timer);
-    if (!entry?.isIntersecting) return;
-    tick(date);
-    timer = window.setInterval(() => tick(date), 1000);
+    if (!seen || document.hidden) return;
+    tick(card, first);
+    timer = window.setInterval(() => tick(card, first), 1000);
+  };
+  tick(card, first);
+  document.addEventListener('visibilitychange', run);
+  new IntersectionObserver((entries) => {
+    seen = entries.at(-1)?.isIntersecting ?? false;
+    run();
   }).observe(card);
 }
-
-export {};
