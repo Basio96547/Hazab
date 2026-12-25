@@ -19,7 +19,7 @@ const { items, columns } = Astro.props;
       </div>
     ))}
   </div>
-) : <div class="cards"><CardGrid items={items.map(({ tag, ...item }) => ({ ...item, tags: tag ? [tag] : undefined }))} /></div>}
+) : <div class="cards"><CardGrid items={items} /></div>}
 
 <style>
   .cards { margin-block: 1.25rem; }

@@ -87,7 +87,7 @@ let order = 0;
 
   .more::after { content: ''; width: .38rem; height: .38rem; margin-top: -.2rem; border: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 
-  @media (max-width: 69.99rem) {
+  @media (max-width: 71.99rem) {
     .bar { flex-direction: row-reverse; }
     /* الشعار في آخر الشريط، فالتنبيه يمتد منه إلى داخل الشاشة */
     .nudge { inset-inline: auto 0; }
@@ -136,7 +136,7 @@ let order = 0;
   @media (max-width: 79.99rem) { .full { display: none; } }
   @media (min-width: 80rem) { .short { display: none; } }
 
-  @media (min-width: 70rem) {
+  @media (min-width: 72rem) {
     .toggle, .quick, nav a.other { display: none; }
     .logo { margin-inline-end: .15rem; }
     nav { position: static; display: flex; align-items: center; justify-content: center; flex: 1; gap: .1rem; width: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
@@ -146,7 +146,7 @@ let order = 0;
     [data-more]:popover-open { display: block; }
   }
   /* رابط الرئيسية يأخذ مكانه في الصفحات الداخلية، ويبقى في قائمة الجوال */
-  @media (min-width: 70rem) and (max-width: 89.99rem) { nav .spare { display: none; } }
+  @media (min-width: 72rem) and (max-width: 89.99rem) { nav .spare { display: none; } }
 </style>
 
 <script>

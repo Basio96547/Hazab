@@ -16,7 +16,7 @@ menu?.addEventListener('toggle', (event) => {
 menu?.addEventListener('click', ({ target }) => {
   if (target instanceof Element && target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
 });
-matchMedia('(min-width: 70rem)').addEventListener('change', () => menu?.matches(':popover-open') && menu.hidePopover());
+matchMedia('(min-width: 72rem)').addEventListener('change', () => menu?.matches(':popover-open') && menu.hidePopover());
 
 for (const list of document.querySelectorAll<HTMLElement>('[data-more]')) {
   list.addEventListener('toggle', (event) => {

@@ -3,22 +3,31 @@ import type { PartOf } from '../../lib/pages';
 import { video } from '../../lib/videos';
 import VideoCard from '../VideoCard.astro';
 
-/** لقطات المقاطع: القائمة متجاورة، والأفقية بعرض أكبر تحتها. */
+/** لقطات المقاطع: القائمة متجاورة، والأفقية في صف وحدها تحتها. */
 type Props = Pick<PartOf<'videos'>, 'items' | 'featured'>;
 const { items, featured } = Astro.props;
-const flat = (slug: string) => { const { image } = video(slug); return image.width > image.height; };
+const isFlat = (slug: string) => { const { image } = video(slug); return image.width > image.height; };
+const tall = items.filter((slug) => !isFlat(slug));
+const flat = items.filter(isFlat);
 ---
-<div class="videos">
-  {items.map((slug) => (
-    <div class:list={{ featured: slug === featured || items.length === 1, flat: flat(slug) }}>
-      <VideoCard slug={slug} sizes={flat(slug) ? '(min-width: 48rem) 37rem, 92vw' : '(min-width: 64rem) 18rem, 46vw'} />
-    </div>
-  ))}
-</div>
+{tall.length > 0 && (
+  <div class="videos">
+    {tall.map((slug) => (
+      <div class:list={{ featured: slug === featured || items.length === 1 }}>
+        <VideoCard slug={slug} sizes={`(min-width: 64rem) ${tall.length < 4 ? 25 : 18}rem, 46vw`} />
+      </div>
+    ))}
+  </div>
+)}
+{flat.length > 0 && (
+  <div class="videos flat">
+    {flat.map((slug) => <VideoCard slug={slug} sizes={flat.length > 1 ? '(min-width: 48rem) 38rem, 92vw' : '(min-width: 80rem) 77rem, 92vw'} />)}
+  </div>
+)}
 
 <style>
-  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(45%, 14rem), 1fr)); align-items: start; gap: 1.25rem 1rem; margin-top: 1.5rem; }
-  .flat, .featured { grid-column: 1 / -1; }
-  .featured { justify-self: center; width: min(100%, 440px, (100svh - 9rem) * 9 / 16); margin-bottom: .75rem; }
-  @media (min-width: 48rem) { .flat { grid-column: span 2; } }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(47%, 13.75rem), 1fr)); align-items: start; gap: 1.25rem; margin-top: 1.5rem; }
+  .flat { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); }
+  .videos + .flat { margin-top: 1.25rem; }
+  .featured { grid-column: 1 / -1; justify-self: center; width: min(100%, 440px, (100svh - 9rem) * 9 / 16); margin-bottom: .75rem; }
 </style>

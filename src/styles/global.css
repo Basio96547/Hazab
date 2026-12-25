@@ -102,7 +102,7 @@ p a, .list a, address a {
 .button.solid, .button:hover { background: var(--ink); color: #fff; }
 .button.solid:hover { background: #2b2d57; }
 .button:active { scale: .98; }
-.button svg { width: 1.1em; height: 1.1em; }
+.button svg { width: 1.2em; height: 1.2em; }
 
 .unseen {
   position: absolute;
@@ -160,9 +160,10 @@ body { top: 0 !important; }
 :lang(en) > body .ghost::after { content: 'Draw with powder'; }
 .touched .ghost::after { content: none; }
 
-/* التباين العالي يحذف ما رُسم بالتدرّجات: علامات الفتح والإغلاق ترسم نفسها بلون نصه */
+/* التباين العالي يحذف ما رُسم بالتدرّجات: علامات الفتح والإغلاق ترسم نفسها بلون نصه على خلفيته */
 @media (forced-colors: active) {
   summary::after, header .toggle i, figure button::after, dialog .close::before { --ink: CanvasText; --ember: CanvasText; color: CanvasText; forced-color-adjust: none; }
+  summary::after, header .toggle, figure button::after, dialog .close::before { background-color: Canvas !important; }
 }
 
 @media print {

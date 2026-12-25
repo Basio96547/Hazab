@@ -50,8 +50,8 @@ const copy = list
     .marquee:not(.always) .track { animation: none; }
     .marquee:not(.always) ul + ul { display: none; }
   }
-  /* على الورق وبلا سكربت: القائمة كلها ظاهرة في مكانها، بلا زر لا يعمل */
-  @media print, (scripting: none) {
+  /* على الورق القائمة كلها ظاهرة في مكانها */
+  @media print {
     .view { mask: none; }
     .track { width: auto; animation: none; }
     ul { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: .6rem; }
