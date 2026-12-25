@@ -1,4 +1,4 @@
-/** يفحص الصفحات المبنية: عنوان واحد، ووصف، وcanonical، وصور موجودة لها وصف، وبيانات منظمة سليمة. */
+/** يفحص الصفحات المبنية: العنوان والوصف وcanonical، وكل صورة ورابط وقسم يُشار إليه، والبيانات المنظمة. أي مشكلة توقف النشر. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { imageMetadata } from 'astro/assets/utils';
@@ -6,7 +6,10 @@ import { imageMetadata } from 'astro/assets/utils';
 const root = 'dist';
 const pages = readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'));
 const problems = [];
-const waiting = new Set();
+const site = 'https://saudi-fireworks.com';
+/** معرّفات كل صفحة، وما يشير إليها من غيرها */
+const places = new Map();
+const pointers = [];
 
 /** المقاس المكتوب يختار منه المتصفح النسخة التي ينزّلها، فلا بد أن يطابق الملف. الشعارات مقاسها مقاس عرضها. */
 const sizes = new Map();
@@ -20,24 +23,32 @@ for (const file of pages) {
   const bad = (text) => problems.push(`${file}: ${text}`);
   const count = (pattern) => (html.match(pattern) ?? []).length;
 
+  if (!/<title>[^<]{10,}<\/title>/.test(html)) bad('بلا عنوان');
   if (count(/<h1[\s>]/g) !== 1) bad(`عدد h1 = ${count(/<h1[\s>]/g)}`);
   if (count(/<meta name="description" content="[^"]+/g) !== 1) bad('بلا وصف');
   const alone = file === '404.html';
-  if (count(/<link rel="canonical"/g) !== (alone ? 0 : 1)) bad('canonical');
+  const own = `${site}/${file.replaceAll('\\', '/').replace(/index\.html$/, '')}`;
+  if (count(/<link rel="canonical"/g) !== (alone ? 0 : 1) || (!alone && !html.includes(`<link rel="canonical" href="${own}"`))) bad('canonical');
   if (alone !== html.includes('content="noindex')) bad('حالة الفهرسة');
   if (/undefined|\[object Object\]|NaN/.test(html)) bad('قيمة ناقصة ظهرت في الصفحة');
 
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+  places.set(own, ids);
   const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
   if (repeated.length) bad(`معرّف مكرر: ${[...new Set(repeated)].join('، ')}`);
 
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
 
-  for (const [, target] of html.matchAll(/\shref="#([^"]+)"/g)) if (!ids.includes(target)) bad(`رابط إلى قسم غير موجود: #${target}`);
+  for (const [, href] of html.matchAll(/<a[^>]*\shref="([^"]*)"/g)) {
+    if (!href) bad('رابط فارغ');
+    else if (/^[/#]|^https:\/\/saudi-fireworks\.com/.test(href)) pointers.push({ file, href, to: new URL(href.replaceAll('&amp;', '&'), own) });
+  }
+  for (const [tag] of html.matchAll(/<img\s[^>]*>/g)) if (!/\salt[=\s>]/.test(tag) || !/\ssrc="[^"]/.test(tag)) bad(`صورة بلا وصف أو بلا ملف: ${tag.slice(0, 90)}`);
 
   const sources = [
     ...[...html.matchAll(/\s(?:src|poster|data-photo|data-wide|data-tall)="(\/[^"]+)"/g)].map((match) => match[1]),
     ...[...html.matchAll(/\ssrcset="([^"]+)"/g)].flatMap((match) => match[1].split(',').map((part) => part.trim().split(' ')[0])),
+    ...[...html.matchAll(/"https:\/\/saudi-fireworks\.com(\/assets\/[^"]+)"/g)].map((match) => match[1]),
     ...[...html.matchAll(/<link[^>]+href="(\/[^"]+\.\w+)"/g)].map((match) => match[1]),
   ];
   for (const [tag, source] of html.matchAll(/<img\s[^>]*?src="(\/[^"]+)"[^>]*>/g)) {
@@ -47,14 +58,19 @@ for (const file of pages) {
     if (real.width !== width || real.height !== height) bad(`مقاس ${source} في الصفحة ${width}×${height}، والملف ${real.width}×${real.height}`);
   }
 
+  // المتصفح يأخذ أول قيمة ويترك الثانية بلا تنبيه
+  for (const [tag, name] of html.matchAll(/<\w+(?:\s[\w:-]+(?:="[^"]*")?)*?\s([\w:-]+)="[^"]*"(?:\s[\w:-]+(?:="[^"]*")?)*?\s\1="[^"]*"/g)) bad(`سمة مكررة ${name}: ${tag.slice(0, 80)}`);
+
   // المقاطع كبيرة على المستودع، ولها مخزنها على الموقع
   for (const source of new Set(sources)) if (!source.startsWith('/assets/video/') && !existsSync(join(root, source))) bad(`ملف مفقود: ${source}`);
 
   for (const [, code] of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) if (code.includes('/assets/')) bad('مسار ملف داخل سكربت، ضعه في سمة على العنصر');
+}
 
-  for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
-    if (!existsSync(join(root, href, 'index.html')) && !existsSync(join(root, href.slice(1) || 'index.html'))) waiting.add(href);
-  }
+for (const { file, href, to } of pointers) {
+  const ids = places.get(to.origin + to.pathname);
+  if (!ids && !existsSync(join(root, to.pathname))) problems.push(`${file}: رابط إلى صفحة غير موجودة: ${href}`);
+  else if (ids && to.hash && !ids.includes(decodeURIComponent(to.hash.slice(1)))) problems.push(`${file}: رابط إلى قسم غير موجود: ${href}`);
 }
 
 for (const file of readdirSync(join(root, '_astro')).filter((name) => name.endsWith('.css'))) {
@@ -63,5 +79,5 @@ for (const file of readdirSync(join(root, '_astro')).filter((name) => name.endsW
 }
 
 problems.forEach((problem) => console.log(problem));
-console.log(`${pages.length} صفحة، ${problems.length} مشكلة، و${waiting.size} رابطاً ينتظر صفحته`);
+console.log(`${pages.length} صفحة، ${pointers.length} رابطاً، ${problems.length} مشكلة`);
 process.exitCode = problems.length ? 1 : 0;

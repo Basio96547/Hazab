@@ -16,7 +16,7 @@ export function lightHeader(holder: HTMLElement): void {
   const scene = JSON.parse(holder.dataset['art'] ?? 'null') as Scene | null;
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
-  if (!scene || !gl) return;
+  if (!scene || !gl) throw new Error('بلا مشهد أو بلا WebGL2');
   canvas.ariaHidden = 'true';
   holder.append(canvas);
 
@@ -54,7 +54,7 @@ export function lightHeader(holder: HTMLElement): void {
     if (document.hidden || !seen || !living || pace.rolling) return void (last = now);
     try {
       if (!living.ready) return living.bake(false);
-      if (!pace.due(now, false, false)) return;
+      if (touch && !pace.due(now, false, false)) return;
       living.update(Math.min(0.06, (now - last) / 1000), true);
       last = now;
       blotter.print((ember) => living?.draw(box, [canvas.width, canvas.height], ember), true);

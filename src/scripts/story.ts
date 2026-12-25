@@ -18,7 +18,12 @@ if (box) {
       // تصفح خاص بلا تخزين: يعود التنبيه في الزيارة القادمة فقط
     }
   };
-  const hold = (on: boolean): void => void box.toggleAttribute('data-hold', on);
+  /** أسباب الوقوف الآن: صورة لم تصل، أو إصبع عليها، أو تبويب مخفي */
+  const holds = new Set<string>();
+  const hold = (reason: string, on: boolean): void => {
+    holds[on ? 'add' : 'delete'](reason);
+    box.toggleAttribute('data-hold', holds.size > 0);
+  };
 
   const show = (index: number): void => {
     current = index;
@@ -29,8 +34,8 @@ if (box) {
     });
     const image = slides[index]?.querySelector<HTMLImageElement>('img:last-child');
     // الشريط ينتظر وصول الصورة، والتي بعدها تُطلب من الآن
-    hold(image?.complete === false);
-    image?.addEventListener('load', () => hold(false), { once: true });
+    hold('photo', image?.complete === false);
+    for (const end of ['load', 'error']) image?.addEventListener(end, () => current === index && hold('photo', false), { once: true });
     for (const next of slides[index + 1]?.querySelectorAll('img') ?? []) next.loading = 'eager';
   };
   const move = (by: number, close: boolean): void => {
@@ -62,19 +67,19 @@ if (box) {
     const next = getComputedStyle(box).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
     if (pressed.startsWith('Arrow')) move(pressed === next ? 1 : pressed === 'ArrowLeft' || pressed === 'ArrowRight' ? -1 : 0, false);
   });
-  document.addEventListener('visibilitychange', () => hold(document.hidden));
+  document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
 
   let from: { x: number; y: number; at: number } | undefined;
   frame?.addEventListener('pointerdown', ({ target, clientX: x, clientY: y, timeStamp: at }) => {
     if (target instanceof Element && target.closest('button')) return;
     from = { x, y, at };
-    hold(true);
+    hold('finger', true);
   });
   const release = (event: PointerEvent): void => {
     if (!from) return;
     const { x, y, at } = from;
     from = undefined;
-    hold(false);
+    hold('finger', false);
     if (event.clientY - y > 80) box.close();
     else if (event.type === 'pointerup' && event.timeStamp - at < 260 && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
       const { left, width } = frame?.getBoundingClientRect() ?? { left: 0, width: 1 };

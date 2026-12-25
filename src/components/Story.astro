@@ -6,21 +6,22 @@ import story from '../content/story.json';
 interface Props { lang?: 'en' | undefined }
 const { lang } = Astro.props;
 const { slides: text } = words(lang);
+const slides = story.slides.map(({ image, en }) => ({ ...image, alt: lang ? en : image.alt }));
 ---
 <dialog id="story" data-story={`story-seen:${story.id}`} aria-label={text.title}>
-  <div class="bars" aria-hidden="true">{story.slides.map(() => <i></i>)}</div>
+  <div class="bars" aria-hidden="true">{slides.map(() => <i></i>)}</div>
   <div class="frame" data-story-frame>
-    {story.slides.map(({ image, en }) => (
+    {slides.map((image) => (
       <figure>
         <img class="haze" src={image.src} alt="" loading="lazy" decoding="async" />
-        <img {...image} alt={lang ? en : image.alt} loading="lazy" decoding="async" draggable="false" />
+        <img {...image} loading="lazy" decoding="async" draggable="false" />
       </figure>
     ))}
     <button type="button" data-story-step="-1" aria-label={text.back}></button>
     <button type="button" data-story-step="1" aria-label={text.next}></button>
   </div>
   {Astro.url.pathname !== story.link && <p><a class="button" href={story.link}>{text.link}</a></p>}
-  <button type="button" class="close" data-story-close aria-label={text.close}></button>
+  <button type="button" class="close" autofocus data-story-close aria-label={text.close}></button>
 </dialog>
 
 <style>
@@ -47,21 +48,24 @@ const { slides: text } = words(lang);
   figure:global([data-now]) { display: block; }
   img { position: relative; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
   .haze { position: absolute; inset: 0; object-fit: cover; scale: 1.3; filter: blur(26px) saturate(1.25) brightness(.55); }
-  .bars { position: absolute; inset: .6rem .75rem auto 3.4rem; z-index: 2; display: flex; gap: 4px; }
+  .bars { position: absolute; inset-block-start: .6rem; inset-inline: .75rem 3.4rem; z-index: 2; display: flex; gap: 4px; }
   .bars i { flex: 1; height: 3px; border-radius: 3px; background: #ffffff4d; overflow: hidden; }
   .bars i::before { content: ''; display: block; width: 0; height: 100%; background: #fff; }
   .bars i:global([data-done])::before { width: 100%; }
   .bars i:global([data-now])::before { width: 100%; animation: story-fill 8s linear; }
   dialog:global([data-hold]) .bars i::before { animation-play-state: paused; }
+  /* من وصل إلى زر أو رابط بلوحة المفاتيح لا تسبقه الشرائح */
+  dialog:has(.frame :focus-visible, p :focus-visible) .bars i::before { animation-play-state: paused; }
   @media (hover: hover) { dialog:hover .bars i::before { animation-play-state: paused; } }
   @media (prefers-reduced-motion: reduce) { .bars i:global([data-now])::before { animation: none; } dialog { transition: none; } }
   @keyframes story-fill { from { width: 0; } }
   .frame button, .close { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #08090e73; }
-  .frame button { inset: 50% .5rem auto auto; translate: 0 -50%; }
-  .frame button + button { inset: 50% auto auto .5rem; }
+  .frame button { inset-block-start: 50%; inset-inline-start: .5rem; translate: 0 -50%; }
+  .frame button + button { inset-inline: auto .5rem; }
   .frame button::before { content: ''; width: .6rem; height: .6rem; border: solid; border-width: 2.5px 2.5px 0 0; rotate: 45deg; }
-  .frame button + button::before { rotate: 225deg; }
-  .close { inset: .7rem auto auto .5rem; z-index: 2; }
+  .frame button + button::before, :global([dir='ltr']) .frame button::before { rotate: 225deg; }
+  :global([dir='ltr']) .frame button + button::before { rotate: 45deg; }
+  .close { inset-block-start: .7rem; inset-inline-end: .5rem; z-index: 2; }
   .close::before { content: ''; width: 1.1rem; height: 1.1rem; rotate: 45deg; background: linear-gradient(#fff 0 0) center / 2.5px 100% no-repeat, linear-gradient(#fff 0 0) center / 100% 2.5px no-repeat; }
   p { padding: .75rem; text-align: center; }
   p a { border-color: #fff; background: #fff; }

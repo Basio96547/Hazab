@@ -21,6 +21,8 @@ export interface Bake {
   texture: WebGLTexture;
   /** يخبز شريحة، ويعيد true حين تكتمل الرسمة. */
   step(): boolean;
+  /** تُركت قبل أن تكتمل. */
+  cancel(): void;
 }
 export interface Job {
   /** جزء لا يختفي: يمر عليه الجمر ولا يُمحى */
@@ -80,6 +82,10 @@ export class Kiln {
         gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         return true;
+      },
+      cancel: () => {
+        gl.deleteFramebuffer(frame);
+        gl.deleteTexture(texture);
       },
     };
   }

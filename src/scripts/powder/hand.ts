@@ -123,6 +123,7 @@ class Slate {
       this.#top = Math.max(0, Math.min(scrollY, document.body.offsetHeight - this.#height));
       this.canvas.style.top = `${this.#top}px`;
       this.#settle = 3;
+      this.#show();
     }
     this.#run();
     return stroke;
@@ -157,13 +158,13 @@ class Slate {
 
   #frame(now: number): void {
     const { rolling } = this.pace;
-    if (touch && rolling !== this.#away) {
+    if (rolling !== this.#away) {
       this.#away = rolling;
       if (!rolling) this.#strokes = this.#strokes.filter(({ y }) => y > scrollY && y < scrollY + this.#height);
       this.#last = now;
       this.#show();
     }
-    if (this.#away || !this.pace.due(now, true, false)) return;
+    if (this.#away || (touch && !this.pace.due(now, true, false))) return;
     const seconds = Math.min(0.05, (now - this.#last) / 1000);
     this.#last = now;
     if (this.held && this.held.stroke.length < 24 && now - this.held.since > 180 && this.held.stroke.pile < 1) this.held.stroke.heap(seconds, this.#room);

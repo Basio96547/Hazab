@@ -2,6 +2,7 @@
 const box = document.querySelector<HTMLDialogElement>('#lightbox');
 const image = new Image();
 const caption = box?.querySelector('figcaption');
+const count = box?.querySelector('[data-count]');
 let photos: HTMLElement[] = [];
 let current = 0;
 
@@ -13,12 +14,12 @@ function show(index: number): void {
   image.alt = photo.querySelector('img')?.alt ?? '';
   caption.textContent = photo.dataset['caption'] ?? '';
   caption.before(image);
+  if (count) count.textContent = `${current + 1} / ${photos.length}`;
 }
 
 for (const photo of document.querySelectorAll<HTMLElement>('[data-photo]')) {
   photo.addEventListener('click', () => {
-    const track = photo.closest('[data-track]');
-    photos = [...(track?.querySelectorAll<HTMLElement>('figure:not([hidden]) [data-photo]') ?? [photo])];
+    photos = [...document.querySelectorAll<HTMLElement>('figure:not([hidden]) [data-photo]')];
     show(photos.indexOf(photo));
     box?.showModal();
   });
@@ -28,8 +29,16 @@ box?.addEventListener('click', ({ target }) => {
   if (!(target instanceof HTMLElement)) return;
   const move = target.dataset['move'];
   if (move) show(current + Number(move));
-  else if (target !== image && target !== caption) box.close();
+  else if (target !== image && target !== caption && target !== count) box.close();
 });
+/** أين وقع الإصبع. السحب يميناً يأتي بالتالية، فهي عن يسار الصفحة العربية. */
+let from: Touch | undefined;
+box?.addEventListener('touchstart', ({ changedTouches }) => (from = changedTouches[0]), { passive: true });
+box?.addEventListener('touchend', ({ changedTouches: [to] }) => {
+  if (!from || !to) return;
+  const across = to.clientX - from.clientX;
+  if (Math.abs(across) > 45 && Math.abs(across) > Math.abs(to.clientY - from.clientY)) show(current + Math.sign(across));
+}, { passive: true });
 box?.addEventListener('keydown', ({ key }) => {
   if (key === 'ArrowRight') show(current - 1);
   if (key === 'ArrowLeft') show(current + 1);

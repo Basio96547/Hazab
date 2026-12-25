@@ -145,7 +145,7 @@ export class Living {
   dispose(): void {
     const { gl } = this.brush;
     this.#queue.length = 0;
-    if (this.#baking) gl.deleteTexture(this.#baking.bake.texture);
+    this.#baking?.bake.cancel();
     this.#baking = undefined;
     this.#release();
     for (const { texture } of this.#parts.splice(0)) gl.deleteTexture(texture);

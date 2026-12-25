@@ -15,7 +15,7 @@ const english = page.lang === 'en';
 const scene = Object.entries(scenes).find(([key]) => key === art)?.[1];
 if (!scene) throw new Error(`لا مشهد باسم ${art} في scenes.json`);
 ---
-<section class:list={['top', { torn: photo }]}>
+<section class:list={['top', { torn: photo }]} data-stage>
   <div class="art" data-art={JSON.stringify(scene)} aria-hidden="true">
     <picture>
       <source media="(max-width: 51.25rem)" srcset={`/assets/powder/${art}-m.webp`} />

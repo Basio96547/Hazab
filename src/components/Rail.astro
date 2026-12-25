@@ -10,7 +10,7 @@ const { label, previous, next, size } = Astro.props;
 ---
 <scroll-rail class={size}>
   <div class="track" data-track tabindex="0" role="region" aria-label={label}><slot /></div>
-  <div class="controls" data-controls hidden>
+  <div class="controls" data-controls>
     <span class="line" aria-hidden="true"><i data-thumb></i></span>
     <button type="button" class="arrow" data-step="-1" aria-label={previous}></button>
     <button type="button" class="play" data-play aria-pressed="false" aria-label="إيقاف العرض التلقائي">
@@ -49,6 +49,8 @@ const { label, previous, next, size } = Astro.props;
   @media (max-width: 39.9rem) { .track { --gap: .9rem; } .photo { --fit: 1.6; } .card { --fit: 1.19; } }
 
   .controls { display: flex; align-items: center; gap: .6rem; }
+  /* مكانها محجوز قبل السكربت، فلا تتحرك الأقسام التي بعدها */
+  scroll-rail:not(:defined) .controls { visibility: hidden; }
   .line { position: relative; flex: 1; height: 4px; margin-inline-end: .6rem; border-radius: 4px; background: #10112a0f; overflow: hidden; }
   i { position: absolute; inset-block: 0; border-radius: inherit; background: linear-gradient(to left, var(--ink), var(--orange)); }
   button { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: color .2s, translate .2s, opacity .2s; }

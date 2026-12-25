@@ -32,5 +32,5 @@ const vec3 CYAN = vec3(.02, .62, .86), VIOLET = vec3(.36, .13, .85);
 const vec3 SOOT = vec3(.075, .065, .085), SCORCH = vec3(.55, .35, .2);
 
 /** صباغ يُضرب في الورق: كلما زاد مقداره غمق. */
-vec3 dye(vec3 color, float amount) { return pow(max(color, 0.), vec3(max(amount, 0.))); }
+vec3 dye(vec3 color, float amount) { return amount <= 0. ? vec3(1.) : pow(max(color, 0.), vec3(amount)); }
 vec3 tone(float k) { return k < .24 ? MAGENTA : k < .44 ? ORANGE : k < .6 ? YELLOW : k < .8 ? CYAN : VIOLET; }

@@ -30,11 +30,13 @@
 * { margin: 0; }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header) + 1rem);
+  scroll-padding-top: calc(var(--header) + .5rem);
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: #10112a14;
 }
+
+/* بعد الوصول (reveal.ts): القفزة داخل الصفحة وحدها ناعمة */
+html.ready { scroll-behavior: smooth; }
 
 body {
   background: var(--paper) url('/assets/powder/paper.webp') 0 0 / 384px;
@@ -110,8 +112,13 @@ p a, .list a, address a {
 @keyframes appear { from { opacity: 0; translate: 0 14px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html.ready { scroll-behavior: auto; }
 }
+
+/* أداة الترجمة (translate.ts): يقودها زر EN، فلا يظهر شريطها ولا قائمتها */
+#translator { position: fixed; inset: -999rem auto auto 0; }
+iframe.skiptranslate, #goog-gt-tt, .goog-tooltip { display: none !important; }
+body { top: 0 !important; }
 
 /* لوحات البارود، تصنعها scripts/powder: خلف النص دائماً ولا تلتقط لمساً */
 .sheets { position: absolute; inset: 0 0 auto; z-index: -1; height: 100lvh; overflow: clip; pointer-events: none; }

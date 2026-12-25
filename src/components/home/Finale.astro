@@ -37,11 +37,13 @@ import finale from '../../content/home/finale.json';
   /* حيّاً: الورق نفسه يحترق (stage.ts) فيظهر الفيديو الثابت خلف الصفحة كلها، ثم النص حين يكتمل الليل */
   video { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100lvh; background: var(--night) url('/assets/powder/finale.webp') center / cover; object-fit: cover; visibility: hidden; }
   :global(html.live) section { min-height: 125svh; margin-top: 12vh; padding-bottom: 9vh; background: linear-gradient(transparent 45%, #06070fb3 75%, var(--night)); background-size: 100% 0; background-repeat: no-repeat; }
+  /* الواصل من رابط يقف عند آخر القسم، فالنص والأزرار أمامه */
+  :global(html.live) section { scroll-margin-top: calc(-25svh - var(--header) - .5rem); }
   :global(html.live) .text { opacity: 0; transition: opacity .5s; }
   :global(html.live.night) section { background-size: 100% 100%; }
   :global(html.live.night) .text { opacity: 1; }
   section:global([data-open]) video { visibility: visible; }
-  @media (min-width: 51.3rem) { :global(html.live) section { min-height: 135svh; } }
+  @media (min-width: 51.3rem) { :global(html.live) section { min-height: 135svh; scroll-margin-top: calc(-35svh - var(--header) - .5rem); } }
 
   /* بلا المحرك: صورة الليل، وفوقها حافة ورق محترقة */
   :global(html:not(.live)) section { margin-top: 14vw; padding-block: 22vh 9vh; background: linear-gradient(#06070f66, #06070fb3 70%, var(--night)), url('/assets/powder/finale.webp') center / cover; }

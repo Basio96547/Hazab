@@ -11,7 +11,7 @@ const pages = [
 ];
 ---
 <Base hidden title="الصفحة غير موجودة | شركة هضاب للألعاب النارية" description="هذا الرابط لا يقود إلى صفحة في موقع شركة هضاب للألعاب النارية.">
-  <section class="wide">
+  <section class="wide" data-stage>
     <div class="hole" aria-hidden="true"><img src="/assets/img/setup/national-day-flags-finale-800.webp" alt="" width="800" height="600" /><b>404</b></div>
     <h1>الصفحة غير موجودة</h1>
     <p>ربما تغيّر الرابط أو كُتب ناقصاً.</p>
@@ -27,7 +27,7 @@ const pages = [
 </Base>
 
 <style>
-  section { padding-block: calc(var(--header) + 1rem) 4rem; text-align: center; }
+  section { touch-action: pan-y pinch-zoom; padding-block: calc(var(--header) + 1rem) 4rem; text-align: center; }
   .hole { position: relative; display: grid; place-items: center; width: min(100%, 27rem); aspect-ratio: 1.3; margin-inline: auto; }
   .hole > * { grid-area: 1 / 1; }
   img { width: 100%; height: 100%; object-fit: cover; mask: url('/assets/powder/hole-mask.webp') 50% / 100% 100% no-repeat; }

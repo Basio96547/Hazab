@@ -3,7 +3,7 @@
  * لا يصح أن تفهرسها جوجل، وبعض صفحاتها لم يُبنَ بعد. ومسارات الملفات تصير نسبية إلى
  * الصفحة نفسها، فتعمل على عنوان GitHub (داخل مجلد باسم المستودع) وعلى نطاق خاص معاً.
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'dist';
@@ -19,10 +19,15 @@ mkdirSync(join(root, 'assets/video'), { recursive: true });
 await Promise.all(videos.map(async (name) => {
   const saved = join('.videos', name);
   try {
-    if (!existsSync(saved)) {
-      const reply = await fetch(`${live}/assets/video/${name}`);
-      if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
-      writeFileSync(saved, Buffer.from(await reply.arrayBuffer()));
+    // المحفوظ يُترك إن طابق حجمه الذي على الموقع، فيُستبدل مقطع تغيّر أو نُزّل ناقصاً
+    const reply = await fetch(`${live}/assets/video/${name}`);
+    const size = Number(reply.headers.get('content-length'));
+    if (!reply.ok || !reply.headers.get('content-type')?.startsWith('video/')) throw new Error(`HTTP ${reply.status}`);
+    if (size && existsSync(saved) && statSync(saved).size === size) await reply.body?.cancel();
+    else {
+      const film = Buffer.from(await reply.arrayBuffer());
+      if (size && film.length !== size) throw new Error('نُزّل ناقصاً');
+      writeFileSync(saved, film);
     }
     copyFileSync(saved, join(root, 'assets/video', name));
   } catch (error) {

@@ -1,10 +1,11 @@
 ---
-/** معاينة صور المعرض. واحدة للصفحة كلها، وتتنقل بين صور الشريط الذي فُتحت منه. */
+/** معاينة صور المعرض. واحدة للصفحة كلها، وتتنقل بين كل صورها الظاهرة. */
 ---
 <dialog id="lightbox" aria-label="معاينة الصورة">
   <figure><figcaption></figcaption></figure>
   <button type="button" data-move="-1" aria-label="الصورة السابقة"></button>
   <button type="button" data-move="1" aria-label="الصورة التالية"></button>
+  <p class="count" dir="ltr" data-count></p>
   <button type="button" class="close" data-close aria-label="إغلاق"></button>
 </dialog>
 
@@ -18,7 +19,8 @@
   [data-move='-1'] { inset-inline-start: .5rem; }
   [data-move='1'] { inset-inline-end: .5rem; }
   [data-move='1']::before { rotate: 225deg; }
-  .close { inset: .4rem .5rem auto auto; }
+  .count { position: absolute; inset-block-start: .9rem; inset-inline-start: 1rem; color: #ffc27a; font-weight: 700; }
+  .close { inset-block-start: .4rem; inset-inline-end: .5rem; }
   .close::before { width: 1.4rem; height: 1.4rem; border: 0; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 3px 100% no-repeat, linear-gradient(currentColor 0 0) center / 100% 3px no-repeat; }
 </style>
 

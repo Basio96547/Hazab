@@ -8,6 +8,8 @@ interface Props { lang?: 'en' | undefined }
 const text = words(Astro.props.lang);
 /** يُعلَّم رابط الصفحة المفتوحة، واسم المجموعة التي هو فيها */
 const here = (href: string) => (href === Astro.url.pathname ? 'page' : undefined);
+/** الرئيسية وحدها مكتوبة باللغتين، وغيرها تُترجم في مكانها */
+const written = ['/', '/en/'].includes(Astro.url.pathname);
 let order = 0;
 ---
 <script is:inline define:vars={{ key: `story-seen:${story.id}` }}>
@@ -41,7 +43,9 @@ let order = 0;
         <a class="button" href={`tel:${company.phone}`}>{text.call}</a>
       </div>
     </nav>
-    <a class="language" href={text.other.href} lang={text.other.lang} hreflang={text.other.lang} aria-label={text.other.text}>{text.other.short}<Icon name="globe" /></a>
+    {written
+      ? <a class="language" href={text.other.href} lang={text.other.lang} hreflang={text.other.lang} aria-label={text.other.text}>{text.other.short}<Icon name="globe" /></a>
+      : <button type="button" class="language" translate="no" lang="en" data-translate data-back="عربي" data-back-name="عربي — إظهار الصفحة بالعربية الأصلية" aria-label="EN — Translate this page to English"><span>EN</span><Icon name="globe" /></button>}
     <button class="toggle" type="button" popovertarget="menu" aria-label={text.menu}><i></i></button>
   </div>
 </header>
@@ -136,4 +140,5 @@ let order = 0;
 
 <script>
   import '../scripts/menu';
+  import '../scripts/translate';
 </script>

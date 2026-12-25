@@ -10,7 +10,9 @@ async function start(): Promise<void> {
     root.classList.remove('live');
     console.warn('powder:', error);
   }
-  window.setTimeout(() => void import('./hand').then(({ lendHand }) => root.classList.contains('live') && lendHand()), 900);
+  if (!root.classList.contains('live')) return;
+  // اليد زيادة: عطلها لا يوقف ما رُسم
+  window.setTimeout(() => void import('./hand').then(({ lendHand }) => lendHand()).catch((error: unknown) => console.warn('powder:', error)), 900);
 }
 
 // `live` يضعه سكربت الرأس لمن يستطيع جهازه الرسم ولم يطلب تقليل الحركة ولا توفير البيانات

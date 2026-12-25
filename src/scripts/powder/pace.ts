@@ -24,8 +24,9 @@ export class Pace {
     addEventListener('scroll', () => (this.#moved = performance.now()), { passive: true, capture: true });
   }
 
+  /** إصبع يمرّر الصفحة. الحاسوب يرسم أثناء التمرير كما وهو ساكن. */
   get rolling(): boolean {
-    return performance.now() - this.#moved < REST;
+    return touch && performance.now() - this.#moved < REST;
   }
 
   /** بكسلات الرسم لكل بكسل صفحة. */

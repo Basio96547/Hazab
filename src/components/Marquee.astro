@@ -8,7 +8,7 @@ const { label, seconds, always = false } = Astro.props;
 const list = await Astro.slots.render('default');
 const copy = list
   .replace(/ alt="[^"]*"/g, ' alt=""')
-  .replace(/>([^<]*\S[^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
+  .replace(/>([^<]*[^<\s][^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
 <div class:list={['marquee', { always }]} role="group" aria-label={label} data-moving style={`--time:${seconds}s`}>
   <div class="view">
