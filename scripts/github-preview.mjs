@@ -55,7 +55,7 @@ for (const file of readdirSync(root, { recursive: true })) {
     text = text
       .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
       .replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, '')
-      .replace(/(\s(?:href|src|poster|data-photo|data-wide|data-tall)=")(\/[^"]*)/g, (_, start, target) => start + move(target))
+      .replace(/(\s(?:href|src|poster|data-photo|data-wide|data-tall)="|\sstyle="background-image:url\()(\/[^")]*)/g, (_, start, target) => start + move(target))
       .replace(/(\ssrcset=")([^"]+)/g, (_, start, set) => start + set.replace(/(^|,\s*)(\/\S+)/g, (__, gap, target) => gap + move(target)));
   }
   text = text.replace(/(url\(["']?)(\/[^"')]+)/g, (_, start, target) => start + move(target));

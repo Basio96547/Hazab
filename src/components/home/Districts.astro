@@ -22,14 +22,14 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
     <section data-group>
       <h3 id={id}>{title}</h3>
       <div class="grid">
-        {items.map((place) => (
+        {items.map((place) => ({ ...place, href: place.href ?? `/projects/riyadh/#${place.id.replace('branch-', '')}` })).map(({ href, ...place }) => (
           <article id={place.id} data-words={place.name}>
-            <h4>{place.href ? <a href={place.href}>{place.name}</a> : place.name}</h4>
-            {place.text.map((text) => <p set:html={text} />)}
+            <h4><a href={href}>{place.name}</a></h4>
+            <p set:html={place.text[0]} />
             <p class="where">
               {place.km} كم بخط مستقيم من المقر — <a href={map(place.lat, place.lon)} target="_blank" rel="noopener nofollow"><bdi>{place.lat}, {place.lon}</bdi></a>
             </p>
-            {place.href && <a class="button" href={place.href}>التفاصيل الكاملة<span class="unseen">: {place.name}</span></a>}
+            <a class="button" href={href}>التفاصيل الكاملة<span class="unseen">: {place.name}</span></a>
             <a class="button solid" {...chat(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)}><Icon name="whatsapp" />اطلب عرضاً في {place.name}</a>
           </article>
         ))}

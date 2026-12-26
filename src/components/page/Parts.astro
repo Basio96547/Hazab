@@ -10,6 +10,7 @@ import Areas from '../parts/Areas.astro';
 import Booking from '../parts/Booking.astro';
 import Cards from '../parts/Cards.astro';
 import Contacts from '../parts/Contacts.astro';
+import Districts from '../parts/Districts.astro';
 import Effects from '../parts/Effects.astro';
 import Links from '../parts/Links.astro';
 import Map from '../parts/Map.astro';
@@ -79,6 +80,7 @@ interface Props { items: Part[] }
     case 'near': return <Near {...part} />;
     case 'contacts': return <Contacts items={part.items} />;
     case 'quiz': return <Quiz />;
+    case 'districts': return <Districts />;
     case 'request': return <Request />;
     case 'reminder': return <Reminder />;
     case 'map': return <Map title={part.title} />;

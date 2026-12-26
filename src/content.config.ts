@@ -53,6 +53,7 @@ const part = z.discriminatedUnion('type', [
     items: z.array(z.strictObject({ icon: z.string(), title: z.string(), text: z.array(z.string()), links: z.array(z.strictObject({ text: z.string(), href })).optional() })),
   }),
   z.strictObject({ type: z.literal('quiz') }),
+  z.strictObject({ type: z.literal('districts') }),
   z.strictObject({ type: z.literal('request') }),
   z.strictObject({ type: z.literal('reminder') }),
   z.strictObject({ type: z.literal('map'), title: z.string() }),

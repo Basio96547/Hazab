@@ -1,14 +1,14 @@
 ---
 /**
- * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء، والنسخ الثلاث مخفية عن قارئ
- * الشاشة وكلماتها يرسمها CSS فلا تتكرر في نص الصفحة، وتبدأ الدورة من جديد بلا قفزة. `always`: يتحرك حتى مع تقليل الحركة، ومعه زر
- * إيقاف. وغيره يقف بلمسة ويكمل بلمسة.
+ * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء فتبدأ الدورة من جديد بلا قفزة. النسخ الثلاث
+ * مخفية عن قارئ الشاشة، وكلماتها وصورها يرسمها CSS فلا تتكرر في الصفحة عند جوجل. `always`: يتحرك حتى مع
+ * تقليل الحركة، ومعه زر إيقاف. وغيره يقف بلمسة ويكمل بلمسة.
  */
 interface Props { label: string; seconds: number; always?: boolean }
 const { label, seconds, always = false } = Astro.props;
 const list = await Astro.slots.render('default');
 const copy = list
-  .replace(/ alt="[^"]*"/g, ' alt=""')
+  .replace(/<img src="([^"]+)"[^>]*?(?: srcset="([^" ]+)[^"]*")?[^>]*>/g, (_, src: string, small?: string) => `<i class="copy" style="background-image:url(${small ?? src})"></i>`)
   .replace(/>([^<]*[^<\s][^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
 <div class:list={['marquee', { always }]} role="group" aria-label={label} tabindex={always ? undefined : 0} data-moving data-appear={always ? '' : undefined} style={`--time:${seconds}s`}>
@@ -27,6 +27,9 @@ const copy = list
   ul { display: flex; flex: none; }
   ul :global([data-text]) { font-style: normal; }
   ul :global([data-text])::before { content: attr(data-text); }
+  ul :global(.copy) { display: block; background: center / cover no-repeat content-box; }
+  /* لا تُنزَّل الصور قبل أن تنتهي الصفحة من أول ظهورها */
+  @media (scripting: enabled) { [data-moving=''] :global(.copy) { background-image: none !important; } }
   .marquee:is([data-moving='off'], :global([data-held]), :focus-visible, :has(:checked, :focus-visible)) .track { animation-play-state: paused; }
   @media (hover: hover) { .view:hover .track { animation-play-state: paused; } }
   @keyframes slide { to { translate: var(--shift, 25%); } }

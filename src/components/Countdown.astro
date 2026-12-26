@@ -18,7 +18,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
     <h3><span aria-hidden="true" data-put="emoji">{first.emoji}</span> <b data-put="name">{first.name}</b></h3>
     <p><span data-put="date">{day(first.date)}</span><span data-put="approximate" hidden={!first.hijri}> {countdown.approximate}</span></p>
     <div class="clock" role="timer">
-      {units.map(([unit, text]) => <p><b data-unit={unit} data-live="—"></b> {text}</p>)}
+      {units.map(([unit, text]) => <p data-label={text}><b data-unit={unit} data-live="—"></b></p>)}
     </div>
     <p data-put="note">{first.note}</p>
     <p class="lead" hidden><strong>{countdown.leadLabel}</strong> <span data-soon hidden>{countdown.leadSoon}</span> <span data-put="lead">{first.leadNote}</span></p>
@@ -33,7 +33,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
         <a href={href} data-date={date} aria-current={date === first.date ? 'true' : undefined}>
           <span class="emoji" aria-hidden="true" data-put="emoji">{emoji}</span>
           <strong data-put="name">{name}</strong>
-          <span><b data-live="—"></b> يوم متبقٍ</span>
+          <span data-label=" يوم متبقٍ"><b data-live="—"></b></span>
         </a>
       </li>
     ))}
@@ -42,8 +42,9 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
 )}
 
 <style>
-  /* الأرقام الحيّة في سمة يرسمها الـCSS، فيبقى نص الصفحة كما وصل من الخادم */
+  /* الأرقام الحيّة ووحداتها في سمات يرسمها الـCSS، فيبقى نص الصفحة كما وصل من الخادم بلا كلمات ناقصة أرقامها */
   [data-live]::before { content: attr(data-live); }
+  [data-label]::after { content: attr(data-label); }
   article { max-width: 51.25rem; margin-inline: auto; border-top: 2px solid var(--ink); padding: 1.5rem 1rem; text-align: center; }
   h3 { display: inline; font-size: 1.2rem; font-weight: 700; }
   h3 + p { margin-top: .25rem; color: var(--soft); font-size: .92rem; }

@@ -1,0 +1,23 @@
+---
+import districts from '../../content/home/districts.json';
+import Fold from '../Fold.astro';
+
+/** ما يناسب كل حي سكني، وبطاقته المختصرة في الرئيسية. المعالم لها صفحاتها. */
+---
+{districts.areas.map(({ title, items }) => (
+  <Fold title={title} level={3}>
+    {items.filter(({ href }) => !href).map(({ id, name, text }) => (
+      <article id={id.replace('branch-', '')}>
+        <h4>{name}</h4>
+        {text.slice(1).map((line) => <p set:html={line} />)}
+      </article>
+    ))}
+  </Fold>
+))}
+
+<style>
+  article + article { margin-top: 1.5rem; }
+  h4 { font-size: 1.05rem; font-weight: 700; }
+  p { margin-top: .4rem; color: var(--soft); line-height: 1.85; }
+  article:target { outline: 3px solid var(--ember); outline-offset: .75rem; }
+</style>

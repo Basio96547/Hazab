@@ -18,8 +18,8 @@ const { cities = false } = Astro.props;
 
 <style>
   li { width: 5.25rem; margin: .25rem 0 .5rem .6rem; border-radius: 2px; background: #fff; box-shadow: 0 1px 3px #10112a38; overflow: hidden; color: var(--ink); font-size: .75rem; font-weight: 700; line-height: 1.4; text-align: center; }
-  li :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .logo :global(img) { padding: .35rem; object-fit: contain; }
+  li :global(:is(img, .copy)) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .logo :global(:is(img, .copy)) { padding: .35rem; object-fit: contain; background-size: contain; }
   li p { padding: .35rem .3rem .5rem; }
   li span { display: block; color: var(--soft); font-size: .7rem; font-weight: 400; }
   @media (min-width: 48rem) { li { width: 6rem; } }
