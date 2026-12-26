@@ -3,6 +3,7 @@
  * سطورها من الحقول التي عليها `data-line`.
  */
 import { phone } from '../lib/phone';
+import { count } from './count';
 
 const text = (field: HTMLInputElement | HTMLTextAreaElement): string => (field.type === 'tel' ? phone(field.value) : null) ?? field.value.trim();
 
@@ -59,6 +60,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-save]')
       link = `${form.action}?text=${encodeURIComponent([chat, ...lines].join('\n'))}`;
       // داخل ضغطة الزائر نفسها، وإلا منعه Safari كنافذة منبثقة
       open(link, '_blank', 'noopener');
+      count('whatsapp_click');
     }
     // لا `disabled`: يُسقط التركيز عن الزر فيضيع مكان من يستعمل لوحة المفاتيح
     busy = true;

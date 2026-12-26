@@ -1,0 +1,22 @@
+# ترويسات الملفات والصفحات على Cloudflare. ردود السيرفر ترويساتها في مجلد server.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://fonts.gstatic.com https://translate.google.com https://translate.googleapis.com; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://cloudflareinsights.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'
+
+# الصفحات بلا قاعدة هنا: Cloudflare تعيد التحقق منها في كل زيارة، فيصل الجديد فوراً.
+# ما يُحفظ سنة يتغيّر باسم جديد، لا بالكتابة فوق القديم.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hero/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/powder/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

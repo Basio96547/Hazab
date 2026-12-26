@@ -67,6 +67,12 @@ for (const file of pages) {
   for (const [, code] of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) if (code.includes('/assets/')) bad('مسار ملف داخل سكربت، ضعه في سمة على العنصر');
 }
 
+// رابط قديم يخفي صفحة موجودة، أو يوصل إلى غير موجودة
+for (const [from, to] of readFileSync(join(root, '_redirects'), 'utf8').trim().split('\n').map((line) => line.split(' '))) {
+  if (places.has(site + from)) problems.push(`_redirects: ${from} صفحة موجودة`);
+  pointers.push({ file: '_redirects', href: to, to: new URL(to, site) });
+}
+
 for (const { file, href, to } of pointers) {
   const ids = places.get(to.origin + to.pathname);
   if (!ids && !existsSync(join(root, to.pathname))) problems.push(`${file}: رابط إلى صفحة غير موجودة: ${href}`);

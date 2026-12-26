@@ -27,6 +27,14 @@ jobs:
         with:
           build-cmd: npm run build:github
 
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci && npm run build
+      - run: npm ci && npm run check
+        working-directory: server
+
   deploy:
     needs: build
     permissions:
