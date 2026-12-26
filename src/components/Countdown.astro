@@ -18,7 +18,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
     <h3><span aria-hidden="true" data-put="emoji">{first.emoji}</span> <b data-put="name">{first.name}</b></h3>
     <p><span data-put="date">{day(first.date)}</span><span data-put="approximate" hidden={!first.hijri}> {countdown.approximate}</span></p>
     <div class="clock" role="timer">
-      {units.map(([unit, text]) => <p data-label={text}><b data-unit={unit} data-live="—"></b></p>)}
+      {units.map(([unit, text]) => <div data-label={text}><div data-unit={unit} data-live="—"></div></div>)}
     </div>
     <p data-put="note">{first.note}</p>
     <p class="lead" hidden><strong>{countdown.leadLabel}</strong> <span data-soon hidden>{countdown.leadSoon}</span> <span data-put="lead">{first.leadNote}</span></p>
@@ -33,7 +33,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
         <a href={href} data-date={date} aria-current={date === first.date ? 'true' : undefined}>
           <span class="emoji" aria-hidden="true" data-put="emoji">{emoji}</span>
           <strong data-put="name">{name}</strong>
-          <span data-label=" يوم متبقٍ"><b data-live="—"></b></span>
+          <span data-label=" يوم متبقٍ"><span data-live="—"></span></span>
         </a>
       </li>
     ))}
@@ -51,8 +51,8 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
   h3 b { font-weight: inherit; }
   h3 span { font-size: 1.6em; vertical-align: -.12em; }
   .clock { display: flex; justify-content: center; gap: .75rem; margin-block: 1.5rem; }
-  .clock p { flex: 1; min-width: 0; max-width: 6.5rem; border-top: 2px solid var(--orange); padding-top: .6rem; color: var(--soft); font-size: .8rem; }
-  .clock b { display: block; color: var(--ink); font-size: 1.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .clock > div { flex: 1; min-width: 0; max-width: 6.5rem; border-top: 2px solid var(--orange); padding-top: .6rem; color: var(--soft); font-size: .8rem; }
+  .clock [data-unit] { color: var(--ink); font-size: 1.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .clock + p { max-width: 56ch; margin-inline: auto; color: var(--soft); }
   .lead { max-width: 56ch; margin: 1rem auto 1.25rem; border-inline-start: 4px solid var(--orange); padding: .75rem 1rem; background: var(--sheet); font-size: .92rem; }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
@@ -63,15 +63,14 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
   li a:hover { border-color: var(--ink); }
   @media (hover: none) and (prefers-reduced-motion: no-preference) { li a:active { scale: .97; } }
   li [aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; }
-  li b { font-weight: 400; }
   .emoji { grid-row: span 2; font-size: 1.35rem; }
   li strong { align-self: end; font-size: .9rem; line-height: 1.5; }
   li a > span:last-child { align-self: start; font-size: .78rem; line-height: 1.5; opacity: .85; }
   @media (min-width: 48rem) {
     article { padding: 2rem 1.75rem; }
     h3 { font-size: 1.5rem; }
-    .clock p { flex: 0 0 5.5rem; }
-    .clock b { font-size: 2.4rem; }
+    .clock > div { flex: 0 0 5.5rem; }
+    .clock [data-unit] { font-size: 2.4rem; }
     .actions a, li { flex: none; }
   }
 </style>

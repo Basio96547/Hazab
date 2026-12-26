@@ -13,7 +13,7 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
     <label class="unseen" for="district">{districts.search}</label>
     <input id="district" type="search" autocomplete="off" enterkeyhint="search" placeholder={districts.placeholder} />
   </p>
-  <p role="status" data-count></p>
+  <div role="status" data-count></div>
   <nav aria-label="القفز إلى جهة في الرياض" data-jump>
     {districts.areas.map(({ id, title }) => <a href={`#${id}`}>{title.split(' — ')[0]}</a>)}
   </nav>
@@ -24,7 +24,7 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
       <div class="grid">
         {items.map((place) => ({ ...place, href: place.href ?? `/projects/riyadh/#${place.id.replace('branch-', '')}` })).map(({ href, ...place }) => (
           <article id={place.id} data-words={place.name}>
-            <h4><a href={href}>{place.name}</a></h4>
+            <h4>{place.name}</h4>
             <p set:html={place.text[0]} />
             <p class="where">
               {place.km} كم بخط مستقيم من المقر — <a href={map(place.lat, place.lon)} target="_blank" rel="noopener nofollow"><bdi>{place.lat}, {place.lon}</bdi></a>
@@ -51,8 +51,6 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
   section { padding-top: 1.5rem; }
   h3, h4 { color: var(--ink); }
   h4 { font-size: 1.05rem; font-weight: 700; }
-  /* مساحة لمس أعلى من السطر */
-  h4 a { display: inline-block; margin-block: -.5rem; padding-block: .5rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.4rem; margin-top: 1.25rem; }
   article { display: flex; flex-direction: column; gap: .6rem; border-top: 2px solid var(--ink); padding-block: 1.1rem 1.25rem; font-size: .95rem; line-height: 1.75; }
   .where { margin-top: auto; font-size: .86rem; }

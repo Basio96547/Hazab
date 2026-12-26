@@ -1,7 +1,7 @@
 ---
 /**
  * شريط يتحرك بلا توقف. تُطبع القائمة أربع مرات وقت البناء فتبدأ الدورة من جديد بلا قفزة. النسخ الثلاث
- * مخفية عن قارئ الشاشة، وكلماتها وصورها يرسمها CSS فلا تتكرر في الصفحة عند جوجل. `always`: يتحرك حتى مع
+ * مخفية عن قارئ الشاشة، وكلماتها وصورها يرسمها CSS، وليست قوائم، فلا يرى جوجل تكراراً ولا نقاطاً فارغة. `always`: يتحرك حتى مع
  * تقليل الحركة، ومعه زر إيقاف. وغيره يقف بلمسة ويكمل بلمسة.
  */
 interface Props { label: string; seconds: number; always?: boolean }
@@ -10,13 +10,14 @@ const list = await Astro.slots.render('default');
 const copy = list
   // أول ما في srcset أصغر نسخة
   .replace(/<img [^>]*>/g, (tag) => `<i class="copy" style="background-image:url(${(/ srcset="([^" ]+)/.exec(tag) ?? / src="([^"]+)/.exec(tag))?.[1]})"></i>`)
+  .replace(/<(\/?)(?:li|p|span)\b/g, '<$1div')
   .replace(/>([^<]*[^<\s][^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
 <div class:list={['marquee', { always }]} role="group" aria-label={label} tabindex={always ? undefined : 0} data-moving data-appear={always ? '' : undefined} style={`--time:${seconds}s`}>
   <div class="view">
     <div class="track">
-      <ul set:html={list} />
-      {[1, 2, 3].map(() => <ul aria-hidden="true" set:html={copy} />)}
+      <ul class="row" set:html={list} />
+      {[1, 2, 3].map(() => <div class="row" aria-hidden="true" set:html={copy} />)}
     </div>
   </div>
   {always && <label class="pause"><input type="checkbox" class="unseen" aria-label="إيقاف حركة الشريط" /></label>}
@@ -25,10 +26,10 @@ const copy = list
 <style>
   .view { overflow: clip; mask: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
   .track { display: flex; width: max-content; animation: slide var(--time) linear infinite; }
-  ul { display: flex; flex: none; }
-  ul :global([data-text]) { font-style: normal; }
-  ul :global([data-text])::before { content: attr(data-text); }
-  ul :global(.copy) { display: block; background: center / cover no-repeat content-box; }
+  .row { display: flex; flex: none; }
+  .row :global([data-text]) { font-style: normal; }
+  .row :global([data-text])::before { content: attr(data-text); }
+  .row :global(.copy) { display: block; background: center / cover no-repeat content-box; }
   /* لا تُنزَّل الصور قبل أن تنتهي الصفحة من أول ظهورها */
   @media (scripting: enabled) { [data-moving=''] :global(.copy) { background-image: none !important; } }
   .marquee:is([data-moving='off'], :global([data-held]), :focus-visible, :has(:checked, :focus-visible)) .track { animation-play-state: paused; }
@@ -52,14 +53,14 @@ const copy = list
   @media (prefers-reduced-motion: reduce) {
     .marquee:not(.always) .view { overflow-x: auto; }
     .marquee:not(.always) .track { animation: none; }
-    .marquee:not(.always) ul + ul { display: none; }
+    .marquee:not(.always) .row + .row { display: none; }
   }
   /* على الورق القائمة كلها ظاهرة في مكانها */
   @media print {
     .view { mask: none; }
     .track { width: auto; animation: none; }
-    ul { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: .6rem; }
-    ul + ul, .pause { display: none; }
+    .row { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: .6rem; }
+    .row + .row, .pause { display: none; }
   }
 </style>
 

@@ -5,14 +5,14 @@ import trust from '../../content/home/trust.json';
 ---
 <div class="strip">
   <Marquee label={trust.label} seconds={36}>
-    {trust.items.map(({ icon, text }) => <li><span><Icon name={icon} /></span>{text}</li>)}
+    {trust.items.map(({ icon, text }) => <li class="fact"><span class="icon"><Icon name={icon} /></span>{text}</li>)}
   </Marquee>
 </div>
 
 <style>
   .strip { border-block: 2px solid var(--ink); }
   .strip :global(.view) { padding-block: 1.15rem; }
-  li { display: flex; align-items: center; gap: .65rem; margin-inline-end: .6rem; padding: .35rem 1rem; border: 1.5px solid var(--line); border-radius: 3px; font-weight: 700; white-space: nowrap; }
-  span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--faint); border-radius: 10px; background: #10112a10; color: var(--ember); }
-  li :global(svg) { width: 1.2rem; height: 1.2rem; }
+  .fact { display: flex; align-items: center; gap: .65rem; margin-inline-end: .6rem; padding: .35rem 1rem; border: 1.5px solid var(--line); border-radius: 3px; font-weight: 700; white-space: nowrap; }
+  .icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--faint); border-radius: 10px; background: #10112a10; color: var(--ember); }
+  .fact :global(svg) { width: 1.2rem; height: 1.2rem; }
 </style>
