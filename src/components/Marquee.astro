@@ -8,7 +8,8 @@ interface Props { label: string; seconds: number; always?: boolean }
 const { label, seconds, always = false } = Astro.props;
 const list = await Astro.slots.render('default');
 const copy = list
-  .replace(/<img src="([^"]+)"[^>]*?(?: srcset="([^" ]+)[^"]*")?[^>]*>/g, (_, src: string, small?: string) => `<i class="copy" style="background-image:url(${small ?? src})"></i>`)
+  // أول ما في srcset أصغر نسخة
+  .replace(/<img [^>]*>/g, (tag) => `<i class="copy" style="background-image:url(${(/ srcset="([^" ]+)/.exec(tag) ?? / src="([^"]+)/.exec(tag))?.[1]})"></i>`)
   .replace(/>([^<]*[^<\s][^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
 <div class:list={['marquee', { always }]} role="group" aria-label={label} tabindex={always ? undefined : 0} data-moving data-appear={always ? '' : undefined} style={`--time:${seconds}s`}>
