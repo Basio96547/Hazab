@@ -2,9 +2,9 @@
 import { length, page, video } from '../lib/videos';
 import Photo from './Photo.astro';
 
-/** لقطة مقطع تفتح صفحته. */
-interface Props { slug: string; sizes: string }
-const { slug, sizes } = Astro.props;
+/** لقطة مقطع تفتح صفحته. `place`: مكان العرض عنواناً، وتحته ما في المقطع بدل تاريخ نشره. */
+interface Props { slug: string; sizes: string; place?: string }
+const { slug, sizes, place: spot } = Astro.props;
 const item = video(slug);
 const { title, place, date, month, image } = item;
 ---
@@ -13,8 +13,10 @@ const { title, place, date, month, image } = item;
     <Photo picture={image} sizes={sizes} />
     <bdi class="length" dir="ltr">{length(item)}</bdi>
   </span>
-  <strong>{title}</strong>
-  <span class="when">{place && `${place} · `}نُشر <time datetime={date}>{month}</time></span>
+  <strong class:list={{ spot }}>{spot ?? title}</strong>
+  {spot
+    ? <span class="what">{title}</span>
+    : <span class="when">{place && `${place} · `}نُشر <time datetime={date}>{month}</time></span>}
 </a>
 
 <style>
@@ -33,8 +35,14 @@ const { title, place, date, month, image } = item;
     transition: scale .2s;
   }
   a:hover .frame::after { scale: 1.15; }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .frame { transition: scale .18s var(--out); }
+    a:active .frame { scale: .97; }
+  }
   .length { position: absolute; inset-block-end: .5rem; inset-inline-end: .5rem; padding: .1rem .45rem; border-radius: 6px; background: #000000b8; color: #fff; font-size: .75rem; }
   strong { display: block; color: var(--soft); font-size: .9rem; line-height: 1.5; }
   .when { color: var(--soft); font-size: .8rem; }
+  .spot { color: var(--ink); font-size: 1.08rem; }
+  .what { color: var(--soft); font-size: .92rem; line-height: 1.7; text-decoration: underline var(--orange) 1.5px; text-underline-offset: .35em; }
   a:hover strong { color: var(--ink); }
 </style>

@@ -55,7 +55,7 @@ const alternates = [
   <Process />
   <Section id="pricing" label={pricing.label} title={pricing.title} text={pricing.text}>
     <Cards items={pricing.items} beside />
-    <p class="note" set:html={pricing.note} />
+    <p class="note" data-appear set:html={pricing.note} />
   </Section>
   <Guide />
   <About />

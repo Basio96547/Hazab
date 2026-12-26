@@ -12,11 +12,9 @@ interface Props { items: { id: string; text: string }[] }
   p { margin-bottom: .5rem; font-weight: 800; }
   ol { display: grid; column-gap: 1.5rem; padding: 0; list-style: none; counter-reset: line; }
   a { display: flex; gap: .6rem; align-items: baseline; padding: .6rem .25rem; color: var(--ink); font-size: .95rem; font-weight: 700; line-height: 1.6; text-decoration: underline var(--orange) 2px; text-underline-offset: .35em; }
-  a:is(:hover, [aria-current]) { background: #10112a0b; color: var(--ember); }
-  a::before { counter-increment: line; content: counter(line, decimal-leading-zero) / ''; flex: none; color: var(--soft); font-size: .8rem; font-weight: 700; }
+  a:hover { background: #10112a0b; color: var(--ember); }
+  a::before { counter-increment: line; content: counter(line, decimal-leading-zero); flex: none; color: var(--soft); font-size: .8rem; font-weight: 700; }
   @media (min-width: 56.2rem) { ol { grid-template-columns: 1fr 1fr; } }
+  /* لا يقرؤه قارئ الشاشة، والمتصفح القديم يرفض هذه الكتابة فيبقى له الرقم */
+  @supports (content: 'a' / 'b') { a::before { content: counter(line, decimal-leading-zero) / ''; } }
 </style>
-
-<script>
-  import '../../scripts/contents';
-</script>

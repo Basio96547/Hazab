@@ -1,5 +1,6 @@
 ---
 import Fold from '../Fold.astro';
+import Icon from '../Icon.astro';
 import { chat } from '../../lib/company';
 import districts from '../../content/home/districts.json';
 
@@ -29,7 +30,7 @@ const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?a
               {place.km} كم بخط مستقيم من المقر — <a href={map(place.lat, place.lon)} target="_blank" rel="noopener nofollow"><bdi>{place.lat}, {place.lon}</bdi></a>
             </p>
             {place.href && <a class="button" href={place.href}>التفاصيل الكاملة<span class="unseen">: {place.name}</span></a>}
-            <a class="button" {...chat(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)}>اطلب عرضاً في {place.name}</a>
+            <a class="button solid" {...chat(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)}><Icon name="whatsapp" />اطلب عرضاً في {place.name}</a>
           </article>
         ))}
       </div>

@@ -17,6 +17,8 @@ export const getStaticPaths = (async () =>
 interface Props { path: string; page: Page }
 const { path, page } = Astro.props;
 const { title, description, cover, lang, article, published, updated, photo, sections, footer } = page;
+/** أجزاء تظهر واحداً بعد واحد، فلا ينتظر القسم كله معها */
+const alone = new Set(['head', 'cards', 'effects', 'shows']);
 // الإنجليزية نسخة من الرئيسية وحدها
 const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', path }, { lang: 'x-default', path: '/' }] : [];
 ---
@@ -44,7 +46,7 @@ const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', 
     : (
       <section id={section.id} class:list={['section', { article }]}>
         <div class="wide">
-          {section.blocks.map(({ id, rule, parts }) => <div id={id} class:list={['block', { rule: rule && !article }]}><Parts items={parts} /></div>)}
+          {section.blocks.map(({ id, rule, center, parts }) => <div id={id} class:list={['block', { rule: rule && !article, center }]} data-appear={parts.some(({ type }) => alone.has(type)) ? undefined : ''}><Parts items={parts} /></div>)}
         </div>
       </section>
     )
@@ -55,6 +57,9 @@ const alternates = lang === 'en' ? [{ lang: 'ar-SA', path: '/' }, { lang: 'en', 
   .section + .section { padding-top: 0; }
   .block + .block { margin-top: 1.75rem; }
   .rule { border-top: 2px solid var(--ink); padding-block: 1.6rem .5rem; }
+  .center { text-align: center; }
+  .center :global(:is(p, ul, form)) { justify-content: center; margin-inline: auto; }
+  .center :global(.row) { justify-content: center; }
   .opening :global(img) { width: 100%; max-width: 732px; max-height: 20rem; margin: 1rem auto 2rem; border: 7px solid #fff; border-radius: 2px; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: var(--print); }
   .article { padding-top: .5rem; }
   .article .block { margin-top: 2.5rem; max-width: 46rem; margin-inline: auto; }

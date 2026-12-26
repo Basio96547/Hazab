@@ -2,20 +2,21 @@
 import Section from './Section.astro';
 import Icon from './Icon.astro';
 import { chat } from '../lib/company';
+import { dates } from '../lib/calendar';
 import { booking, day, upcoming } from '../lib/season';
 import countdown from '../content/home/countdown.json';
 
 /** أقرب المناسبات، والأولى بعدّاد كبير. ما عليه `data-put` يبدّله المتصفح إن مرّت المناسبة قبل نشر جديد. */
 interface Props { focus?: string; label?: string; title?: string; text?: string }
 const { focus, label, title, text } = { ...countdown, ...Astro.props };
-const { first, next } = upcoming(focus);
+const { first, next } = upcoming(dates, focus);
 const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيقة'], ['seconds', 'ثانية']];
 ---
 {first && (
 <Section id="countdown" label={label} title={title} text={text}>
-  <article data-countdown={focus ?? ''} data-date={first.date}>
+  <article data-appear data-countdown={focus ?? ''} data-date={first.date} data-dates={JSON.stringify(dates)}>
     <h3><span aria-hidden="true" data-put="emoji">{first.emoji}</span> <b data-put="name">{first.name}</b></h3>
-    <p><span data-put="date">{day(first.date)}</span><span data-put="approximate" hidden={!first.approximate}> {countdown.approximate}</span></p>
+    <p><span data-put="date">{day(first.date)}</span><span data-put="approximate" hidden={!first.hijri}> {countdown.approximate}</span></p>
     <div class="clock" role="timer">
       {units.map(([unit, text]) => <p><b data-unit={unit} data-live="—"></b> {text}</p>)}
     </div>
@@ -26,7 +27,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
       <a class="button" href={first.href}><span>تفاصيل العروض<span class="unseen"> — <span data-put="name">{first.name}</span></span></span></a>
     </p>
   </article>
-  <ul>
+  <ul data-appear>
     {next.map(({ emoji, name, date, href }) => (
       <li>
         <a href={href} data-date={date} aria-current={date === first.date ? 'true' : undefined}>
@@ -59,6 +60,7 @@ const units = [['days', 'يوم'], ['hours', 'ساعة'], ['minutes', 'دقيق�
   li { flex: 1 1 100%; }
   li a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .6rem; min-height: 4.4rem; padding: .6rem 1.1rem; border: 1.5px solid var(--line); border-radius: 3px; text-decoration: none; transition: background-color .2s, color .2s; }
   li a:hover { border-color: var(--ink); }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) { li a:active { scale: .97; } }
   li [aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; }
   li b { font-weight: 400; }
   .emoji { grid-row: span 2; font-size: 1.35rem; }

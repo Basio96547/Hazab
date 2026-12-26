@@ -6,7 +6,7 @@ type Props = Pick<PartOf<'effects'>, 'items'>;
 ---
 <div class="effects">
   {Astro.props.items.map(({ image, title, text, tag }) => (
-    <article data-appear>
+    <article data-appear="each">
       <div class="print">
         <Photo picture={image} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 92vw" />
         {tag && <span>{tag}</span>}

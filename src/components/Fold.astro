@@ -4,7 +4,7 @@ interface Props { title: string; level: 2 | 3; id?: string; titleId?: string; na
 const { title, level, id, titleId, name, plain = false } = Astro.props;
 const Heading = `h${level}` as const;
 ---
-<details id={id} name={name} class:list={{ big: level === 2, plain, line: level === 3 && !plain }}>
+<details id={id} name={name} data-appear={level === 3 ? '' : undefined} class:list={{ big: level === 2, plain, line: level === 3 && !plain }}>
   <summary><Heading id={titleId}>{title}</Heading></summary>
   <div class="body"><slot /></div>
 </details>
@@ -17,29 +17,32 @@ const Heading = `h${level}` as const;
     flex: none;
     width: 2rem;
     height: 2rem;
-    border: 1.5px solid var(--line);
+    border: 1.5px solid var(--faint);
     border-radius: 50%;
-    background: linear-gradient(currentColor 0 0) center / .75rem 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px .75rem no-repeat;
+    background: linear-gradient(currentColor 0 0) center / .65rem 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px .65rem no-repeat;
     transition: background-color .2s, background-size .2s, color .2s;
   }
   summary:hover::after { border-color: var(--ink); background-color: var(--ink); color: #fff; }
-  [open] > summary::after { background-size: .75rem 2px, 2px 0; }
+  [open] > summary::after { background-size: .65rem 2px, 2px 0; }
 
   .line { margin-block: 1.75rem; border-top: 2px solid var(--ink); padding: 1.6rem 0 .5rem; }
   .line h3 { font-size: 1.1rem; }
+  .line .body { max-width: 46rem; }
   .big { margin-top: 2rem; }
   .big > summary { justify-content: flex-start; }
   .big h2 { font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.42; }
   .plain { border-bottom: 1.5px solid var(--line); }
   .plain summary { padding: 1.25rem .2rem; }
-  .plain h3 { font-size: 1rem; font-weight: 700; line-height: 1.7; }
-  .plain summary::after { width: 1.1rem; height: 1.1rem; border: 0; border-radius: 0; background-color: transparent; background-size: 1.1rem 2.5px, 2.5px 1.1rem; color: var(--ember); }
-  .plain[open] > summary::after { background-size: 1.1rem 2.5px, 2.5px 0; }
+  .plain h3 { color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.7; }
+  .plain summary::after { width: 1.1rem; height: 1.1rem; border: 0; border-radius: 0; background-color: transparent; background-size: .7rem 2.5px, 2.5px .7rem; color: var(--ember); }
+  .plain[open] > summary::after { background-size: .7rem 2.5px, 2.5px 0; }
   .body { padding-block: 1rem 1.25rem; color: var(--soft); line-height: 1.85; }
-  .plain .body { padding: 0 .2rem 1.25rem; }
+  .plain .body { padding: 0 .2rem 1.25rem; font-size: .95rem; }
+  @media (prefers-reduced-motion: no-preference) { .plain[open] .body { animation: answer .26s var(--out); } }
+  @keyframes answer { from { opacity: 0; translate: 0 6px; } }
   .body > :global(* + *) { margin-top: .9rem; }
-  @media (min-width: 48rem) { .line { margin-block: 2.5rem; } }
+  @media (min-width: 48rem) { .line { margin-block: 2.5rem; } .line .body { font-size: 1.0625rem; } }
 
   /* الأسئلة تُطبع بأجوبتها */
-  @media print { .plain::details-content { content-visibility: visible; block-size: auto; } }
+  @media print { :is(.plain, .big:has(.plain))::details-content { content-visibility: visible; block-size: auto; } }
 </style>

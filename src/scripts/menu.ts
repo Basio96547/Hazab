@@ -7,16 +7,40 @@ const moved = (): void => void header?.toggleAttribute('data-moved', scrollY > 4
 addEventListener('scroll', moved, { passive: true });
 moved();
 
+/** متصفح بلا popover (آيفون قبل iOS 17): يقوم الصنف open مقامه، ويصل الحدث نفسه إلى ما بعده. */
+const old = !('popover' in HTMLElement.prototype);
+const lists = document.querySelectorAll<HTMLElement>('[popover]');
+const isShown = (list: HTMLElement): boolean => list.matches(old ? '.open' : ':popover-open');
 const isOpen = (event: Event): boolean => (event as ToggleEvent).newState === 'open';
+
+function close(list: HTMLElement): void {
+  if (!isShown(list)) return;
+  if (old) turn(list, false);
+  else list.hidePopover();
+}
+function turn(list: HTMLElement, open: boolean): void {
+  list.classList.toggle('open', open);
+  document.querySelector(`[popovertarget="${list.id}"]`)?.setAttribute('aria-expanded', String(open));
+  list.dispatchEvent(Object.assign(new Event('toggle'), { newState: open ? 'open' : 'closed' }));
+}
+if (old) {
+  addEventListener('click', ({ target }) => {
+    if (!(target instanceof Element)) return;
+    const wanted = target.closest('[popovertarget]')?.getAttribute('popovertarget');
+    for (const list of lists) {
+      if (list.id === wanted) turn(list, !isShown(list));
+      else if (!list.contains(target)) close(list);
+    }
+  });
+  addEventListener('keydown', ({ key }) => key === 'Escape' && lists.forEach(close));
+}
 
 menu?.addEventListener('toggle', (event) => {
   // ما خلف القائمة المفتوحة لا يصله مفتاح التنقل
   if (event.target === menu) for (const element of behind) element.toggleAttribute('inert', isOpen(event));
 });
-menu?.addEventListener('click', ({ target }) => {
-  if (target instanceof Element && target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
-});
-matchMedia('(min-width: 72rem)').addEventListener('change', () => menu?.matches(':popover-open') && menu.hidePopover());
+menu?.addEventListener('click', ({ target }) => target instanceof Element && target.closest('a') && close(menu));
+matchMedia('(min-width: 72rem)').addEventListener('change', () => menu && close(menu));
 
 for (const list of document.querySelectorAll<HTMLElement>('[data-more]')) {
   list.addEventListener('toggle', (event) => {
@@ -31,15 +55,17 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-more]')) {
 
 /** في الرئيسية يُعلَّم رابط القسم الذي أمام الزائر. */
 const folder = (path: string): string => path.replace(/index\.html$/, '');
-const spots = new Map<Element, HTMLAnchorElement>();
+const spots = new Map<Element, HTMLAnchorElement[]>();
 for (const link of menu?.querySelectorAll<HTMLAnchorElement>('a[href*="#"]') ?? []) {
   const place = folder(link.pathname) === folder(location.pathname) && document.getElementById(link.hash.slice(1));
-  if (place) spots.set(place, link);
+  if (place) spots.set(place, [...(spots.get(place) ?? []), link]);
 }
 const inView = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    if (isIntersecting) spots.get(target)?.setAttribute('aria-current', 'true');
-    else spots.get(target)?.removeAttribute('aria-current');
+    for (const link of spots.get(target) ?? []) {
+      if (isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
   }
 }, { rootMargin: '-35% 0px -60%' });
 for (const place of spots.keys()) inView.observe(place);

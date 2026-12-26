@@ -36,6 +36,7 @@ html {
   scroll-padding-top: calc(var(--header) + .5rem);
   /* الحقل الذي يصل إليه الزائر بمفتاح «التالي» يقف فوق الزرين العائمين */
   scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: #10112a14;
 }
@@ -65,6 +66,8 @@ a { color: inherit; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 [hidden] { display: none !important; }
+/* نافذة تُغلق بحركة لا تلتقط لمسة ما تحتها */
+dialog:not([open]) { pointer-events: none; }
 [data-wrong] { color: var(--ember); }
 
 :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
@@ -101,7 +104,7 @@ p a, .list a, address a {
 .button.solid { border: 0; }
 .button.solid, .button:hover { background: var(--ink); color: #fff; }
 .button.solid:hover { background: #2b2d57; }
-.button:active { scale: .98; }
+.button:active { scale: .97; }
 .button svg { width: 1.2em; height: 1.2em; }
 
 .unseen {
@@ -116,6 +119,10 @@ p a, .list a, address a {
 /* يظهر كلما دخل الشاشة، نازلاً أو صاعداً. الصنفان من appear.ts، وبلا سكربت كل شيء ظاهر */
 .waits { opacity: 0; translate: 0 14px; }
 .shows { animation: appear .56s var(--out) calc(var(--i, 0) * 60ms) backwards; }
+[data-appear='lines'].shows { animation: none; }
+[data-appear='lines'].shows > * { animation: appear .56s var(--out) backwards; }
+[data-appear='lines'].shows > :nth-child(2) { animation-delay: 70ms; }
+[data-appear='lines'].shows > :nth-child(3) { animation-delay: 140ms; }
 @keyframes appear { from { opacity: 0; translate: 0 14px; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,19 +167,27 @@ body { top: 0 !important; }
 :lang(en) > body .ghost::after { content: 'Draw with powder'; }
 .touched .ghost::after { content: none; }
 
+@media (prefers-contrast: more) {
+  :root { --soft: #2c2e4a; }
+  main a:not(.button) { text-decoration-line: underline !important; }
+}
+
 /* التباين العالي يحذف ما رُسم بالتدرّجات: علامات الفتح والإغلاق ترسم نفسها بلون نصه على خلفيته */
 @media (forced-colors: active) {
   summary::after, header .toggle i, figure button::after, dialog .close::before { --ink: CanvasText; --ember: CanvasText; color: CanvasText; forced-color-adjust: none; }
   summary::after, header .toggle, figure button::after, dialog .close::before { background-color: Canvas !important; }
+  figure button::after { background-image: linear-gradient(CanvasText 0 0), linear-gradient(CanvasText 0 0) !important; outline-color: CanvasText !important; }
+  .frame::after { forced-color-adjust: none; }
 }
 
 @media print {
   @page { margin: 1.5cm; }
   body { background: none; }
-  body > :not(main), .art, .hole, main video { display: none !important; }
-  main :is(.waits, .shows, .text) { opacity: 1 !important; translate: none; animation: none; }
+  body > :not(main), .art, .hole, .fuse, main video, [data-powder]:not([data-powder='word']) { display: none !important; }
+  main :is(.waits, .shows, .shows > *, .text) { opacity: 1 !important; translate: none; animation: none; }
   main section { min-height: 0 !important; padding-top: 0 !important; }
   main .button.button { background: none; color: inherit; border: 1.5px solid; }
+  main .tag { color: inherit !important; }
   main header, h1, h2, h3 { break-after: avoid; }
   main header, li, tr, figure { break-inside: avoid; }
   /* الورقة لا تُنقر، فالعنوان يُطبع بجانب الرابط */

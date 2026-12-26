@@ -7,7 +7,7 @@ const art = Astro.slots.has('art');
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="wide">
     <div class:list={['top', { art }]}>
-      <header data-appear>
+      <header data-appear="lines">
         <p class="label">{label}</p>
         <h2 id={`${id}-title`} class:list={{ quiet }}>{title}</h2>
         {text && <p class="text" set:html={text} />}

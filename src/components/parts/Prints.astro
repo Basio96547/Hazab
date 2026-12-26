@@ -4,11 +4,13 @@ import Photo from '../Photo.astro';
 
 /** صور جنباً إلى جنب، كل واحدة بنسبتها. */
 type Props = Pick<PartOf<'gallery'>, 'items'>;
+const { items } = Astro.props;
+const sizes = items.length === 2 ? '(min-width: 80rem) 37rem, (min-width: 31rem) 47vw, 92vw' : '(min-width: 64rem) 19rem, (min-width: 48rem) 31vw, (min-width: 31rem) 46vw, 92vw';
 ---
 <div class="prints">
-  {Astro.props.items.map(({ image, caption }) => (
+  {items.map(({ image, caption }) => (
     <figure>
-      <Photo picture={image} sizes="(min-width: 64rem) 19rem, (min-width: 48rem) 31vw, (min-width: 31rem) 46vw, 92vw" />
+      <Photo picture={image} sizes={sizes} />
       <figcaption set:html={caption} />
     </figure>
   ))}

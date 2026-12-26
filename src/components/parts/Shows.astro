@@ -1,0 +1,30 @@
+---
+import type { PartOf } from '../../lib/pages';
+import Photo from '../Photo.astro';
+import VideoCard from '../VideoCard.astro';
+
+/** لقطات باسم أماكنها: المقطع يفتح صفحته، والصورة كما هي. */
+type Props = Pick<PartOf<'shows'>, 'items'>;
+const sizes = '(min-width: 48rem) 17rem, 46vw';
+---
+<ul data-appear="each">
+  {Astro.props.items.map((item) => (
+    <li>
+      {'video' in item ? <VideoCard slug={item.video} sizes={sizes} place={item.place} /> : (
+        <figure>
+          <Photo picture={item.image} sizes={sizes} />
+          <figcaption><strong>{item.place}</strong>{item.text}</figcaption>
+        </figure>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 13rem), 1fr)); gap: 1.75rem 1rem; margin-top: 1.5rem; }
+  ul :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  /* الإطار خارج النسبة كإطار المقطع، فتتساوى الارتفاعات */
+  figure :global(img) { box-sizing: content-box; width: calc(100% - 14px); margin-bottom: .6rem; border: 7px solid #fff; border-radius: 2px; box-shadow: var(--print); }
+  figcaption { color: var(--soft); font-size: .92rem; line-height: 1.7; }
+  strong { display: block; color: var(--ink); font-size: 1.08rem; line-height: 1.5; }
+</style>

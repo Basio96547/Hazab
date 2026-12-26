@@ -28,6 +28,11 @@ const { caption, head, rows } = Astro.props;
     th, td { padding: .4rem 0; border: 0; }
     tbody th { font-size: 1.05rem; }
     td { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--faint); text-align: end; }
-    td::before { content: attr(data-name); flex: none; color: var(--ink); font-weight: 700; }
+    td::before { content: attr(data-name); color: var(--ink); font-weight: 700; }
+  }
+  @media print {
+    table { font-size: .8rem; }
+    th, td { padding: .4rem; }
+    thead th { white-space: normal; }
   }
 </style>

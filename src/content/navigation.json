@@ -13,6 +13,11 @@
         "href": "/#services"
       },
       {
+        "text": "أعمالنا",
+        "href": "/projects/",
+        "only": "phone"
+      },
+      {
         "text": "عروض الألعاب النارية",
         "href": "/fireworks-shows/"
       },
@@ -25,8 +30,19 @@
         "href": "/weddings/"
       },
       {
+        "text": "المناسبات",
+        "href": "/#events",
+        "only": "phone"
+      },
+      {
+        "text": "المعرض",
+        "href": "/#gallery",
+        "only": "phone"
+      },
+      {
         "text": "اتصل بنا",
-        "href": "/contact/"
+        "href": "/contact/",
+        "only": "desk"
       }
     ],
     "groups": [
@@ -56,15 +72,18 @@
         "links": [
           {
             "text": "أعمالنا",
-            "href": "/projects/"
+            "href": "/projects/",
+            "only": "desk"
           },
           {
             "text": "المناسبات",
-            "href": "/#events"
+            "href": "/#events",
+            "only": "desk"
           },
           {
             "text": "المعرض",
-            "href": "/#gallery"
+            "href": "/#gallery",
+            "only": "desk"
           },
           {
             "text": "السلامة",
@@ -77,6 +96,10 @@
         ]
       }
     ],
+    "last": {
+      "text": "اتصل بنا",
+      "href": "/contact/"
+    },
     "nav": "التنقل الرئيسي",
     "other": {
       "text": "English",
@@ -241,6 +264,11 @@
         "href": "/about/"
       },
       {
+        "text": "Projects",
+        "href": "/projects/",
+        "only": "phone"
+      },
+      {
         "text": "Fireworks Shows",
         "href": "/fireworks-shows/"
       },
@@ -250,7 +278,8 @@
       },
       {
         "text": "Contact",
-        "href": "/contact/"
+        "href": "/contact/",
+        "only": "desk"
       }
     ],
     "groups": [
@@ -280,7 +309,8 @@
         "links": [
           {
             "text": "Projects",
-            "href": "/projects/"
+            "href": "/projects/",
+            "only": "desk"
           },
           {
             "text": "Safety",
@@ -293,6 +323,10 @@
         ]
       }
     ],
+    "last": {
+      "text": "Contact",
+      "href": "/contact/"
+    },
     "nav": "Main navigation",
     "other": {
       "text": "العربية",

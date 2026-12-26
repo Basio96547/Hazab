@@ -24,7 +24,7 @@ const { items, columns = 3, beside = false } = Astro.props;
   {items.map(({ icon, title, text, tags, tag, level, href, more, number }) => {
     const Heading = level === 2 ? 'h2' : 'h3';
     return (
-      <article data-appear>
+      <article data-appear="each">
         {icon && (
           <span class:list={['mark', { emblem: typeof icon !== 'string' }]}>
             {typeof icon === 'string'
@@ -53,7 +53,7 @@ const { items, columns = 3, beside = false } = Astro.props;
   :is(h2, h3) a { text-decoration: underline var(--orange) 2px; text-underline-offset: .35em; }
   .number { border-top: 1px solid var(--faint); padding-top: .6rem; }
   .button { margin-top: 1rem; }
-  p { margin-top: .7rem; color: var(--soft); font-size: .92rem; }
+  p { margin-top: .7rem; color: var(--soft); font-size: var(--text, .92rem); }
   ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
   li { padding: .2rem .65rem; border: 1px solid var(--line); border-radius: 3px; font-size: .74rem; font-weight: 700; }
 

@@ -10,11 +10,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-save]')
   const status = form.querySelector<HTMLElement>('[role="status"]');
   const button = form.querySelector('button');
   const { save = '', chat, done = '' } = form.dataset;
+  const number = form.querySelector<HTMLInputElement>('[type="tel"]');
+  /** سبب الرفض تحت الحقل نفسه: الصفحة تصعد إليه، وسطر الحالة يبقى تحت الشاشة */
+  const wrong = number?.nextElementSibling?.matches('[data-wrong]') ? number.nextElementSibling : null;
   let busy = false;
 
-  const say = (message: string, link?: string, wrong = false): void => {
+  const say = (message: string, link?: string, failed = false): void => {
     if (!status) return;
-    status.toggleAttribute('data-wrong', wrong);
+    status.toggleAttribute('data-wrong', failed);
     status.textContent = message;
     if (!link) return;
     // متصفح سناب أو انستقرام قد يمنع الفتح التلقائي، فالرابط يبقى تحت الرسالة
@@ -36,12 +39,17 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-save]')
     }
   };
 
+  number?.addEventListener('input', () => {
+    number.ariaInvalid = null;
+    wrong?.toggleAttribute('hidden', true);
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy) return;
-    const number = form.querySelector<HTMLInputElement>('[type="tel"]');
     if (number && !phone(number.value)) {
-      say('رقم الجوال غير صالح', undefined, true);
+      if (wrong) wrong.toggleAttribute('hidden', false);
+      else say('رقم الجوال غير صالح', undefined, true);
+      number.ariaInvalid = 'true';
       number.focus();
       return;
     }

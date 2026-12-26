@@ -15,6 +15,7 @@ export function pictures(page: Page): Picture[] {
       case 'photo': return [part.image];
       case 'gallery': case 'effects': return part.items.map(({ image }) => image);
       case 'videos': return part.items.map((slug) => video(slug).image);
+      case 'shows': return part.items.map((item) => ('video' in item ? video(item.video).image : item.image));
       default: return [];
     }
   });

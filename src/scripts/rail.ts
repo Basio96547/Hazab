@@ -1,4 +1,4 @@
-import { calm } from './calm';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** مهلة كل تقدّم، وما ينتظره بعد أن يلمس الزائر الشريط */
 const PAUSE = 2600;
@@ -39,8 +39,8 @@ class ScrollRail extends HTMLElement {
   #playAlone(track: HTMLElement): void {
     const play = this.querySelector<HTMLButtonElement>('[data-play]');
     if (!play) return;
-    play.hidden = calm;
-    if (calm) return;
+    play.hidden = still;
+    if (still) return;
     play.addEventListener('click', () => {
       const stopped = play.ariaPressed !== 'true';
       play.ariaPressed = String(stopped);

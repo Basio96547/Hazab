@@ -18,7 +18,7 @@ const { id, content } = Astro.props;
 ---
 <Section id={id} label={content.label} title={content.title} text={content.text}>
   {content.filters && (
-    <div class="filters" role="group" aria-label="تصفية معرض الصور" data-filters>
+    <div class="filters" data-appear role="group" aria-label="تصفية معرض الصور" data-filters>
       {content.filters.map(({ key, text }, index) => (
         <button type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{text}</button>
       ))}
@@ -26,7 +26,7 @@ const { id, content } = Astro.props;
   )}
   <Rail label={content.label} previous="الصورة السابقة" next="الصورة التالية" size="photo">
     {content.items.map(({ category, tag, title, caption, image }) => (
-      <figure data-category={category}>
+      <figure data-category={category} data-appear>
         <button type="button" data-photo={image.src} data-caption={caption}>
           <span class="tag">{tag}</span>
           <Photo picture={image} sizes="(min-width: 56.2rem) 18rem, (min-width: 40rem) 30vw, 60vw" />
@@ -47,6 +47,10 @@ const { id, content } = Astro.props;
 
   figure { position: relative; border: 7px solid #fff; border-radius: 4px; background: #fff; box-shadow: var(--print); overflow: hidden; }
   figure button { display: block; width: 100%; cursor: zoom-in; }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    figure button { transition: scale .18s var(--out); }
+    figure button:active { scale: .97; }
+  }
   figure :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: scale .8s var(--out); }
   figure:hover :global(img) { scale: 1.04; }
   .tag { position: absolute; inset-block-start: .6rem; inset-inline-start: .6rem; z-index: 1; padding: .3rem .8rem; border-radius: 2px; background: #10112ae0; color: #fff; font-size: .75rem; font-weight: 700; }
@@ -70,5 +74,10 @@ const { id, content } = Astro.props;
     figcaption { font-size: .95rem; }
     figure:not(:hover, :focus-within) figcaption { opacity: 0; }
     figure:not(:hover, :focus-within) button::after { opacity: 0; }
+  }
+  /* على الورق: الصورة كاملة، وتحتها عنوانها */
+  @media print {
+    figure button::after { content: none; }
+    figcaption { position: static; padding: .4rem 0 0; background: none; color: inherit; opacity: 1; }
   }
 </style>

@@ -8,10 +8,11 @@ interface Props { lang?: 'en' | undefined }
 const text = words(Astro.props.lang);
 const path = Astro.url.pathname;
 /** يُعلَّم رابط الصفحة المفتوحة، واسم المجموعة التي هو فيها */
-const here = (href: string) => (href === path ? 'page' : href === '/projects/' && path.startsWith('/projects/video/') ? 'true' : undefined);
+const here = (href: string) => (href === path ? 'page' : href === '/projects/' && path.startsWith('/projects/') ? 'true' : undefined);
 /** الرئيسية وحدها مكتوبة باللغتين، وغيرها تُترجم في مكانها */
 const written = ['/', '/en/'].includes(path);
 let order = 0;
+// في القائمة روابط لها مكانان: `phone` مكانه على الجوال و`desk` على الحاسوب، فيبقى ترتيب القراءة كما يُرى
 ---
 <script is:inline define:vars={{ key: `story-seen:${story.id}` }}>
   // من شاهد الحالة قبل اليوم يرى حلقتها هادئة من أول رسم
@@ -29,15 +30,16 @@ let order = 0;
     <a class="name" href="/" translate="no" aria-label={Astro.props.lang ? company.english.name : company.name}><span class="full">{company.name}</span><span class="short">هضاب</span></a>
     <nav id="menu" popover aria-label={text.nav}>
       {path !== '/' && <a href="/" style={`--i:${order++}`}>{text.home}</a>}
-      {text.main.map(({ text: name, href }) => <a class:list={{ spare: path !== '/' && href === '/weddings/' }} href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
+      {text.main.map(({ text: name, href, only }) => <a class:list={[only, { spare: path !== '/' && href === '/weddings/' }]} href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
       {text.groups.map(({ title, links }, index) => (
         <>
           <button type="button" class="more" popovertarget={`more-${index}`}>{title}</button>
           <div id={`more-${index}`} popover data-more>
-            {links.map(({ text: name, href }) => <a href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
+            {links.map(({ text: name, href, only }) => <a class={only} href={href} aria-current={here(href)} style={`--i:${order++}`}>{name}</a>)}
           </div>
         </>
       ))}
+      <a class="phone" href={text.last.href} aria-current={here(text.last.href)} style={`--i:${order++}`}>{text.last.text}</a>
       <a class="other" href={text.other.href} lang={text.other.lang} hreflang={text.other.lang} style={`--i:${order++}`}>{text.other.text}</a>
       <div class="quick">
         <a class="button solid" {...chat(text.hello)}><Icon name="whatsapp" />{text.whatsapp}</a>
@@ -81,9 +83,9 @@ let order = 0;
   .toggle i { width: 24px; height: 16px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; transition: background-size .2s; }
   .toggle i::before, .toggle i::after { content: ''; display: block; height: 2px; background: var(--ink); transition: translate .26s, rotate .26s; }
   .toggle i::after { margin-top: 12px; }
-  :global(html:has(#menu:popover-open)) .toggle i { background-size: 0 2px; }
-  :global(html:has(#menu:popover-open)) .toggle i::before { translate: 0 7px; rotate: 45deg; }
-  :global(html:has(#menu:popover-open)) .toggle i::after { translate: 0 -7px; rotate: -45deg; }
+  :global(html:has(#menu:is(:popover-open, .open))) .toggle i { background-size: 0 2px; }
+  :global(html:has(#menu:is(:popover-open, .open))) .toggle i::before { translate: 0 7px; rotate: 45deg; }
+  :global(html:has(#menu:is(:popover-open, .open))) .toggle i::after { translate: 0 -7px; rotate: -45deg; }
 
   .more::after { content: ''; width: .38rem; height: .38rem; margin-top: -.2rem; border: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 
@@ -113,21 +115,24 @@ let order = 0;
       clip-path: inset(0 0 100%);
       transition: opacity .35s, clip-path .5s cubic-bezier(.4, 0, .2, 1), overlay .5s allow-discrete, display .5s allow-discrete;
     }
-    nav:popover-open { display: flex; flex-direction: column; opacity: 1; clip-path: inset(0 -3rem -4rem); }
-    @starting-style { nav:popover-open { opacity: 0; clip-path: inset(0 0 100%); } }
+    nav:is(:popover-open, .open) { display: flex; flex-direction: column; opacity: 1; clip-path: inset(0 -3rem -4rem); }
+    @starting-style { nav:is(:popover-open, .open) { opacity: 0; clip-path: inset(0 0 100%); } }
     nav::backdrop { inset: calc(var(--header) + env(safe-area-inset-top)) 0 0; background: #eceef180; opacity: 0; transition: opacity .4s, overlay .5s allow-discrete, display .5s allow-discrete; }
     nav:popover-open::backdrop { opacity: 1; }
     @starting-style { nav:popover-open::backdrop { opacity: 0; } }
+    @supports not selector(:popover-open) { nav:not(.open) { display: none; } }
     nav > div:not(.quick) { display: contents; color: inherit; }
     nav a:not(.button) { flex: none; display: flex; align-items: center; min-height: 3.6rem; padding-inline: 1rem; border-radius: 3px; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
     nav a:not(.button):active { background: #10112a0f; }
-    nav [aria-current] { box-shadow: inset 4px 0 var(--orange); color: var(--ink); }
+    nav [aria-current]:not(.button) { border-radius: 14px; background: #10112a0f; color: var(--ink); }
+    nav a.desk:not(.button) { display: none; }
     @media (prefers-reduced-motion: no-preference) {
-      nav:popover-open a:not(.button) { animation: drop .5s var(--out) calc(min(var(--i), 8) * 50ms + 120ms) backwards; }
+      nav:is(:popover-open, .open) a:not(.button) { animation: drop .5s var(--out) calc(min(var(--i), 8) * 50ms + 120ms) backwards; }
     }
-    .quick { position: sticky; bottom: 0; display: grid; grid-template-columns: 1.4fr 1fr; gap: .6rem; padding: .9rem 0 .75rem; background: linear-gradient(transparent, #f0f2f5 32%); }
-    .quick a { padding-block: .7rem; font-size: 1rem; }
-    :global(html:has(#menu:popover-open)) { overflow: hidden; }
+    .quick { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: .6rem; padding: .9rem 0 .75rem; background: linear-gradient(transparent, #f0f2f5 32%); }
+    .quick a { flex: 1 1 4rem; padding: .7rem .5rem; font-size: 1rem; }
+    .quick .solid { flex: 1.4 1 5.6rem; }
+    :global(html:has(#menu:is(:popover-open, .open))) { overflow: hidden; }
   }
   /* على الجوال تكفي حلقة الشعار */
   @media (max-width: 37.5rem) { .nudge { display: none; } }
@@ -137,13 +142,14 @@ let order = 0;
   @media (min-width: 80rem) { .short { display: none; } }
 
   @media (min-width: 72rem) {
-    .toggle, .quick, nav a.other { display: none; }
+    .toggle, .quick, nav a:is(.other, .phone) { display: none; }
     .logo { margin-inline-end: .15rem; }
-    nav { position: static; display: flex; align-items: center; justify-content: center; flex: 1; gap: .1rem; width: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+    nav { position: static; display: flex; align-items: center; flex: 1; gap: .1rem; width: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
     nav a, .more { display: flex; align-items: center; gap: .35rem; padding: .5rem .55rem; color: var(--soft); font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    nav a:is(:hover, [aria-current]), .more:is(:hover, :has(+ :popover-open), :has(+ div [aria-current])) { background: linear-gradient(var(--orange) 0 0) 50% calc(100% - .2rem) / calc(100% - 1.1rem) 2px no-repeat; color: var(--ink); }
+    nav a:is(:hover, [aria-current]), .more:is(:hover, :has(+ :is(:popover-open, .open)), :has(+ div [aria-current])) { background: linear-gradient(var(--orange) 0 0) 50% calc(100% - .2rem) / calc(100% - 1.1rem) 2px no-repeat; color: var(--ink); }
     [data-more] { position: fixed; inset: auto; min-width: 11.5rem; padding: .4rem; border: 2px solid var(--ink); border-radius: 3px; background: #fff; box-shadow: 0 18px 40px #10112a29; }
-    [data-more]:popover-open { display: block; }
+    [data-more]:is(:popover-open, .open) { display: block; }
+    @supports not selector(:popover-open) { [data-more]:not(.open) { display: none; } }
   }
   /* رابط الرئيسية يأخذ مكانه في الصفحات الداخلية، ويبقى في قائمة الجوال */
   @media (min-width: 72rem) and (max-width: 89.99rem) { nav .spare { display: none; } }

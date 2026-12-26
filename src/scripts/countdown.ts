@@ -1,9 +1,9 @@
 /** عدّاد أقرب مناسبة، والأيام المتبقية لما بعدها. يتوقف حين يخرج من الشاشة. */
-import { booking, day, daysTo, upcoming, type Occasion } from '../lib/season';
+import { booking, day, daysTo, upcoming, type Dates, type Occasion } from '../lib/season';
 
 const card = document.querySelector<HTMLElement>('[data-countdown]');
 const items = card?.parentElement?.querySelectorAll<HTMLAnchorElement>('[data-date]:not([data-countdown])') ?? [];
-const { first, next } = upcoming(card?.dataset['countdown']);
+const { first, next } = upcoming(JSON.parse(card?.dataset['dates'] ?? '[]') as Dates, card?.dataset['countdown']);
 
 function put(within: ParentNode, texts: Record<string, string>): void {
   for (const [name, text] of Object.entries(texts)) for (const place of within.querySelectorAll(`[data-put="${name}"]`)) place.textContent = text;
@@ -11,9 +11,9 @@ function put(within: ParentNode, texts: Record<string, string>): void {
 const live = (place: Element | null, value: string): void => void place?.setAttribute('data-live', value);
 
 /** مرّت مناسبة بعد آخر بناء للموقع: تحل محلها التي بعدها. */
-function replace(box: HTMLElement, { emoji, name, date, note, href, approximate, leadNote: lead }: Occasion): void {
+function replace(box: HTMLElement, { emoji, name, date, note, href, hijri, leadNote: lead }: Occasion): void {
   put(box, { emoji, name, note, lead, date: day(date) });
-  box.querySelector('[data-put="approximate"]')?.toggleAttribute('hidden', !approximate);
+  box.querySelector('[data-put="approximate"]')?.toggleAttribute('hidden', !hijri);
   const [chat, details] = box.querySelectorAll('a');
   if (chat) chat.href = chat.href.replace(/text=.*/, `text=${encodeURIComponent(booking(name))}`);
   if (details) details.href = href;

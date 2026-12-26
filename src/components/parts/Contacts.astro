@@ -18,10 +18,10 @@ type Props = Pick<PartOf<'contacts'>, 'items'>;
 </div>
 
 <style>
-  .contacts { display: grid; gap: .8rem; }
+  .contacts { display: grid; gap: .8rem; overflow-wrap: anywhere; }
   .box { display: flex; gap: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--faint); border-radius: 3px; background: var(--sheet); }
   .box > :global(svg) { margin-top: .2rem; color: var(--ember); }
-  h3 { font-size: 1.05rem; }
+  h3 { font-size: 1.17rem; }
   p { color: var(--soft); line-height: 1.85; }
   .social { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
   .social a { padding: .5rem .95rem; border: 1.5px solid var(--line); border-radius: 3px; font-size: .85rem; text-decoration: none; }
@@ -29,7 +29,7 @@ type Props = Pick<PartOf<'contacts'>, 'items'>;
   /* دعوة المحادثة بجانب البطاقات */
   @media (min-width: 48rem) {
     :global(.block:has(> .contacts)) { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: 2.4rem; }
-    :global(.block:has(> .contacts) > h2) { grid-column: 1 / -1; }
+    :global(.block:has(> .contacts) > :is(h2, header)) { grid-column: 1 / -1; }
     :global(.contacts + .booking) { margin-top: 0; }
   }
 </style>

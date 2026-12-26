@@ -4,7 +4,7 @@ const { items } = Astro.props;
 ---
 <div class="grid">
   {items.map(({ title, text }) => (
-    <article data-appear>
+    <article data-appear="each">
       <h3>{title}</h3>
       <p set:html={text} />
     </article>
@@ -23,7 +23,7 @@ const { items } = Astro.props;
   }
   /* رقم كبير باهت خلف النص. زينة في الـCSS، فلا يدخل نص الصفحة */
   article::before {
-    content: counter(number, decimal-leading-zero) / '';
+    content: counter(number, decimal-leading-zero);
     position: absolute;
     inset: -1.25rem auto auto .35rem;
     background: linear-gradient(#10112a20, #10112a02 85%) text;
@@ -39,4 +39,6 @@ const { items } = Astro.props;
   p { margin-top: .6rem; color: var(--soft); font-size: .92rem; }
   @media (min-width: 40rem) { article { flex-basis: calc((100% - 2.4rem) / 2); } }
   @media (min-width: 64rem) { article { flex-basis: calc((100% - 4.81rem) / 3); } }
+  /* لا يقرؤه قارئ الشاشة، والمتصفح القديم يرفض هذه الكتابة فيبقى له الرقم */
+  @supports (content: 'a' / 'b') { article::before { content: counter(number, decimal-leading-zero) / ''; } }
 </style>

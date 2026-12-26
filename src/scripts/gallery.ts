@@ -1,4 +1,6 @@
 /** معاينة صور المعرض وتصفيتها. */
+import { calm } from './calm';
+
 const box = document.querySelector<HTMLDialogElement>('#lightbox');
 const image = new Image();
 const caption = box?.querySelector('figcaption');
@@ -53,10 +55,9 @@ for (const group of document.querySelectorAll<HTMLElement>('[data-filters]')) {
       for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
       for (const figure of track?.querySelectorAll<HTMLElement>('figure') ?? []) {
         figure.hidden = wanted !== 'all' && figure.dataset['category'] !== wanted;
+        if (!figure.hidden && !calm) figure.animate({ opacity: [0, 1], translate: ['0 16px', '0 0'], scale: [0.95, 1] }, { duration: 500, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       }
       track?.scrollTo({ left: 0, behavior: 'instant' });
     });
   }
 }
-
-export {};

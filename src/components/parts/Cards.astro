@@ -4,13 +4,13 @@ import CardGrid from '../Cards.astro';
 import Icon from '../Icon.astro';
 
 /** بطاقات بأيقونة، أو صناديق بعمودين حين يكون نصها أطول. */
-interface Props extends Pick<PartOf<'cards'>, 'items'> { columns?: 2 | undefined }
-const { items, columns } = Astro.props;
+interface Props extends Pick<PartOf<'cards'>, 'items'> { columns?: 2 | undefined; large?: true | undefined }
+const { items, columns, large } = Astro.props;
 ---
 {columns === 2 ? (
   <div class="boxes">
     {items.map(({ icon, title, text }) => (
-      <div class="box" data-appear>
+      <div class="box" data-appear="each">
         {icon && <Icon name={icon} />}
         <div>
           <h3 set:html={title} />
@@ -19,15 +19,16 @@ const { items, columns } = Astro.props;
       </div>
     ))}
   </div>
-) : <div class="cards"><CardGrid items={items} /></div>}
+) : <div class:list={['cards', { large }]}><CardGrid items={items} /></div>}
 
 <style>
-  .cards { margin-block: 1.25rem; }
+  .cards { --text: .95rem; margin-block: 1.25rem; }
+  .large { --text: 1rem; }
   .boxes { display: grid; gap: 1rem; margin-block: 1.25rem; }
   .box { display: flex; gap: 1rem; padding: 1.25rem; border: 1px solid var(--faint); border-radius: 3px; background: var(--sheet); }
   .box > :global(svg) { margin-top: .15rem; color: var(--ember); }
   .box > div { min-width: 0; }
   h3 { font-size: 1.1rem; line-height: 1.5; }
   p { margin-top: .6rem; color: var(--soft); line-height: 1.85; }
-  @media (min-width: 48rem) { .boxes { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 48rem) { .boxes { grid-template-columns: 1fr 1fr; } .large { --text: 1.0625rem; } }
 </style>

@@ -11,7 +11,7 @@ const copy = list
   .replace(/ alt="[^"]*"/g, ' alt=""')
   .replace(/>([^<]*[^<\s][^<]*)</g, (_, text: string) => `><i data-text="${text.replaceAll('"', '&quot;')}"></i><`);
 ---
-<div class:list={['marquee', { always }]} role="group" aria-label={label} tabindex={always ? undefined : 0} data-moving style={`--time:${seconds}s`}>
+<div class:list={['marquee', { always }]} role="group" aria-label={label} tabindex={always ? undefined : 0} data-moving data-appear={always ? '' : undefined} style={`--time:${seconds}s`}>
   <div class="view">
     <div class="track">
       <ul set:html={list} />

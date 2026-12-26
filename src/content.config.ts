@@ -23,7 +23,7 @@ const card = z.strictObject({
 /** `question` في العنوان: سؤال يُعلن لجوجل، وجوابه ما تحته */
 const part = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('head'), title: z.string(), id: z.string().optional(), label: z.string().optional(), text: z.string().optional() }),
-  z.strictObject({ type: z.literal('title'), level: z.union([z.literal(2), z.literal(3)]), text: z.string(), small: z.literal(true).optional(), id: z.string().optional(), hidden: z.literal(true).optional(), question: z.literal(true).optional() }),
+  z.strictObject({ type: z.literal('title'), level: z.union([z.literal(2), z.literal(3)]), text: z.string(), small: z.literal(true).optional(), minor: z.literal(true).optional(), id: z.string().optional(), hidden: z.literal(true).optional(), question: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('text'), text: z.string(), small: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('list'), items: z.array(z.string()), ordered: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('photo'), image: picture, caption: z.string().optional() }),
@@ -32,7 +32,7 @@ const part = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('questions'), items: z.array(z.strictObject({ question: z.string(), answer: z.string() })) }),
   z.strictObject({ type: z.literal('booking'), level: z.literal(3).optional(), title: z.string(), id: z.string().optional(), text: z.array(z.string()), actions: z.array(action) }),
   z.strictObject({ type: z.literal('actions'), items: z.array(action) }),
-  z.strictObject({ type: z.literal('cards'), columns: z.literal(2).optional(), items: z.array(card) }),
+  z.strictObject({ type: z.literal('cards'), columns: z.literal(2).optional(), large: z.literal(true).optional(), items: z.array(card) }),
   z.strictObject({ type: z.literal('effects'), items: z.array(z.strictObject({ image: picture, title: z.string(), text: z.string(), tag: z.string().optional() })) }),
   z.strictObject({ type: z.literal('badges'), items: z.array(z.strictObject({ icon: z.string(), text: z.string() })) }),
   z.strictObject({ type: z.literal('notice'), text: z.array(z.string()) }),
@@ -40,6 +40,7 @@ const part = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('clients'), cities: z.literal(true).optional() }),
   z.strictObject({ type: z.literal('stats'), items: stats }),
   z.strictObject({ type: z.literal('videos'), items: z.array(z.string()), featured: z.string().optional() }),
+  z.strictObject({ type: z.literal('shows'), items: z.array(z.union([z.strictObject({ place: z.string(), video: z.string() }), z.strictObject({ place: z.string(), text: z.string(), image: picture })])) }),
   z.strictObject({ type: z.literal('table'), caption: z.string(), head: z.array(z.string()), rows: z.array(z.array(z.string())) })
     .refine(({ head, rows }) => rows.every((row) => row.length === head.length), 'صف في الجدول لا يساوي عدد أعمدته'),
   z.strictObject({ type: z.literal('poster'), image: picture, caption: z.string(), facts: z.array(z.tuple([z.string(), z.string()])), text: z.array(z.string()) }),
@@ -85,8 +86,8 @@ const pages = defineCollection({
     /** جملة الصفحة تحت الشعار في التذييل */
     footer: z.string().optional(),
     sections: z.array(z.union([
-      z.strictObject({ id: z.string().optional(), blocks: z.array(z.strictObject({ id: z.string().optional(), rule: z.literal(true).optional(), parts: z.array(part) })) }),
-      z.strictObject({ countdown: z.string().refine((key) => season.dates.some((date) => date.key === key), 'لا مناسبة بهذا الاسم في countdown.json'), label: z.string(), title: z.string(), text: z.string() }),
+      z.strictObject({ id: z.string().optional(), blocks: z.array(z.strictObject({ id: z.string().optional(), rule: z.literal(true).optional(), center: z.literal(true).optional(), parts: z.array(part) })) }),
+      z.strictObject({ countdown: z.string().refine((key) => season.occasions.some((occasion) => occasion.key === key), 'لا مناسبة بهذا الاسم في countdown.json'), label: z.string(), title: z.string(), text: z.string() }),
     ])),
     updated: z.iso.date(),
     published: z.iso.date().optional(),

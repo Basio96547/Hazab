@@ -20,6 +20,7 @@ import Prints from '../parts/Prints.astro';
 import Quiz from '../parts/Quiz.astro';
 import Reminder from '../parts/Reminder.astro';
 import Request from '../parts/Request.astro';
+import Shows from '../parts/Shows.astro';
 import Table from '../parts/Table.astro';
 import Videos from '../parts/Videos.astro';
 
@@ -30,7 +31,7 @@ interface Props { items: Part[] }
   switch (part.type) {
     case 'head':
       return (
-        <header>
+        <header data-appear="lines">
           {part.label && <p class="label">{part.label}</p>}
           <h2 id={part.id}>{part.title}</h2>
           {part.text && <p class="intro" set:html={part.text} />}
@@ -38,7 +39,7 @@ interface Props { items: Part[] }
       );
     case 'title': {
       const Heading = `h${part.level}` as const;
-      return <Heading id={part.id} class:list={{ unseen: part.hidden, group: part.small }} set:html={part.text} />;
+      return <Heading id={part.id} class:list={{ unseen: part.hidden, group: part.small, minor: part.minor }} set:html={part.text} />;
     }
     case 'text': return <p class:list={['text', { small: part.small }]} set:html={part.text} />;
     case 'list': {
@@ -47,7 +48,7 @@ interface Props { items: Part[] }
     }
     case 'photo':
       return (
-        <figure class:list={{ tall: part.image.height > part.image.width }}>
+        <figure class:list={{ tall: part.image.height > part.image.width }} data-appear>
           <Photo picture={part.image} sizes="(min-width: 45rem) 680px, 92vw" />
           {part.caption && <figcaption set:html={part.caption} />}
         </figure>
@@ -63,13 +64,14 @@ interface Props { items: Part[] }
     case 'actions': return <p class="actions" data-booking>{part.items.map((action) => <Action {...action} />)}</p>;
     case 'questions': return <Questions items={part.items} />;
     case 'clients': return <ClientStrip cities={part.cities} />;
-    case 'stats': return <Stats items={part.items} />;
+    case 'stats': return <Stats items={part.items} centred />;
     case 'gallery': return <Prints items={part.items} />;
     case 'links': return <Links items={part.items} />;
     case 'booking': return <Booking {...part} />;
-    case 'cards': return <Cards items={part.items} columns={part.columns} />;
+    case 'cards': return <Cards items={part.items} columns={part.columns} large={part.large} />;
     case 'effects': return <Effects items={part.items} />;
     case 'videos': return <Videos items={part.items} featured={part.featured} />;
+    case 'shows': return <Shows items={part.items} />;
     case 'table': return <Table {...part} />;
     case 'poster': return <Poster {...part} />;
     case 'areas': return <Areas items={part.items} />;
@@ -89,6 +91,7 @@ interface Props { items: Part[] }
   header h2 { margin-block: .35rem 0; font-size: clamp(1.65rem, 3.3vw, 3rem); line-height: 1.42; }
   .intro { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.075rem; line-height: 1.75; }
   h3 { margin-block: 1.5rem .75rem; font-size: 1.1rem; line-height: 1.5; }
+  .minor { font-size: 1.5rem; }
   /* عنوان مجموعة صغير بعده خط */
   .group { display: flex; align-items: center; gap: .6rem; margin-block: 2.5rem 0; font-size: 1.05rem; }
   .group::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to left, var(--faint), transparent); }
@@ -96,7 +99,6 @@ interface Props { items: Part[] }
   .small { margin-top: .6rem; }
   .list { padding-inline-start: 1.5rem; }
   .list li { margin-bottom: .65rem; }
-  .list li::marker { color: var(--ember); }
   ul.list { list-style: disc; }
   /* مساحة لمس أعلى من السطر، ولا تغيّر ارتفاعه */
   .list :global(a) { padding-block: .7rem; }
@@ -112,9 +114,9 @@ interface Props { items: Part[] }
   .notice { margin-block: 1.5rem; border-inline-start: 4px solid var(--orange); padding: 1rem 1.15rem; background: var(--sheet); color: var(--soft); font-size: .92rem; line-height: 1.85; }
   .notice p + p { margin-top: .75rem; }
   .notice :global(strong) { color: var(--ink); }
-  .chips li { flex: 1 1 230px; display: grid; gap: .15rem; padding: .7rem 1rem; border: 1.5px solid var(--line); border-radius: 3px; }
+  .chips li { flex: 1 1 230px; display: grid; align-content: start; gap: .15rem; padding: .7rem 1rem; border: 1.5px solid var(--line); border-radius: 3px; }
   .chips strong { font-size: .98rem; line-height: 1.5; }
   .chips span { color: var(--soft); font-size: .82rem; }
-  .chips span:first-child { color: var(--ember); font-size: .75rem; font-weight: 700; }
+  .chips span:first-child { color: var(--ink); font-size: .75rem; font-weight: 700; }
   @media (min-width: 48rem) { .text, .list { font-size: 1.0625rem; } }
 </style>

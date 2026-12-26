@@ -51,12 +51,14 @@ const { badge, story, office } = about;
   figure > :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   figcaption { position: absolute; inset: auto 1.25rem 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 3px; background: #f7f8faf0; font-size: .92rem; text-align: center; }
   figcaption strong { display: block; font-size: 1.5rem; font-weight: 800; }
-  address { display: grid; gap: .3rem 2.5rem; font-style: normal; }
+  address { display: grid; gap: .3rem 2.5rem; font-style: normal; overflow-wrap: anywhere; }
   address strong { color: var(--ink); }
   .note { margin-top: .9rem; font-size: .95rem; }
-  ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
+  ul + p { text-align: center; }
   ul a { display: block; padding: .6rem 1.35rem; border: 1.5px solid var(--line); border-radius: 3px; color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; transition: background-color .2s, color .2s; }
   ul a:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) { ul a:active { scale: .97; } }
   @media (min-width: 57rem) {
     .story { grid-template-columns: 1fr 1fr; }
     address { grid-template-columns: 1fr 1fr; }

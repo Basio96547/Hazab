@@ -61,8 +61,8 @@ if (!scene) throw new Error(`لا مشهد باسم ${art} في scenes.json`);
   .label { color: var(--ink); }
   h1 { margin-block: .35em .5em; font-size: clamp(1.65rem, 7vw, 2.3rem); line-height: 1.42; }
   .lead, .where { font-size: 1.075rem; line-height: 1.85; }
-  .lead + .lead, .where { margin-top: .8rem; }
-  .where { color: var(--soft); font-size: 1rem; }
+  .lead + .lead { margin-top: .8rem; }
+  .where { margin-top: 1.5rem; color: var(--soft); font-size: 1rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
   .actions :global(a) { flex: 1 1 100%; }
 

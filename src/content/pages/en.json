@@ -171,7 +171,12 @@
                   "text": "Colored smoke and stage lighting effects to complement pyrotechnic displays."
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "center": true,
+          "parts": [
             {
               "type": "text",
               "text": "Learn about our <a href=\"/safety/\">safety standards and permit process</a>, or visit our <a href=\"/\">Riyadh</a> and <a href=\"/jeddah/\">Jeddah</a> service pages."
@@ -389,11 +394,7 @@
                   ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "parts": [
+            },
             {
               "type": "booking",
               "title": "Ready for Your Next Event?",

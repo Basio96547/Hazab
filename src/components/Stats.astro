@@ -1,8 +1,9 @@
 ---
 /** أرقام الصفحة: كل رقم فوق خط، وتحته ما يعدّه. */
-interface Props { items: { value: string; label: string }[] }
+/** `centred`: في وسط الصفحة، أكبر وبلا خط */
+interface Props { items: { value: string; label: string }[]; centred?: boolean }
 ---
-<ul>{Astro.props.items.map(({ value, label }) => <li><strong set:html={value} /><span set:html={label} /></li>)}</ul>
+<ul class:list={{ centred: Astro.props.centred }}>{Astro.props.items.map(({ value, label }) => <li><strong set:html={value} /><span set:html={label} /></li>)}</ul>
 
 <style>
   ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin-top: 2.2rem; }
@@ -10,4 +11,8 @@ interface Props { items: { value: string; label: string }[] }
   strong { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.4; }
   span { color: var(--soft); font-size: .8rem; }
   @media (min-width: 51.3rem) { ul { display: flex; flex-wrap: wrap; gap: 1rem 1.7rem; } }
+  .centred { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-block: 0 3rem; text-align: center; }
+  .centred li { flex: 0 1 13.75rem; border: 0; padding: 1.35rem 1rem; }
+  .centred strong { font-size: clamp(1.6rem, 7vw, 2.5rem); }
+  .centred span { font-size: 1rem; }
 </style>

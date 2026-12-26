@@ -228,8 +228,9 @@
             {
               "type": "title",
               "level": 2,
+              "id": "services-jeddah",
               "text": "خدمات العاب نارية مخصصة لجدة والساحل الغربي",
-              "id": "services-jeddah"
+              "minor": true
             },
             {
               "type": "cards",

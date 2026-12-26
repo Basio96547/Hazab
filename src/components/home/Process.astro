@@ -5,7 +5,7 @@ import process from '../../content/home/process.json';
 <Section id="process" label={process.label} title={process.title} text={process.text}>
   <ol>
     {process.items.map(({ title, text }) => (
-      <li data-appear>
+      <li data-appear="each">
         <i aria-hidden="true"></i>
         <h3>{title}</h3>
         <p set:html={text} />
@@ -18,7 +18,7 @@ import process from '../../content/home/process.json';
   ol { --rope: 1.25rem; position: relative; display: grid; gap: 1.5rem 2.4rem; padding: 0; list-style: none; counter-reset: step; }
   li { position: relative; padding: 1.35rem 2.6rem 1.5rem 0; overflow: clip; counter-increment: step; }
   li::before {
-    content: counter(step, decimal-leading-zero) / '';
+    content: counter(step, decimal-leading-zero);
     position: absolute;
     inset: -1.2rem auto auto .5rem;
     background: linear-gradient(#10112a24, #10112a03 85%) text;
@@ -66,4 +66,6 @@ import process from '../../content/home/process.json';
   @keyframes burn { from { transform: scaleY(0); } }
   @keyframes light { from { opacity: .35; scale: .6; } }
   @keyframes spark { 35% { opacity: 0; scale: 1; } 45% { opacity: .9; scale: 1.2; } 100% { opacity: 0; scale: 2.6; } }
+  /* لا يقرؤه قارئ الشاشة، والمتصفح القديم يرفض هذه الكتابة فيبقى له الرقم */
+  @supports (content: 'a' / 'b') { li::before { content: counter(step, decimal-leading-zero) / ''; } }
 </style>

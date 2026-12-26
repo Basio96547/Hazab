@@ -31,6 +31,7 @@
       "blocks": [
         {
           "rule": true,
+          "center": true,
           "parts": [
             {
               "type": "title",
