@@ -1,0 +1,26 @@
+---
+import type { districts } from '../lib/districts';
+import { chat } from '../lib/company';
+import Icon from './Icon.astro';
+
+/** بطاقة حي أو معلم في الرياض. المعلم له صفحة، والحي نصّه كله هنا. */
+interface Props { place: (typeof districts)[number] }
+const { slug, name, href, text, km, lat, lon } = Astro.props.place;
+---
+<article id={slug} data-words={name}>
+  <h4>{name}</h4>
+  {text.map((line) => <p set:html={line} />)}
+  <p class="where">
+    {km} كم بخط مستقيم من المقر — <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`} target="_blank" rel="noopener nofollow"><bdi>{lat}, {lon}</bdi></a>
+  </p>
+  {href && <a class="button" href={href}>التفاصيل الكاملة<span class="unseen">: {name}</span></a>}
+  <a class="button solid" {...chat(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${name} بالرياض`)}><Icon name="whatsapp" />اطلب عرضاً في {name}</a>
+</article>
+
+<style>
+  article { display: flex; flex-direction: column; gap: .6rem; border-top: 2px solid var(--ink); padding-block: 1.1rem 1.25rem; font-size: .95rem; line-height: 1.75; }
+  h4 { color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+  .where { margin-top: auto; font-size: .86rem; }
+  .button { padding-block: .65rem; font-size: .88rem; }
+  article:target { outline: 3px solid var(--ember); outline-offset: .75rem; }
+</style>

@@ -1,4 +1,5 @@
 import { company } from '../company';
+import { HOME, type districts } from '../districts';
 import type { Picture } from '../pictures';
 
 export const url = (path: string): string => new URL(path, 'https://saudi-fireworks.com').href;
@@ -9,8 +10,11 @@ const kingdom = { '@type': 'Country', name: company.address.country };
 const service = (name: string, rest: object = {}) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, ...rest } });
 const point = { '@type': 'GeoCoordinates', latitude: company.location.latitude, longitude: company.location.longitude };
 
-/** الشركة نفسها. الأماكن أحياء الرياض التي لها بطاقة في الرئيسية. الاسم المسجل عربي في اللغتين. */
-export function organization(places: { name: string; path: string }[], lang?: 'en'): object {
+/** حي أو معلم في الرياض، ورابطه صفحته أو بطاقته. */
+export const place = ({ slug, name, href }: (typeof districts)[number]): object => ({ '@type': 'Place', name, url: url(href ?? `${HOME}#${slug}`), containedInPlace: { '@type': 'City', name: company.address.city } });
+
+/** الشركة نفسها. الأماكن ما له بطاقة في الصفحة. الاسم المسجل عربي في اللغتين. */
+export function organization(places: typeof districts, lang?: 'en'): object {
   return {
     '@type': ['Organization', 'LocalBusiness'],
     ...companyId,
@@ -48,7 +52,7 @@ export function organization(places: { name: string; path: string }[], lang?: 'e
     serviceArea: { '@type': 'GeoCircle', geoMidpoint: point, geoRadius: '80000' },
     areaServed: [
       riyadh,
-      ...places.map(({ name, path }) => ({ '@type': 'Place', name, url: url(path), containedInPlace: { '@type': 'City', name: company.address.city } })),
+      ...places.map(place),
       kingdom,
     ],
     knowsAbout: company.topics,

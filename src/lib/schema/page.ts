@@ -3,7 +3,8 @@ import { partsOf, posts, type Page, type Part } from '../pages';
 import type { Picture } from '../pictures';
 import { plain } from '../text';
 import { file, video } from '../videos';
-import { companyId, organization, photo, url } from './company';
+import { districts } from '../districts';
+import { companyId, organization, photo, place, url } from './company';
 
 const brand = { ...companyId, '@type': 'Organization', name: company.name, url: url('/'), logo: { '@type': 'ImageObject', url: url('/assets/img/brand/logo.jpg') } };
 const thing = (name: string): object => ({ '@type': 'Thing', name });
@@ -104,7 +105,7 @@ export async function pageSchema(path: string, page: Page): Promise<object[]> {
     { '@type': 'BreadcrumbList', itemListElement: steps.map(({ name: step, href }, index) => ({ '@type': 'ListItem', position: index + 1, name: step, item: url(href) })) },
     { '@graph': [area || kind === 'AboutPage' ? {
       ...organization([], lang),
-      ...(area && { areaServed: area }),
+      ...(area && { areaServed: [...area, ...(parts.some(({ type }) => type === 'districts') ? districts.map(place) : [])] }),
       contactPoint: { '@type': 'ContactPoint', telephone: company.phone, email: company.email, contactType: 'customer service', areaServed: 'SA', availableLanguage: ['ar', 'en'] },
     } : brand] },
     page.article ? post(path, page) : main,

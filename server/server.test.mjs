@@ -95,9 +95,9 @@ test('كل عنوان قديم يوصل إلى صفحة موجودة', async () 
 
 test('الأحياء بطرق كتابتها، وما كان تحت صفحة مدينة', async () => {
   const places = {
-    '/riyadh/alab-naria-al-yasmin/': '/#branch-al-yasmin',
-    '/riyadh/narjis': '/#branch-al-narjis',
-    '/riyadh/حي-النرجس/': '/#branch-al-narjis',
+    '/riyadh/alab-naria-al-yasmin/': '/projects/riyadh/#al-yasmin',
+    '/riyadh/narjis': '/projects/riyadh/#al-narjis',
+    '/riyadh/حي-النرجس/': '/projects/riyadh/#al-narjis',
     '/riyadh/الدرعية/': '/riyadh/diriyah-bujairi/',
     '/riyadh/boulevard-world-riyadh/': '/riyadh/boulevard-world/',
     '/riyadh/kafd/index.html': '/riyadh/kafd/',

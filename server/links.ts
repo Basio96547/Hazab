@@ -1,4 +1,4 @@
-import districts from '../src/content/home/districts.json' with { type: 'json' };
+import districts from '../src/content/districts.json' with { type: 'json' };
 import regions from '../src/content/home/regions.json' with { type: 'json' };
 
 const cities = regions.items.map(({ href }) => href).filter((path) => path !== '/');
@@ -20,10 +20,7 @@ const words = (name: string): string[] =>
 
 const places = districts.areas
   .flatMap(({ items }) => items)
-  .map(({ id, name }) => {
-    const slug = id.replace('branch-', '');
-    return { slug, id, words: new Set([...words(slug), ...words(name)]) };
-  });
+  .map(({ slug, name }) => ({ slug, words: new Set([...words(slug), ...words(name)]) }));
 
 /** الحي الذي يشترك مع المكتوب في أكثر كلمات اسمه، ومنها كلمة تخصّه. */
 function district(typed: string): (typeof places)[number] | undefined {
@@ -49,7 +46,7 @@ export async function moved(url: URL, env: Env): Promise<string | undefined> {
     if (!place) return '/';
     const own = `/riyadh/${place.slug}/`;
     const page = await env.ASSETS.fetch(new URL(own, url));
-    return page.ok ? own : `/#${place.id}`;
+    return page.ok ? own : `/projects/riyadh/#${place.slug}`;
   }
   if (pathname.startsWith('/en/')) return pathname.startsWith('/en/riyadh/') ? '/en/#regions' : '/en/';
   if (pathname.startsWith('/mustalahat-alab-nariyah/')) return '/blog/';

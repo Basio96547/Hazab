@@ -483,7 +483,7 @@
                 {
                   "name": "حي الياسمين",
                   "city": "الرياض",
-                  "href": "/#branch-al-yasmin",
+                  "href": "/projects/riyadh/#al-yasmin",
                   "at": [
                     24.833,
                     46.63
@@ -492,7 +492,7 @@
                 {
                   "name": "حي النرجس",
                   "city": "الرياض",
-                  "href": "/#branch-al-narjis",
+                  "href": "/projects/riyadh/#al-narjis",
                   "at": [
                     24.859,
                     46.648
@@ -501,7 +501,7 @@
                 {
                   "name": "حي العليا",
                   "city": "الرياض",
-                  "href": "/#branch-al-olaya",
+                  "href": "/projects/riyadh/#al-olaya",
                   "at": [
                     24.693,
                     46.683
@@ -546,7 +546,7 @@
                 {
                   "name": "حي حطين",
                   "city": "الرياض",
-                  "href": "/#branch-hittin",
+                  "href": "/projects/riyadh/#hittin",
                   "at": [
                     24.786,
                     46.606
@@ -555,7 +555,7 @@
                 {
                   "name": "حي قرطبة",
                   "city": "الرياض",
-                  "href": "/#branch-qurtubah",
+                  "href": "/projects/riyadh/#qurtubah",
                   "at": [
                     24.808,
                     46.765
@@ -564,7 +564,7 @@
                 {
                   "name": "حي المربع",
                   "city": "الرياض",
-                  "href": "/#branch-al-murabba",
+                  "href": "/projects/riyadh/#al-murabba",
                   "at": [
                     24.656,
                     46.709
@@ -582,7 +582,7 @@
                 {
                   "name": "حي الملقا",
                   "city": "الرياض",
-                  "href": "/#branch-al-malqa",
+                  "href": "/projects/riyadh/#al-malqa",
                   "at": [
                     24.802,
                     46.623
@@ -591,7 +591,7 @@
                 {
                   "name": "حي اشبيلية",
                   "city": "الرياض",
-                  "href": "/#branch-ishbiliyah",
+                  "href": "/projects/riyadh/#ishbiliyah",
                   "at": [
                     24.799,
                     46.793
@@ -600,7 +600,7 @@
                 {
                   "name": "حي الرمال",
                   "city": "الرياض",
-                  "href": "/#branch-al-rimal",
+                  "href": "/projects/riyadh/#al-rimal",
                   "at": [
                     24.83,
                     46.833
@@ -609,7 +609,7 @@
                 {
                   "name": "حي المروج",
                   "city": "الرياض",
-                  "href": "/#branch-al-muruj",
+                  "href": "/projects/riyadh/#al-muruj",
                   "at": [
                     24.748,
                     46.664
@@ -618,7 +618,7 @@
                 {
                   "name": "حي المعذر",
                   "city": "الرياض",
-                  "href": "/#branch-al-maather",
+                  "href": "/projects/riyadh/#al-maather",
                   "at": [
                     24.683,
                     46.666
@@ -627,7 +627,7 @@
                 {
                   "name": "حي السليمانية",
                   "city": "الرياض",
-                  "href": "/#branch-al-sulaimaniyah",
+                  "href": "/projects/riyadh/#al-sulaimaniyah",
                   "at": [
                     24.701,
                     46.706
@@ -636,7 +636,7 @@
                 {
                   "name": "حي النخيل",
                   "city": "الرياض",
-                  "href": "/#branch-al-nakheel",
+                  "href": "/projects/riyadh/#al-nakheel",
                   "at": [
                     24.744,
                     46.629
@@ -645,7 +645,7 @@
                 {
                   "name": "حي القيروان",
                   "city": "الرياض",
-                  "href": "/#branch-al-qirawan",
+                  "href": "/projects/riyadh/#al-qirawan",
                   "at": [
                     24.848,
                     46.606
@@ -654,7 +654,7 @@
                 {
                   "name": "حي العزيزية",
                   "city": "الرياض",
-                  "href": "/#branch-al-aziziyah",
+                  "href": "/projects/riyadh/#al-aziziyah",
                   "at": [
                     24.576,
                     46.737
@@ -663,7 +663,7 @@
                 {
                   "name": "حي الشفا",
                   "city": "الرياض",
-                  "href": "/#branch-al-shifa",
+                  "href": "/projects/riyadh/#al-shifa",
                   "at": [
                     24.553,
                     46.696
@@ -672,7 +672,7 @@
                 {
                   "name": "حي السويدي",
                   "city": "الرياض",
-                  "href": "/#branch-al-suwaidi",
+                  "href": "/projects/riyadh/#al-suwaidi",
                   "at": [
                     24.608,
                     46.665
@@ -681,7 +681,7 @@
                 {
                   "name": "ظهرة لبن",
                   "city": "الرياض",
-                  "href": "/#branch-dhahrat-laban",
+                  "href": "/projects/riyadh/#dhahrat-laban",
                   "at": [
                     24.652,
                     46.533
@@ -699,7 +699,7 @@
                 {
                   "name": "حي الصحافة",
                   "city": "الرياض",
-                  "href": "/#branch-al-sahafah",
+                  "href": "/projects/riyadh/#al-sahafah",
                   "at": [
                     24.818,
                     46.657
@@ -708,7 +708,7 @@
                 {
                   "name": "حي العقيق",
                   "city": "الرياض",
-                  "href": "/#branch-al-aqiq",
+                  "href": "/projects/riyadh/#al-aqiq",
                   "at": [
                     24.776,
                     46.636
@@ -717,7 +717,7 @@
                 {
                   "name": "حي الملز",
                   "city": "الرياض",
-                  "href": "/#branch-al-malaz",
+                  "href": "/projects/riyadh/#al-malaz",
                   "at": [
                     24.672,
                     46.734
@@ -726,7 +726,7 @@
                 {
                   "name": "حي الورود",
                   "city": "الرياض",
-                  "href": "/#branch-al-wurud",
+                  "href": "/projects/riyadh/#al-wurud",
                   "at": [
                     24.716,
                     46.666
@@ -735,7 +735,7 @@
                 {
                   "name": "حي الفيصلية",
                   "city": "الرياض",
-                  "href": "/#branch-al-faisaliyah",
+                  "href": "/projects/riyadh/#al-faisaliyah",
                   "at": [
                     24.626,
                     46.697
@@ -744,7 +744,7 @@
                 {
                   "name": "حي اليرموك",
                   "city": "الرياض",
-                  "href": "/#branch-al-yarmuk",
+                  "href": "/projects/riyadh/#al-yarmuk",
                   "at": [
                     24.801,
                     46.79
@@ -753,7 +753,7 @@
                 {
                   "name": "حي الخليج",
                   "city": "الرياض",
-                  "href": "/#branch-al-khaleej",
+                  "href": "/projects/riyadh/#al-khaleej",
                   "at": [
                     24.743,
                     46.796
@@ -762,7 +762,7 @@
                 {
                   "name": "حي الروضة",
                   "city": "الرياض",
-                  "href": "/#branch-al-rawdah",
+                  "href": "/projects/riyadh/#al-rawdah",
                   "at": [
                     24.73,
                     46.769
@@ -771,7 +771,7 @@
                 {
                   "name": "حي النهضة",
                   "city": "الرياض",
-                  "href": "/#branch-al-nahdah",
+                  "href": "/projects/riyadh/#al-nahdah",
                   "at": [
                     24.763,
                     46.806
@@ -780,7 +780,7 @@
                 {
                   "name": "حي المونسية",
                   "city": "الرياض",
-                  "href": "/#branch-al-munsiyah",
+                  "href": "/projects/riyadh/#al-munsiyah",
                   "at": [
                     24.793,
                     46.826
@@ -789,7 +789,7 @@
                 {
                   "name": "حي بدر",
                   "city": "الرياض",
-                  "href": "/#branch-badr",
+                  "href": "/projects/riyadh/#badr",
                   "at": [
                     24.586,
                     46.665
@@ -798,7 +798,7 @@
                 {
                   "name": "حي طويق",
                   "city": "الرياض",
-                  "href": "/#branch-tuwaiq",
+                  "href": "/projects/riyadh/#tuwaiq",
                   "at": [
                     24.619,
                     46.596
@@ -807,7 +807,7 @@
                 {
                   "name": "حي العريجاء",
                   "city": "الرياض",
-                  "href": "/#branch-al-uraija",
+                  "href": "/projects/riyadh/#al-uraija",
                   "at": [
                     24.611,
                     46.639

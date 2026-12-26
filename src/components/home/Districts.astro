@@ -1,63 +1,26 @@
 ---
+import District from '../District.astro';
 import Fold from '../Fold.astro';
-import Icon from '../Icon.astro';
-import { chat } from '../../lib/company';
-import districts from '../../content/home/districts.json';
-
-const map = (lat: number, lon: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+import { districts, HOME, landmarks } from '../../lib/districts';
+import home from '../../content/home/districts.json';
 ---
-<Fold id="riyadh-districts" titleId="riyadh-venues" title={districts.title} level={2}>
-  <div data-finder>
-  {districts.intro.map((text) => <p set:html={text} />)}
-  <p>
-    <label class="unseen" for="district">{districts.search}</label>
-    <input id="district" type="search" autocomplete="off" enterkeyhint="search" placeholder={districts.placeholder} />
-  </p>
-  <div role="status" data-count></div>
-  <nav aria-label="القفز إلى جهة في الرياض" data-jump>
-    {districts.areas.map(({ id, title }) => <a href={`#${id}`}>{title.split(' — ')[0]}</a>)}
-  </nav>
-  <template><p set:html={districts.empty} /></template>
-  {districts.areas.map(({ id, title, items }) => (
-    <section data-group>
-      <h3 id={id}>{title}</h3>
-      <div class="grid">
-        {items.map((place) => ({ ...place, href: place.href ?? `/projects/riyadh/#${place.id.replace('branch-', '')}` })).map(({ href, ...place }) => (
-          <article id={place.id} data-words={place.name}>
-            <h4>{place.name}</h4>
-            <p set:html={place.text[0]} />
-            <p class="where">
-              {place.km} كم بخط مستقيم من المقر — <a href={map(place.lat, place.lon)} target="_blank" rel="noopener nofollow"><bdi>{place.lat}, {place.lon}</bdi></a>
-            </p>
-            <a class="button" href={href}>التفاصيل الكاملة<span class="unseen">: {place.name}</span></a>
-            <a class="button solid" {...chat(`مرحباً، أود الاستفسار عن عرض ألعاب نارية في ${place.name} بالرياض`)}><Icon name="whatsapp" />اطلب عرضاً في {place.name}</a>
-          </article>
-        ))}
-      </div>
-    </section>
-  ))}
-  <p set:html={districts.outro} />
-  </div>
+<Fold id="riyadh-districts" titleId="riyadh-venues" title={home.title} level={2}>
+  <p set:html={home.text} />
+  <div class="grid">{landmarks.map((place) => <District place={place} />)}</div>
+  <p class="all"><a class="button" href={`${HOME}#districts`} data-all>{home.all} ({districts.length})</a></p>
 </Fold>
 
 <style>
-  [data-finder] > :global(* + *) { margin-top: .9rem; }
-  [data-count] { font-size: .9rem; }
-  [data-count]:empty { margin-top: 0; }
-  input { width: 100%; min-height: 3.3rem; padding: .75rem 1rem; border: 1px solid #10112a8c; border-radius: 3px; background: #fff; }
-  nav { display: flex; flex-wrap: wrap; gap: .6rem; }
-  nav a { padding: .6rem 1.35rem; border: 1.5px solid var(--line); border-radius: 3px; color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none; }
-  nav a:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
-  section { padding-top: 1.5rem; }
-  h3, h4 { color: var(--ink); }
-  h4 { font-size: 1.05rem; font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.4rem; margin-top: 1.25rem; }
-  article { display: flex; flex-direction: column; gap: .6rem; border-top: 2px solid var(--ink); padding-block: 1.1rem 1.25rem; font-size: .95rem; line-height: 1.75; }
-  .where { margin-top: auto; font-size: .86rem; }
-  .button { padding-block: .65rem; font-size: .88rem; }
-  article:target { outline: 3px solid var(--ember); outline-offset: .75rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.4rem; }
+  .all { text-align: center; }
 </style>
 
 <script>
-  import '../../scripts/search';
+  // بطاقات الأحياء كانت هنا، وروابطها القديمة محفوظة في متصفحات الزوار
+  const slug = /^#branch-([a-z-]+)$/.exec(location.hash)?.[1];
+  const all = document.querySelector<HTMLAnchorElement>('[data-all]');
+  if (slug && all) {
+    all.hash = slug;
+    location.replace(all.href);
+  }
 </script>

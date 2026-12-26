@@ -53,12 +53,13 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-more]')) {
   });
 }
 
-/** في الرئيسية يُعلَّم رابط القسم الذي أمام الزائر. */
+/** في الرئيسية يُعلَّم رابط القسم الذي أمام الزائر. وصفحة معلَّمة في القائمة يكفيها اسمها. */
 const folder = (path: string): string => path.replace(/index\.html$/, '');
+const marked = menu?.querySelector('[aria-current="true"]');
 const spots = new Map<Element, HTMLAnchorElement[]>();
 for (const link of menu?.querySelectorAll<HTMLAnchorElement>('a[href*="#"]') ?? []) {
   const place = folder(link.pathname) === folder(location.pathname) && document.getElementById(link.hash.slice(1));
-  if (place) spots.set(place, [...(spots.get(place) ?? []), link]);
+  if (place && !marked) spots.set(place, [...(spots.get(place) ?? []), link]);
 }
 const inView = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {

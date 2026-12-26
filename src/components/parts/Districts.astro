@@ -1,23 +1,31 @@
 ---
-import districts from '../../content/home/districts.json';
+import District from '../District.astro';
 import Fold from '../Fold.astro';
+import list from '../../content/districts.json';
+import { areas } from '../../lib/districts';
 
-/** ما يناسب كل حي سكني، وبطاقته المختصرة في الرئيسية. المعالم لها صفحاتها. */
+/** كل أحياء الرياض ومعالمها حسب الجهة، ومعها بحث يفتح الجهة التي فيها الحي. */
 ---
-{districts.areas.map(({ title, items }) => (
-  <Fold title={title} level={3}>
-    {items.filter(({ href }) => !href).map(({ id, name, text }) => (
-      <article id={id.replace('branch-', '')}>
-        <h4>{name}</h4>
-        {text.slice(1).map((line) => <p set:html={line} />)}
-      </article>
-    ))}
-  </Fold>
-))}
+<div data-finder>
+  <label class="unseen" for="district">{list.search}</label>
+  <input id="district" type="search" autocomplete="off" enterkeyhint="search" placeholder={list.placeholder} />
+  <div role="status" data-count></div>
+  <template><p set:html={list.empty} /></template>
+  {areas.map(({ title, items }) => (
+    <div data-group>
+      <Fold title={title} level={3}><div class="grid">{items.map((place) => <District place={place} />)}</div></Fold>
+    </div>
+  ))}
+</div>
 
 <style>
-  article + article { margin-top: 1.5rem; }
-  h4 { font-size: 1.05rem; font-weight: 700; }
-  p { margin-top: .4rem; color: var(--soft); line-height: 1.85; }
-  article:target { outline: 3px solid var(--ember); outline-offset: .75rem; }
+  input { width: 100%; min-height: 3.3rem; padding: .75rem 1rem; border: 1px solid #10112a8c; border-radius: 3px; background: #fff; }
+  [data-count] { margin-top: .9rem; font-size: .9rem; }
+  [data-count]:empty { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.4rem; }
+  [data-finder] [data-group] :global(.line .body) { max-width: none; }
 </style>
+
+<script>
+  import '../../scripts/search';
+</script>

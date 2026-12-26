@@ -1,9 +1,9 @@
 import { company } from '../company';
 import { plain } from '../text';
+import { landmarks } from '../districts';
 import { video } from '../videos';
 import { companyId, organization, photo, services, url } from './company';
 import about from '../../content/home/about.json';
-import districts from '../../content/home/districts.json';
 import faq from '../../content/home/faq.json';
 import gallery from '../../content/home/gallery.json';
 import page from '../../content/home/page.json';
@@ -24,7 +24,6 @@ const album = (id: string, name: string, description: string, { items }: Album):
   image: items.map(({ image, title, caption }) => photo({ ...image, alt: caption }, { name: title })),
 });
 
-const places = districts.areas.flatMap(({ items }) => items.map(({ id, name, href }) => ({ name, path: href ?? `/#${id}` })));
 const pictures = [about.photo, ...serviceCards.items.map(({ image }) => image), ...videos.items.map((slug) => video(slug).image)];
 /** كل صور الشركة في الرئيسية، لخريطة الموقع */
 export const homePictures = [why.photo, ...gallery.items.map(({ image }) => image), ...preparation.items.map(({ image }) => image), ...pictures];
@@ -51,7 +50,7 @@ export const homeSchema = (): object[] => [
     about: page.about.map((name) => ({ '@type': 'Thing', name })),
     primaryImageOfPage: photo({ ...why.photo, alt: page.imageCaption }),
   },
-  { '@graph': [organization(places), ...services()] },
+  { '@graph': [organization(landmarks), ...services()] },
   {
     '@type': 'FAQPage',
     mainEntity: faq.items.map(({ question, answer }) => ({

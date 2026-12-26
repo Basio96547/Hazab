@@ -22,7 +22,7 @@
     },
     {
       "text": "كل أحياء الرياض",
-      "to": "/#riyadh-districts"
+      "to": "/projects/riyadh/#districts"
     }
   ],
   "photo": {
@@ -165,7 +165,7 @@
                 {
                   "title": "أحياء الرياض",
                   "text": "كل الأحياء والمعالم التي نخدمها في العاصمة",
-                  "href": "/#riyadh-districts"
+                  "href": "/projects/riyadh/#districts"
                 },
                 {
                   "title": "الأعراس والزفاف",
