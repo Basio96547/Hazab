@@ -4,9 +4,23 @@ import { join } from 'node:path';
 import { imageMetadata } from 'astro/assets/utils';
 
 const root = 'dist';
-const pages = readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'));
+const pages = readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html') && !file.startsWith('google'));
 const problems = [];
 const site = 'https://saudi-fireworks.com';
+
+/** ملفات صُنعت لمحركات البحث ولا رابط إليها في الصفحات، فلا يُلاحظ غيابها: منها ملفا توثيق جوجل ومفتاح IndexNow */
+const CRAWL = ['robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'rss.xml', 'llms.txt', 'llms-full.txt', 'ai-index.txt', '8f4a2c6d9e1b3f7a.txt', 'google7846c6d85e1342e8.html', 'googleb5f255513109b8ba.html'];
+for (const file of CRAWL) if (!existsSync(join(root, file))) problems.push(`${file}: ملف لمحركات البحث غير موجود`);
+
+/** قرارات المالك في النصوص: الترخيص لا يُنسب إلى الدفاع المدني (التصريح لكل عرض منه)، والجهات العسكرية «جهات حكومية» بلا اسم */
+const BANNED = [
+  /مرخص[\u0600-\u06FF]* من (?:قبل )?(?:المديرية العامة ل)?ا?لدفاع المدني|(?<!أمان )معتمد[ةه]? من الدفاع المدني|ترخيص الدفاع المدني|licen[sc]ed by (?:the )?(?:Saudi |General Directorate of )?Civil Defen[cs]e/i,
+  /عسكري|قاعدة الملك خالد|\bmilitary\b|\bair ?base\b/i,
+];
+const banned = (file, text) => {
+  for (const rule of BANNED) if (rule.test(text)) problems.push(`${file}: عبارة ممنوعة: ${rule.exec(text)[0]}`);
+};
+for (const file of CRAWL.filter((name) => name.endsWith('.txt') && existsSync(join(root, name)))) banned(file, readFileSync(join(root, file), 'utf8'));
 /** معرّفات كل صفحة، وما يشير إليها من غيرها */
 const places = new Map();
 const pointers = [];
@@ -24,6 +38,8 @@ for (const file of pages) {
   const count = (pattern) => (html.match(pattern) ?? []).length;
 
   if (!/<title>[^<]{10,}<\/title>/.test(html)) bad('بلا عنوان');
+  banned(file, html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' '));
+  banned(file, html);
   if (count(/<h1[\s>]/g) !== 1) bad(`عدد h1 = ${count(/<h1[\s>]/g)}`);
   if (count(/<meta name="description" content="[^"]+/g) !== 1) bad('بلا وصف');
   const alone = file === '404.html';

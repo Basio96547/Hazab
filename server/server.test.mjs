@@ -85,11 +85,9 @@ test('الطلب يصل البريد، ولو تعطّلت قاعدة البيا
 });
 
 test('كل عنوان قديم يوصل إلى صفحة موجودة', async () => {
-  const gone = ['/404.html', '/geo-areas.json', '/hfc.jpg', '/weddivisions/'];
-  for (const old of file('../reference/old-links.txt').trim().split('\n')) {
+  for (const old of file('old-links.txt').trim().split('\n')) {
     const to = await goes(old);
-    if (gone.includes(old)) assert.equal(to, 404, old);
-    else assert.equal((await open(to)).status, 200, `${old} ← ${to}`);
+    assert.equal((await open(to)).status, 200, `${old} ← ${to}`);
   }
 });
 
@@ -122,6 +120,14 @@ test('الصفحة وصفحة الخطأ بترويسات الحماية', async
   }
   const { headers } = await open('/assets/fonts/misans-bold.woff2');
   assert.equal(headers.get('cache-control'), 'public, max-age=31536000, immutable');
+});
+
+test('ملفات التوثيق بعنوانها الكامل بلا تحويل', async () => {
+  for (const name of ['google7846c6d85e1342e8.html', 'googleb5f255513109b8ba.html', '8f4a2c6d9e1b3f7a.txt']) {
+    const reply = await open(`/${name}`);
+    assert.deepEqual([reply.status, (await reply.text()).trim()], [200, file(`../public/${name}`).trim()], name);
+  }
+  assert.equal(await goes('/google.html'), 404);
 });
 
 test('المقطع كاملاً وجزءاً منه، ولا يُعرض في موقع آخر', async () => {
