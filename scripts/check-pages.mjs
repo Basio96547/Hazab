@@ -14,11 +14,14 @@ for (const file of CRAWL) if (!existsSync(join(root, file))) problems.push(`${fi
 
 /** قرارات المالك في النصوص: الترخيص لا يُنسب إلى الدفاع المدني (التصريح لكل عرض منه)، والجهات العسكرية «جهات حكومية» بلا اسم */
 const BANNED = [
-  /مرخص[\u0600-\u06FF]* من (?:قبل )?(?:المديرية العامة ل)?ا?لدفاع المدني|(?<!أمان )معتمد[ةه]? من الدفاع المدني|ترخيص الدفاع المدني|licen[sc]ed by (?:the )?(?:Saudi |General Directorate of )?Civil Defen[cs]e/i,
+  /(?:مرخص[\u0600-\u06FF]*|(?<!أمان )معتمد(?:ة|ه|ون|ين)?) (?:من (?:قبل )?|لدى )(?:المديرية العامة ل|مديرية )?ا?لدفاع المدني|ترخيص الدفاع المدني|licen[sc]ed by (?:the )?(?:Saudi |General Directorate of )?Civil Defen[cs]e/i,
   /عسكري|قاعدة الملك خالد|\bmilitary\b|\bair ?base\b/i,
 ];
+// التشكيل والتطويل وعلامات الاتجاه الخفية والمسافة غير المنكسرة تُخفي العبارة عن المطابقة
+const plain = (text) => text.replace(/[\u064B-\u0652\u0670\u0640\u061C\u200B-\u200F\u2066-\u2069]/g, '').replace(/(?:&nbsp;|&#160;|\s)+/g, ' ');
 const banned = (file, text) => {
-  for (const rule of BANNED) if (rule.test(text)) problems.push(`${file}: عبارة ممنوعة: ${rule.exec(text)[0]}`);
+  const clean = plain(text);
+  for (const rule of BANNED) if (rule.test(clean)) problems.push(`${file}: عبارة ممنوعة: ${rule.exec(clean)[0]}`);
 };
 for (const file of CRAWL.filter((name) => name.endsWith('.txt') && existsSync(join(root, name)))) banned(file, readFileSync(join(root, file), 'utf8'));
 /** معرّفات كل صفحة، وما يشير إليها من غيرها */
@@ -38,7 +41,7 @@ for (const file of pages) {
   const count = (pattern) => (html.match(pattern) ?? []).length;
 
   if (!/<title>[^<]{10,}<\/title>/.test(html)) bad('بلا عنوان');
-  banned(file, html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' '));
+  banned(file, html.replace(/<[^>]+>/g, ''));
   banned(file, html);
   if (count(/<h1[\s>]/g) !== 1) bad(`عدد h1 = ${count(/<h1[\s>]/g)}`);
   if (count(/<meta name="description" content="[^"]+/g) !== 1) bad('بلا وصف');

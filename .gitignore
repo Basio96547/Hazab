@@ -5,3 +5,7 @@ dist/
 .cloudflare/
 .wrangler/
 .dev.vars*
+.env*
+*.log
+.DS_Store
+Thumbs.db
