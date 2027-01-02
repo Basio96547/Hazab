@@ -17,8 +17,9 @@ export default defineConfig({
     assets: { runWorkerFirst: ['/404', '/404/', '/404.html', '/google*'] },
     env: {
       ASSETS: bindings.assets(),
-      DB: bindings.d1({ name: 'hazab-reviews' }),
-      VIDEOS: bindings.r2({ name: 'saudi-fireworks-videos' }),
+      // أسماء خاصة بهذه النسخة: نشرها لا يمسّ قاعدة بيانات الموقع الحقيقي ولا مقاطعه
+      DB: bindings.d1({ name: 'hazab-preview-db' }),
+      VIDEOS: bindings.r2({ name: 'hazab-preview-videos' }),
       EMAIL: bindings.sendEmail(),
       IP_HASH_SECRET: bindings.secret(),
     },

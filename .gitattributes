@@ -1,0 +1,9 @@
+# نهايات الأسطر LF في المستودع ونسخة العمل على أي جهاز، ومنها ويندوز
+* text=auto eol=lf
+
+*.webp  binary
+*.jpg   binary
+*.png   binary
+*.ico   binary
+*.woff2 binary
+*.mp4   binary
