@@ -17,6 +17,7 @@
   "/riyadh/": "/",
   "/sabya/": "/jazan/",
   "/skaka/": "/jouf/",
+  "/weddivisions/": "/weddings/",
   "/yawm-watani/": "/blog/yom-watani-dalil/",
   "/zulfi/": "/",
   "/blog/alab-naria-lil-aaras-saudi-2026/": "/blog/alab-naria-lil-aaras-saudi/",
@@ -45,6 +46,8 @@
   "/en/yanbu/": "/en/#regions",
   "/en/zulfi/": "/en/#regions",
   "/ai-index.json": "/ai-index.txt",
+  "/geo-areas.json": "/regions/",
+  "/geo-areas-v2.json": "/regions/",
   "/image-sitemap.xml": "/sitemap-index.xml",
   "/sitemap.xml": "/sitemap-index.xml",
   "/video-sitemap.xml": "/sitemap-index.xml"

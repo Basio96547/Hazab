@@ -1,6 +1,6 @@
-/** أيام المناسبات في ثلاث سنوات من يوم البناء. الأعياد من تقويم أم القرى في المنصة نفسها، فلا تُكتب باليد ولا تنتهي. */
-import season from '../content/home/countdown.json';
-import { DAY, type Dates } from './season';
+/** أيام المناسبات في ثلاث سنوات من يوم البناء، ويقرؤها قفل الموسم أيضاً (scripts/check-season-freeze.mjs). الأعياد من تقويم أم القرى في المنصة نفسها، فلا تُكتب باليد ولا تنتهي. */
+import season from '../content/home/countdown.json' with { type: 'json' };
+import { DAY, type Dates } from './season.ts';
 
 const ummAlQura = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
 
@@ -10,11 +10,8 @@ function hijri(date: Date): { year: number; month: number; day: number } {
   return { year: part('year'), month: part('month'), day: part('day') };
 }
 
-const now = new Date();
 // يوم الرياض يسبق التوقيت العالمي بثلاث ساعات
-const today = Math.floor((now.getTime() + DAY / 8) / DAY);
-
-export const dates: Dates = Array.from({ length: 3 * 366 }, (_, index) => new Date((today + index) * DAY)).flatMap((date) => {
+export const datesFrom = (start: number): Dates => Array.from({ length: 3 * 366 }, (_, index) => new Date((Math.floor((start + DAY / 8) / DAY) + index) * DAY)).flatMap((date) => {
   const lunar = hijri(date);
   const solar = { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
   return season.occasions.flatMap((occasion): Dates => {
@@ -22,3 +19,5 @@ export const dates: Dates = Array.from({ length: 3 * 366 }, (_, index) => new Da
     return on.month === occasion.month && on.day === occasion.day ? [[occasion.key, date.toISOString().slice(0, 10), on.year]] : [];
   });
 });
+
+export const dates: Dates = datesFrom(Date.now());

@@ -1,5 +1,5 @@
 /** المناسبات القادمة. يقرؤها البناء والمتصفح معاً، فلا يفوت العدّاد يومٌ إن تأخر النشر. */
-import season from '../content/home/countdown.json';
+import season from '../content/home/countdown.json' with { type: 'json' };
 
 /** مناسبة ويومها وسنتها بتقويمها. يحسبها البناء (calendar.ts) وتحملها الصفحة. */
 export type Dates = [key: string, day: string, year: number][];

@@ -14,6 +14,8 @@ export default {
     }
     if (url.pathname.startsWith('/api/')) return form(request, env, ctx);
     if (url.pathname.startsWith('/assets/video/')) return video(request, env);
+    // ملف توثيق جوجل بعنوانه الكامل، بلا تحويل
+    if (/^\/google[\da-f]{16}\.html$/.test(url.pathname)) return env.ASSETS.fetch(new URL(url.pathname.replace('.html', ''), url));
 
     const now = await moved(url, env);
     if (now) return Response.redirect(new URL(now, url).href, 301);
